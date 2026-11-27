@@ -28,6 +28,9 @@ const MAX_HOSTS = 1000, MAX_WAITING = 64, JOIN_MS = 15000, IDLE_MS = 180000, MAX
 
 const hosts = new Map(); // id → control socket
 const waiting = new Map(); // id → Map(n → joiner socket)
+// Remote access by ID: a computer may add its 12-digit ID to "host" ("TDR1 host <id> <key> <ID>");
+// a phone then joins with "TDR1 joinid <ID> <key>". In memory only, like everything here.
+const shorts = new Map(); // ID → id
 let conns = 0;
 let seq = 0;
 
@@ -37,6 +40,7 @@ const same = (a, b) => {
 };
 const keyOk = (k) => !KEY || same(k, KEY);
 const ID = /^[0-9a-f]{32}$/;
+const SHORT = /^\d{12}$/; // a computer's remote-access ID
 
 function line(sock, cb) {
   let buf = Buffer.alloc(0);
@@ -52,11 +56,14 @@ function line(sock, cb) {
   sock.on('data', onData);
 }
 
-function host(sock, id) {
+function host(sock, id, short) {
+  // A remote-access ID belongs to the first computer that claims it while it is connected.
+  if (short && shorts.has(short) && shorts.get(short) !== id && hosts.has(shorts.get(short))) return sock.end('taken\n');
   const was = hosts.get(id);
   if (was && was !== sock) was.destroy(); // the computer reconnected
   if (!hosts.has(id) && hosts.size >= MAX_HOSTS) return sock.end('full\n');
   hosts.set(id, sock);
+  if (short) { shorts.set(short, id); sock._short = short; }
   sock.setTimeout(IDLE_MS, () => sock.destroy());
   sock.write('ok\n');
   let buf = '';
@@ -69,7 +76,11 @@ function host(sock, id) {
       buf = buf.slice(i + 1);
     }
   });
-  sock.on('close', () => { if (hosts.get(id) === sock) hosts.delete(id); });
+  sock.on('close', () => {
+    if (hosts.get(id) !== sock) return;
+    hosts.delete(id);
+    if (sock._short && shorts.get(sock._short) === id) shorts.delete(sock._short);
+  });
 }
 
 function join(sock, id, rest) {
@@ -118,9 +129,15 @@ const server = net.createServer((sock) => {
   sock.setTimeout(20000, () => sock.destroy());
   line(sock, (l, rest) => {
     const p = l.split(' ');
+    // joinid: a phone that has only the computer's remote-access ID (docs/plan-id-password.md).
+    if (p[0] === 'TDR1' && p[1] === 'joinid' && SHORT.test(p[2] || '')) {
+      if (!keyOk(p[3] === '-' ? '' : p[3] || '')) return sock.end('key\n');
+      const id = shorts.get(p[2]);
+      return id && hosts.has(id) ? join(sock, id, rest) : sock.end('no\n');
+    }
     if (p[0] !== 'TDR1' || !ID.test(p[2] || '')) return sock.destroy();
     if (!keyOk(p[p[1] === 'take' ? 4 : 3] === '-' ? '' : p[p[1] === 'take' ? 4 : 3] || '')) return sock.end('key\n');
-    if (p[1] === 'host') return host(sock, p[2]);
+    if (p[1] === 'host') return host(sock, p[2], SHORT.test(p[4] || '') ? p[4] : '');
     if (p[1] === 'join') return join(sock, p[2], rest);
     if (p[1] === 'take' && /^\d{1,9}$/.test(p[3] || '')) return take(sock, p[2], p[3], rest);
     sock.destroy();

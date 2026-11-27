@@ -75,12 +75,13 @@ function readLine(sock, ms, cb) {
 
 class RelayHost extends EventEmitter {
   // server: the session's server (its .https takes the relayed connections).
-  constructor({ server, addr, key = '', id }) {
+  constructor({ server, addr, key = '', id, short = '' }) {
     super();
     this.server = server;
     this.to = parseAddr(addr);
     this.key = cleanKey(key) || '-';
     this.id = id;
+    this.short = /^\d{12}$/.test(short) ? short : ''; // remote access by ID (shared/remoteid.js)
     this.ctl = null;
     this.state = 'off'; // off | connecting | ready | failed
     this.error = '';
@@ -131,9 +132,9 @@ class RelayHost extends EventEmitter {
     s.setKeepAlive(true, 30000);
     let failed = false;
     const fail = (e) => { if (failed) return; failed = true; s.destroy(); if (this.ctl === s) this._retry(e); };
-    s.once('connect', () => s.write(`TDR1 host ${this.id} ${this.key}\n`));
+    s.once('connect', () => s.write(`TDR1 host ${this.id} ${this.key}${this.short ? ' ' + this.short : ''}\n`));
     readLine(s, 10000, (err, line, rest) => {
-      if (err || line !== 'ok') return fail(err ? err.message : line === 'key' ? 'The relay’s key is wrong' : 'Not a BeckScreen relay');
+      if (err || line !== 'ok') return fail(err ? err.message : line === 'key' ? 'The relay’s key is wrong' : line === 'taken' ? 'Another computer has this ID on the relay' : 'Not a BeckScreen relay');
       this.wait = 5000;
       this._set('ready');
       let buf = rest.toString('utf8');
@@ -201,20 +202,29 @@ function clean(r) {
 // apply() on start and when the setting changes; nothing runs while no address is set).
 let host = null;
 let applied = '';
-function apply({ server, fp, relay, onState = () => {} }) {
+let last = null;
+function apply(args) {
+  last = args;
+  const { server, fp, relay, onState = () => {} } = args;
   const r = clean(relay);
-  const k = JSON.stringify([r, fp]);
+  // Remote access by ID on: the relay also learns this computer's 12-digit ID (shared/remoteid.js).
+  let short = '';
+  try { const RemoteId = require('./remoteid.js'); if (RemoteId.enabled()) short = RemoteId.idOf(fp); } catch {}
+  const k = JSON.stringify([r, fp, short]);
   if (k === applied) return;
   applied = k;
   if (host) host.stop();
   host = null;
   if (r.addr && server && fp) {
-    host = new RelayHost({ server, addr: r.addr, key: r.key, id: idOf(fp) });
+    host = new RelayHost({ server, addr: r.addr, key: r.key, id: idOf(fp), short });
     host.on('state', onState);
     host.start();
   }
   use(() => (host ? { addr: r.addr, key: r.key, id: idOf(fp) } : null));
 }
+// Remote access turned on or off, or a new password: register (or drop) the ID at the relay.
+try { require('./remoteid.js').events.on('change', () => { if (last) apply(last); }); } catch {}
+
 const view = () => (host ? { ...host.view, addr: host.to ? `${host.to.host}:${host.to.port}` : '' } : { state: 'off', error: '', addr: '' });
 
 module.exports = { BUILTIN, RelayHost, parseAddr, idOf, cleanKey, clean, readLine, use, welcome, apply, view, DEFAULT_PORT };

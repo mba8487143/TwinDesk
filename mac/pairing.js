@@ -8,6 +8,7 @@
 const { EventEmitter } = require('events');
 const P = require('../shared/protocol.js');
 const { PairFails } = require('../shared/pairfail.js');
+const RemoteId = require('../shared/remoteid.js'); // remote access by ID and password
 const { reclaimDecision } = require('../shared/reclaim.js');
 const store = require('./store');
 
@@ -23,6 +24,8 @@ class Pairing extends EventEmitter {
     this.server = server;
     this.id = identity;
     this.paired = store.read('paired.json', []);
+    // A new remote-access password: the devices that paired by ID with the old one are forgotten.
+    RemoteId.events.on('password', () => { for (const x of this.paired.filter((e) => e.byId)) this.forget(x.id); });
     this.pending = null; // {ctx, id, name, commit, nm, nw, code, confirmed, allowed, timer}
     this.fails = new PairFails(); // failed pairings per address: a lockout after too many (#136)
     // Positive consent only: missing/unreadable/corrupt state cannot enable an automatic return.
@@ -45,7 +48,7 @@ class Pairing extends EventEmitter {
   // What the control window shows about an in-progress request.
   pendingView() {
     const p = this.pending;
-    return p && { id: p.id, name: p.name, os: p.os, code: p.code, confirmed: p.confirmed, allowed: p.allowed, wired: p.wired, qr: p.qr };
+    return p && { id: p.id, name: p.name, os: p.os, code: p.code, confirmed: p.confirmed, allowed: p.allowed, wired: p.wired || !!p.pw, qr: p.qr || !!p.pw, pw: !!p.pw }; // by ID: no code to compare, only Allow
   }
 
   touch(id) {
@@ -127,6 +130,11 @@ class Pairing extends EventEmitter {
         this.fails.fail(ctx.address);
         return this.server.fail(ctx, P.E.BAD_MESSAGE, 'pair.start needs id and commit');
       }
+      const pwStart = RemoteId.startPw(msg); // {method: 'pw'}: remote access by ID (shared/remoteid.js)
+      if (pwStart && pwStart.error) {
+        this.fails.fail(ctx.address);
+        return this.server.fail(ctx, P.E.PAIR_REFUSED, pwStart.error);
+      }
       const nm = P.randomHex(16);
       this.pending = {
         ctx,
@@ -143,9 +151,10 @@ class Pairing extends EventEmitter {
         // no code to compare, only Allow here.
         wired: !!(this.isWired && this.isWired(msg.wired)),
         qr: !!(this.isQr && this.isQr(msg.wired)), // the same, by Connection's QR code: on the network
+        pw: !!pwStart, // by ID: the password proves it in pair.reveal, then Allow here
         timer: setTimeout(() => this._abort(P.E.PAIR_TIMEOUT, 'Pairing timed out'), P.PAIR_TIMEOUT_MS),
       };
-      this.server.send(ctx, { t: P.T.PAIR_NONCE, nonce: nm, os: P.OS.MAC });
+      this.server.send(ctx, { t: P.T.PAIR_NONCE, nonce: nm, os: P.OS.MAC, ...(pwStart ? { salt: pwStart.salt, iter: pwStart.iter } : {}) });
       return this.emit('change');
     }
 
@@ -160,6 +169,13 @@ class Pairing extends EventEmitter {
           return this._abort(P.E.PAIR_REFUSED, 'Nonce does not match the commitment');
         }
         p.nw = msg.nonce;
+        if (p.pw) {
+          if (!RemoteId.check(msg.proof, this.id.fp, p.nm, p.nw, p.id)) {
+            this.fails.fail(p.ctx.address);
+            return this._abort(P.E.PAIR_REFUSED, 'Wrong password');
+          }
+          p.confirmed = true; // the password is the phone's side; Allow here finishes it
+        }
         p.code = P.sasCode(this.id.fp, p.nw, p.nm);
         this.emit('change');
         this.emit('request');
@@ -185,7 +201,7 @@ class Pairing extends EventEmitter {
     const token = P.randomHex(32);
     const now = Date.now();
     this.paired = this.paired.filter((x) => x.id !== p.id);
-    this.paired.push({ id: p.id, name: p.name, os: p.os, tokenHash: P.sha256Hex(token), pairedAt: now, lastSeen: now });
+    this.paired.push({ id: p.id, name: p.name, os: p.os, ...(p.pw ? { byId: true } : {}), tokenHash: P.sha256Hex(token), pairedAt: now, lastSeen: now });
     this._save();
     this.fails.clear(p.ctx.address);
     this.server.send(p.ctx, { t: P.T.PAIR_OK, token, macId: this.id.macId, macName: this.id.macName, os: P.OS.MAC });
