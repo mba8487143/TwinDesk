@@ -124,6 +124,8 @@ contextBridge.exposeInMainWorld('macshare', {
   fixFirewall: call('fixFirewall'),
   setStartup: call('setStartup'),
   setNet: call('setNet'),
+  remoteGet: call('remoteGet'),
+  remoteSet: call('remoteSet'),
   netCancel: call('netCancel'),
   netLocation: call('netLocation'),
   openBluetoothSettings: call('openBluetoothSettings'),

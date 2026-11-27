@@ -343,6 +343,9 @@ function setupIpc(ctx) {
   handle('quit', () => app.quit()); // General › Quit (some desktops have no tray)
   // Not on the same network: Bluetooth on/off, and giving up on moving to Wi-Fi (netlink.js).
   handle('setNet', (partial) => change('net', partial, () => ctx.applyNet()));
+  // Remote access by ID and password (shared/remoteid.js, shared/ui-remoteid.js)
+  handle('remoteGet', () => require('../shared/remoteid.js').view());
+  handle('remoteSet', (v) => { const R = require('../shared/remoteid.js'); const r = R.set(v || {}); return { ...r, view: R.view() }; });
   handle('netCancel', () => ctx.net && ctx.net.cancel());
   handle('wifiSetup', () => ctx.wifi && ctx.wifi.setup()); // Keep Wi-Fi while hosting: the password prompt (wifi.js)
   handle('netJoinHotspot', (arg) => ctx.joinHotspot(arg));

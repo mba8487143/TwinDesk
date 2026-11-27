@@ -49,6 +49,7 @@ UI.tab({
     // Bluetooth off altogether while the session is on the same Wi-Fi (blepolicy.js wifiQuiet).
     // Tailscale (#161, shared/tailnet.js): reaching a paired device away from its network.
     const relayCard = UI.relayCard ? UI.relayCard() : null; // General › Your own relay
+    const remoteCard = UI.remoteIdCard ? UI.remoteIdCard() : null; // General › Remote access (shared/ui-remoteid.js)
     const tailSw = UI.switch((v) => api.setNet({ tailscale: v }), { label: t('Connect through Tailscale') });
     const tailRow = UI.row(t('Connect through Tailscale'), '', [tailSw]);
     const tailHere = UI.row(t('This computer on Tailscale'), '', []);
@@ -133,6 +134,7 @@ UI.tab({
       UI.card(t('Network and Bluetooth'), [bleRow, blePcRow, bleWifiRow, wakeRow, sendToRow]),
       UI.card(t('Tailscale'), [tailRow, tailHere, tailHow]),
       relayCard ? relayCard.el : null, // your own relay (shared/ui-relay.js)
+      remoteCard ? remoteCard.el : null, // remote access by ID and password
       UI.card(t('This computer'), [deviceRow, helperRow, vddRow]),
       UI.card(t('Connections'), [pingRow, apiRow]),
       ...(modules.card ? [modules.card] : []),
@@ -216,6 +218,7 @@ UI.tab({
       tailRow.setHint(n.tailscale === false ? t('Off: only this network, Bluetooth and the cable') : t('When the other device isn’t on this network, BeckScreen tries its Tailscale address'));
       tailHere.setHint((n.tailnet || []).length ? n.tailnet.join(' · ') : t('Not on Tailscale now'));
       if (relayCard) relayCard.update(n.relay);
+      if (remoteCard) remoteCard.update(n.relay);
       bleWifiRow.setHint(n.bleWifiOff === false ? t('Bluetooth stays on beside the Wi-Fi, the way back if it drops')
         : n.bleOff ? t('Off now: the session is on the same Wi-Fi. Bluetooth comes back when it ends')
           : t('On the same Wi-Fi network (not Wi-Fi Direct), Bluetooth goes off until the session ends. With a computer, phones can’t find this one meanwhile'));

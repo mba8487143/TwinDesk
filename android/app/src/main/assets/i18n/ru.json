@@ -1249,5 +1249,14 @@
   "The computer closed the connection": "Компьютер закрыл соединение",
   "This phone can use {name}’s internet through the USB cable. Tap Allow, then confirm Android’s VPN request.": "Этот телефон может пользоваться интернетом {name} через USB-кабель. Нажмите «Разрешить», затем подтвердите запрос VPN от Android.",
   "Use {name}’s internet?": "Пользоваться интернетом {name}?",
-  "Using {name}’s internet over USB": "Интернет {name} через USB"
+  "Using {name}’s internet over USB": "Интернет {name} через USB",
+  "Can’t reach the relay. Check the internet connection.": "Не удаётся связаться с ретранслятором. Проверьте подключение к интернету.",
+  "Connect by ID": "Подключиться по ID",
+  "No computer with ID {id} is online. Check the ID, and that remote access is on there.": "Компьютер с ID {id} не в сети. Проверьте ID и включён ли на нём удалённый доступ.",
+  "Password": "Пароль",
+  "Remote access by ID is off on that computer.": "Удалённый доступ по ID на этом компьютере выключен.",
+  "The computer’s 12-digit ID and its password (General › Remote access on the computer). Works from anywhere.": "12-значный ID компьютера и его пароль (Общие › Удалённый доступ на компьютере). Работает откуда угодно.",
+  "The relay refused this app (its key is wrong).": "Ретранслятор отклонил это приложение (неверный ключ).",
+  "This app has no relay built in, so it can’t connect by ID.": "В этом приложении нет встроенного ретранслятора, поэтому подключиться по ID нельзя.",
+  "This isn’t the computer with that ID.": "Это не компьютер с таким ID."
 }

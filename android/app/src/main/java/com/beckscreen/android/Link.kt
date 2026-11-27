@@ -38,6 +38,7 @@ data class PairState(
     val wired: Boolean = false, // through the USB cable: no code to compare, only Allow on the computer
     val ble: Boolean = false, // through Bluetooth: the address is the pipe's, not the computer's
     val qr: Boolean = false, // the computer's QR code, on the network: no code to compare either
+    val byId: Boolean = false, // remote access by ID and password, through the relay (shared/remoteid.js)
 )
 
 class Link(
@@ -71,6 +72,10 @@ class Link(
     private var mode = "" // session | pair
     private var nw = ""
     private var pairNonce = "" // pairing through the cable: the nonce the computer sent us over adb
+    // Pairing by ID: the 12-digit ID typed (checked against the certificate) and the password (only
+    // used for the proof in pair.reveal, then forgotten).
+    private var idShort = ""
+    private var idPassword = ""
     private var seenFp = ""
     private var lastRx = 0L
     private var lastCode: String? = null
@@ -206,22 +211,25 @@ class Link(
     // the request is from the phone on its cable, and the code is confirmed here without asking
     // (only the computer the phone allowed USB debugging for could have sent the nonce).
     // qr: the nonce came in the computer's QR code instead: the same, over the network.
-    fun startPairing(address: String, port: Int, name: String, nonce: String = "", viaBle: Boolean = false, qr: Boolean = false) = run {
+    // byId: (ID, password) for remote access by ID; address and port are then the relay pipe's.
+    fun startPairing(address: String, port: Int, name: String, nonce: String = "", viaBle: Boolean = false, qr: Boolean = false, byId: Pair<String, String>? = null) = run {
         parting = false // this is a newly requested pairing, after Core revoked the old return intent
         closeSocket()
         host = null
         wired = false
         ble = viaBle
         pairNonce = nonce
-        pair = PairState("connecting", address, port, name, wired = nonce.isNotEmpty() && !qr, ble = viaBle, qr = qr)
+        idShort = byId?.first ?: ""
+        idPassword = byId?.second ?: ""
+        pair = PairState("connecting", address, port, name, wired = nonce.isNotEmpty() && !qr, ble = viaBle, qr = qr, byId = byId != null)
         open("pair", address, port, null)
         events.onChange()
     }
 
     // Pairing through Bluetooth: shown at once while the pipe opens (Core.pair), then startPairing,
     // or failed with why.
-    fun pairOpening(name: String) {
-        pair = PairState("connecting", "", 0, name, ble = true)
+    fun pairOpening(name: String, viaBle: Boolean = true) {
+        pair = PairState("connecting", "", 0, name, ble = viaBle, byId = !viaBle)
         events.onChange()
     }
 
@@ -455,6 +463,7 @@ class Link(
             nw = Proto.randomHex(16)
             val start = msg(Proto.T.PAIR_START, "v" to Proto.VERSION, "id" to store.deviceId, "name" to store.deviceName, "os" to Proto.OS, "commit" to Proto.commitOf(nw))
             if (pairNonce.isNotEmpty()) start.put("wired", pairNonce)
+            if (idShort.isNotEmpty()) start.put("method", "pw")
             raw(start)
             pair = pair?.copy(phase = "starting")
             events.onChange()
@@ -507,6 +516,21 @@ class Link(
         if (mode != "pair" || nw.isEmpty() || !Regex("^[0-9a-f]{32,128}$").matches(nonce) || nonce.length % 2 != 0) {
             return pairFailed(tr("The computer sent an invalid pairing response."))
         }
+        if (p.byId) {
+            // The certificate must be the one the typed ID comes from: nobody in between (the relay
+            // included) can stand in for the computer.
+            if (Proto.remoteIdOf(seenFp) != idShort) return pairFailed(tr("This isn’t the computer with that ID."))
+            val salt = m.optString("salt")
+            val iter = m.optInt("iter", 0)
+            if (!Regex("^[0-9a-f]{32}$").matches(salt) || iter !in 10000..5000000) return pairFailed(tr("Remote access by ID is off on that computer."))
+            val proof = runCatching { Proto.remoteProof(idPassword, salt, iter, seenFp, nonce, nw, store.deviceId) }.getOrNull()
+            idPassword = ""
+            if (proof == null) return pairFailed(tr("The computer sent an invalid pairing response."))
+            raw(msg(Proto.T.PAIR_REVEAL, "nonce" to nw, "proof" to proof))
+            pair = p.copy(phase = "waiting", code = Proto.sasCode(seenFp, nw, nonce))
+            events.onChange()
+            return
+        }
         raw(msg(Proto.T.PAIR_REVEAL, "nonce" to nw))
         pair = p.copy(phase = "code", code = Proto.sasCode(seenFp, nw, nonce))
         if (p.wired || p.qr) {
@@ -525,7 +549,9 @@ class Link(
         // Through the cable the address is this phone's own end of adb reverse: the computer's
         // network address comes from discovery when it's seen (Core.connect), else the cable again.
         // Through Bluetooth likewise: no network address yet (Core keeps the pipe for it).
-        val h = if (p.wired || p.ble) Host(id, m.optString("macName").take(64).ifEmpty { p.name }, m.optString("os", "mac"), "127.0.0.1", Proto.PORT, seenFp, token, System.currentTimeMillis())
+        // By ID through the relay likewise: later sessions find it on the network or through the relay
+        // it names in its welcome.
+        val h = if (p.wired || p.ble || p.byId) Host(id, m.optString("macName").take(64).ifEmpty { p.name }, m.optString("os", "mac"), "127.0.0.1", Proto.PORT, seenFp, token, System.currentTimeMillis())
             else Host(id, m.optString("macName").take(64).ifEmpty { p.name }, m.optString("os", "mac"), p.address, p.port, seenFp, token, System.currentTimeMillis())
         store.putHost(h, hostsKey)
         pair = null
@@ -675,6 +701,7 @@ class Link(
     }
 
     private fun pairFailed(error: String) {
+        idPassword = ""
         val p = pair ?: return
         pair = p.copy(phase = "failed", error = error, code = "")
         closeSocket()

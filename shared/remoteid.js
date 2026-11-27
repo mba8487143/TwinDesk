@@ -89,7 +89,11 @@ function macOf(keyBuf, fp, nm, nw, deviceId) {
 const ready = () => (ensure(), cfg.on) && !!cfg.key && !!cfg.salt;
 const enabled = () => ready();
 
-function view(fp) {
+// The app's fingerprint, told by shared/relay.js apply() (every app calls it on start).
+let myFp = '';
+function useFp(fp) { if (fp) myFp = fp; }
+
+function view(fp = myFp) {
   ensure();
   const id = idOf(fp);
   return { on: cfg.on, ready: ready(), id, idText: format(id), hasPassword: !!cfg.key };
@@ -134,4 +138,4 @@ function proofOf(password, saltHex, iter, fp, nm, nw, deviceId) {
   return macOf(derive(password, saltHex, iter), fp, nm, nw, deviceId);
 }
 
-module.exports = { init, idOf, format, clean, view, set, enabled, startPw, check, proofOf, events, ITER, MIN_PASSWORD };
+module.exports = { useFp, init, idOf, format, clean, view, set, enabled, startPw, check, proofOf, events, ITER, MIN_PASSWORD };

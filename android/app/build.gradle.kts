@@ -12,6 +12,12 @@ android {
         targetSdk = 36
         versionCode = 30201
         versionName = "3.2.1"
+        // BeckScreen: the relay built into the apps (shared/relay-builtin.js from branding/set-relay.js,
+        // not in git), used by Connect by ID before any computer has named one.
+        val builtin = rootProject.file("../shared/relay-builtin.js").takeIf { it.exists() }?.readText() ?: ""
+        fun builtinField(k: String) = Regex("\"$k\":\"([^\"\\\\]*)\"").find(builtin)?.groupValues?.get(1) ?: ""
+        buildConfigField("String", "RELAY_ADDR", "\"${builtinField("addr")}\"")
+        buildConfigField("String", "RELAY_KEY", "\"${builtinField("key")}\"")
     }
     // Two builds of the same app (same id and signature, so one installs over the other):
     //   standard — what people download: no notification access, SMS or Accessibility service, which

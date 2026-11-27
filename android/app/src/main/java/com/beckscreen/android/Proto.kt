@@ -215,6 +215,25 @@ object Proto {
     }
 
     fun normFingerprint(fp: String?): String = (fp ?: "").replace(":", "").lowercase()
+
+    // Remote access by ID (shared/remoteid.js; the same vectors in shared/test/remoteid.js).
+    // The computer's 12-digit ID: the first 5 bytes of sha256("beckscreen-id:" + fingerprint), mod 10^12.
+    fun remoteIdOf(fp: String): String {
+        val h = sha256(("beckscreen-id:" + normFingerprint(fp)).toByteArray(Charsets.UTF_8))
+        var n = 0L
+        for (i in 0 until 5) n = (n shl 8) or (h[i].toLong() and 0xff)
+        return (n % 1_000_000_000_000L).toString().padStart(12, '0')
+    }
+
+    // The password proof: HMAC-SHA256(PBKDF2-SHA256(password, salt, iter), label|fp|nm|nw|deviceId).
+    fun remoteProof(password: String, saltHex: String, iter: Int, fp: String, nm: String, nw: String, deviceId: String): String {
+        val spec = javax.crypto.spec.PBEKeySpec(password.toCharArray(), saltHex.unhex(), iter, 256)
+        val key = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded
+        spec.clearPassword()
+        val mac = javax.crypto.Mac.getInstance("HmacSHA256")
+        mac.init(javax.crypto.spec.SecretKeySpec(key, "HmacSHA256"))
+        return mac.doFinal("beckscreen-pw|${normFingerprint(fp)}|$nm|$nw|$deviceId".toByteArray(Charsets.UTF_8)).hex()
+    }
 }
 
 fun ByteArray.hex(): String = joinToString("") { "%02x".format(it) }

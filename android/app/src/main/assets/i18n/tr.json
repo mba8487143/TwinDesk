@@ -1249,5 +1249,14 @@
   "The computer closed the connection": "Bilgisayar bağlantıyı kapattı",
   "This phone can use {name}’s internet through the USB cable. Tap Allow, then confirm Android’s VPN request.": "Bu telefon USB kablosu üzerinden {name} bilgisayarının internetini kullanabilir. İzin ver’e dokunun, ardından Android’in VPN isteğini onaylayın.",
   "Use {name}’s internet?": "{name} internetini kullanmak istiyor musunuz?",
-  "Using {name}’s internet over USB": "USB üzerinden {name} interneti kullanılıyor"
+  "Using {name}’s internet over USB": "USB üzerinden {name} interneti kullanılıyor",
+  "Can’t reach the relay. Check the internet connection.": "Aktarıcıya ulaşılamıyor. İnternet bağlantısını kontrol edin.",
+  "Connect by ID": "Kimlikle bağlan",
+  "No computer with ID {id} is online. Check the ID, and that remote access is on there.": "{id} kimlikli bilgisayar çevrimiçi değil. Kimliği ve orada uzaktan erişimin açık olduğunu kontrol edin.",
+  "Password": "Parola",
+  "Remote access by ID is off on that computer.": "O bilgisayarda kimlikle uzaktan erişim kapalı.",
+  "The computer’s 12-digit ID and its password (General › Remote access on the computer). Works from anywhere.": "Bilgisayarın 12 haneli kimliği ve parolası (bilgisayarda Genel › Uzaktan erişim). Her yerden çalışır.",
+  "The relay refused this app (its key is wrong).": "Aktarıcı bu uygulamayı reddetti (anahtarı yanlış).",
+  "This app has no relay built in, so it can’t connect by ID.": "Bu uygulamada yerleşik bir aktarıcı yok, bu yüzden kimlikle bağlanamaz.",
+  "This isn’t the computer with that ID.": "Bu, o kimliğe sahip bilgisayar değil."
 }

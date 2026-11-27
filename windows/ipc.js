@@ -355,6 +355,9 @@ function setupIpc(ctx) {
   handle('setStartup', (on) => ctx.setStartup(on === true));
   // Not on the same network: Bluetooth on/off, and giving up on moving to Wi-Fi (netlink.js).
   handle('setNet', (partial) => change('net', partial, () => ctx.applyNet()));
+  // Remote access by ID and password (shared/remoteid.js, shared/ui-remoteid.js)
+  handle('remoteGet', () => require('../shared/remoteid.js').view());
+  handle('remoteSet', (v) => { const R = require('../shared/remoteid.js'); const r = R.set(v || {}); return { ...r, view: R.view() }; });
   handle('netCancel', () => ctx.net && ctx.net.cancel());
   handle('netJoinHotspot', (arg) => ctx.joinHotspot(arg));
   handle('netLocation', () => shell.openExternal('ms-settings:privacy-location')); // netsh's Wi-Fi commands need it (wifi.js)

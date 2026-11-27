@@ -46,16 +46,27 @@ object Relay {
 
     // A pipe to the computer through the relay: a 127.0.0.1 port to connect the session to, or null
     // when the relay can't be reached or the computer isn't there. Blocks: call it off the main thread.
-    fun open(r: RelayInfo): Int? {
+    fun open(r: RelayInfo): Int? = open(r.host, r.port, "TDR1 join ${r.id} ${r.key.ifEmpty { "-" }}")
+
+    // Remote access by ID (shared/remoteid.js): the computer is found by its 12-digit ID instead of
+    // the id it gave in a welcome (there is none before the first pairing).
+    fun openById(host: String, port: Int, key: String, short: String): Int? =
+        if (!Regex("^\\d{12}$").matches(short)) null else open(host, port, "TDR1 joinid $short ${key.ifEmpty { "-" }}")
+
+    // Why the last open failed: "key", "no", "unreachable" or "" (for the person, Core.pairById).
+    @Volatile var lastError = ""
+
+    private fun open(host: String, port: Int, joinLine: String): Int? {
+        lastError = ""
         val up = runCatching {
             Socket().apply {
                 tcpNoDelay = true
-                connect(InetSocketAddress(r.host, r.port), 8000)
+                connect(InetSocketAddress(host, port), 8000)
                 soTimeout = 16000
             }
-        }.onFailure { Log.i("BeckScreen", "relay: can't reach it (${it.message})") }.getOrNull() ?: return null
+        }.onFailure { Log.i("BeckScreen", "relay: can't reach it (${it.message})"); lastError = "unreachable" }.getOrNull() ?: return null
         val ok = runCatching {
-            up.getOutputStream().apply { write("TDR1 join ${r.id} ${r.key.ifEmpty { "-" }}\n".toByteArray()); flush() }
+            up.getOutputStream().apply { write("$joinLine\n".toByteArray()); flush() }
             val line = StringBuilder()
             val ins = up.getInputStream()
             while (line.length < 64) {
@@ -67,6 +78,7 @@ object Relay {
         }.getOrDefault("")
         if (ok != "ok") {
             Log.i("BeckScreen", "relay: ${if (ok == "key") "its key is wrong" else if (ok == "no") "the computer isn't there" else "no answer"}")
+            lastError = if (ok == "key" || ok == "no") ok else "unreachable"
             runCatching { up.close() }
             return null
         }

@@ -209,7 +209,7 @@ function apply(args) {
   const r = clean(relay);
   // Remote access by ID on: the relay also learns this computer's 12-digit ID (shared/remoteid.js).
   let short = '';
-  try { const RemoteId = require('./remoteid.js'); if (RemoteId.enabled()) short = RemoteId.idOf(fp); } catch {}
+  try { const RemoteId = require('./remoteid.js'); RemoteId.useFp(fp); if (RemoteId.enabled()) short = RemoteId.idOf(fp); } catch {}
   const k = JSON.stringify([r, fp, short]);
   if (k === applied) return;
   applied = k;

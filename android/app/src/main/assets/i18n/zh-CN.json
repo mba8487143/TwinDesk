@@ -1249,5 +1249,14 @@
   "The computer closed the connection": "电脑关闭了连接",
   "This phone can use {name}’s internet through the USB cable. Tap Allow, then confirm Android’s VPN request.": "此手机可以通过 USB 数据线使用 {name} 的网络。点按“允许”，然后确认 Android 的 VPN 请求。",
   "Use {name}’s internet?": "使用 {name} 的网络？",
-  "Using {name}’s internet over USB": "正在通过 USB 使用 {name} 的网络"
+  "Using {name}’s internet over USB": "正在通过 USB 使用 {name} 的网络",
+  "Can’t reach the relay. Check the internet connection.": "无法连接到中继。请检查网络连接。",
+  "Connect by ID": "通过 ID 连接",
+  "No computer with ID {id} is online. Check the ID, and that remote access is on there.": "ID 为 {id} 的电脑不在线。请检查 ID，并确认该电脑已开启远程访问。",
+  "Password": "密码",
+  "Remote access by ID is off on that computer.": "该电脑未开启通过 ID 远程访问。",
+  "The computer’s 12-digit ID and its password (General › Remote access on the computer). Works from anywhere.": "电脑的 12 位 ID 和密码（电脑上的 通用 › 远程访问）。在任何地方都能用。",
+  "The relay refused this app (its key is wrong).": "中继拒绝了此应用（密钥错误）。",
+  "This app has no relay built in, so it can’t connect by ID.": "此应用没有内置中继，因此无法通过 ID 连接。",
+  "This isn’t the computer with that ID.": "这不是该 ID 对应的电脑。"
 }

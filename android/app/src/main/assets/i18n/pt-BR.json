@@ -1249,5 +1249,14 @@
   "The computer closed the connection": "O computador fechou a conexão",
   "This phone can use {name}’s internet through the USB cable. Tap Allow, then confirm Android’s VPN request.": "Este celular pode usar a internet de {name} pelo cabo USB. Toque em Permitir e confirme o pedido de VPN do Android.",
   "Use {name}’s internet?": "Usar a internet de {name}?",
-  "Using {name}’s internet over USB": "Usando a internet de {name} via USB"
+  "Using {name}’s internet over USB": "Usando a internet de {name} via USB",
+  "Can’t reach the relay. Check the internet connection.": "Não foi possível acessar o relay. Verifique a conexão com a internet.",
+  "Connect by ID": "Conectar por ID",
+  "No computer with ID {id} is online. Check the ID, and that remote access is on there.": "Nenhum computador com o ID {id} está online. Verifique o ID e se o acesso remoto está ativado nele.",
+  "Password": "Senha",
+  "Remote access by ID is off on that computer.": "O acesso remoto por ID está desativado nesse computador.",
+  "The computer’s 12-digit ID and its password (General › Remote access on the computer). Works from anywhere.": "O ID de 12 dígitos do computador e a senha dele (Geral › Acesso remoto no computador). Funciona de qualquer lugar.",
+  "The relay refused this app (its key is wrong).": "O relay recusou este app (a chave está errada).",
+  "This app has no relay built in, so it can’t connect by ID.": "Este app não tem um relay integrado, então não pode conectar por ID.",
+  "This isn’t the computer with that ID.": "Este não é o computador com esse ID."
 }

@@ -444,6 +444,35 @@ class Core private constructor(val ctx: Context) : Link.Events {
         link.startPairing(use, Proto.PORT, use)
     }
 
+    // The relay built into this app (BuildConfig, from shared/relay-builtin.js), or null.
+    fun builtinRelay(): RelayInfo? = if (BuildConfig.RELAY_ADDR.isEmpty()) null
+        else RelayInfo.from(org.json.JSONObject().put("addr", BuildConfig.RELAY_ADDR).put("key", BuildConfig.RELAY_KEY).put("id", "0".repeat(32)))
+
+    // Remote access by ID and password (shared/remoteid.js): through the built-in relay, to the
+    // computer that registered that 12-digit ID. The computer still clicks Allow the first time.
+    fun pairById(idText: String, password: String) {
+        val short = idText.filter { it.isDigit() }
+        if (short.length != 12 || password.isEmpty()) return
+        val shown = short.chunked(3).joinToString(" ")
+        val r = builtinRelay()
+        link.pairOpening(shown, viaBle = false)
+        if (r == null) return link.pairUnreachable(tr("This app has no relay built in, so it can’t connect by ID."))
+        bg.execute {
+            val port = Relay.openById(r.host, r.port, r.key, short)
+            if (link.pair?.phase != "connecting" || link.pair?.port != 0) return@execute // cancelled meanwhile
+            if (port == null) {
+                link.pairUnreachable(when (Relay.lastError) {
+                    "no" -> tr("No computer with ID {id} is online. Check the ID, and that remote access is on there.", "id" to shown)
+                    "key" -> tr("The relay refused this app (its key is wrong).")
+                    else -> tr("Can’t reach the relay. Check the internet connection.")
+                })
+                return@execute
+            }
+            stopReturn()
+            link.startPairing("127.0.0.1", port, shown, byId = short to password)
+        }
+    }
+
     fun dismissInvite() {
         invite?.let { discovery.clearInvite(it.id) }
         invite = null

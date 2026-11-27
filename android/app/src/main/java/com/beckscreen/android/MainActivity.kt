@@ -709,6 +709,28 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
                 Secondary(tr("Pair")) { if (addr.isNotBlank()) core.pairAddress(addr) }
             }
         }
+        // Remote access by ID and password (Core.pairById, shared/remoteid.js): through the built-in
+        // relay, from anywhere. The computer clicks Allow the first time.
+        if (core.builtinRelay() != null) {
+            var rid by remember { mutableStateOf("") }
+            var rpw by remember { mutableStateOf("") }
+            val idOk = rid.count { it.isDigit() } == 12
+            Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(pal.line))
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(tr("Connect by ID"), color = pal.text, fontSize = 15.sp)
+                Text(tr("The computer’s 12-digit ID and its password (General › Remote access on the computer). Works from anywhere."), color = pal.muted, fontSize = 13.sp)
+                OutlinedTextField(rid, { v -> rid = v.filter { it.isDigit() || it == ' ' }.take(15) }, placeholder = { Text("482 913 557 204", color = pal.faint) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                    textStyle = androidx.compose.ui.text.TextStyle(fontSize = 15.sp, color = pal.text), shape = RoundedCornerShape(8.dp),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(rpw, { rpw = it }, placeholder = { Text(tr("Password"), color = pal.faint) }, singleLine = true, modifier = Modifier.weight(1f),
+                        textStyle = androidx.compose.ui.text.TextStyle(fontSize = 15.sp, color = pal.text), shape = RoundedCornerShape(8.dp),
+                        visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
+                    Secondary(tr("Connect")) { if (idOk && rpw.isNotEmpty()) { core.pairById(rid, rpw); rpw = "" } }
+                }
+            }
+        }
     }
 
     // Connect with Android (PeerUi.kt): another phone, beside the computer, at the bottom.

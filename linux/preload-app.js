@@ -124,6 +124,8 @@ contextBridge.exposeInMainWorld('macshare', {
   phoneInstallFull: call('phoneInstallFull'),
   phoneInstallApps: call('phoneInstallApps'),
   setNet: call('setNet'),
+  remoteGet: call('remoteGet'),
+  remoteSet: call('remoteSet'),
   wifiSetup: call('wifiSetup'),
   netCancel: call('netCancel'),
   netWifi: call('netWifi'),
