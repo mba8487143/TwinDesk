@@ -35,3 +35,6 @@ native/tdfast/target/
 mac-helper/lib/
 linux-helper/lib/
 windows/fullkvm/bin/
+
+# BeckScreen: the built-in relay (address and key), written by branding/set-relay.js
+shared/relay-builtin.js

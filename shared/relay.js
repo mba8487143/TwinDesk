@@ -185,8 +185,14 @@ function welcome() {
   return r && r.addr && r.id ? { addr: r.addr, key: cleanKey(r.key), id: r.id } : undefined;
 }
 
-// settings.net.relay as kept: {addr, key} (addr '' = none).
+// BeckScreen: the relay built into this copy (shared/relay-builtin.js, written at build time by
+// branding/set-relay.js and never committed). Used until the person sets or removes one.
+let BUILTIN = { addr: '', key: '' };
+try { const b = require('./relay-builtin.js'); if (b && parseAddr(b.addr)) BUILTIN = { addr: String(b.addr).trim(), key: cleanKey(b.key) }; } catch {}
+
+// settings.net.relay as kept: {addr, key} (addr '' = none). Never set (undefined): the built-in one.
 function clean(r) {
+  if (r === undefined || r === null || (typeof r === 'object' && r.addr === undefined)) r = BUILTIN;
   const addr = r && parseAddr(r.addr) ? String(r.addr).trim() : '';
   return { addr, key: addr ? cleanKey(r && r.key) : '' };
 }
@@ -211,4 +217,4 @@ function apply({ server, fp, relay, onState = () => {} }) {
 }
 const view = () => (host ? { ...host.view, addr: host.to ? `${host.to.host}:${host.to.port}` : '' } : { state: 'off', error: '', addr: '' });
 
-module.exports = { RelayHost, parseAddr, idOf, cleanKey, clean, readLine, use, welcome, apply, view, DEFAULT_PORT };
+module.exports = { BUILTIN, RelayHost, parseAddr, idOf, cleanKey, clean, readLine, use, welcome, apply, view, DEFAULT_PORT };

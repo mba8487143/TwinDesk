@@ -35,6 +35,14 @@ node relay/beckscreen-relay.js --port 47100 --key "a-long-random-secret"
 
 Then on the computer: **General › Your own relay**, enter the address and key. See [docs/relay.md](docs/relay.md).
 
+To build the relay into the computer apps (so nobody has to type it), run this before building:
+
+```
+node branding/set-relay.js <host:port> <key>
+```
+
+It writes `shared/relay-builtin.js`, which is in `.gitignore`, so the key never goes to git. Phones need nothing: they learn the relay from the computer.
+
 ## Building
 
 The build scripts are those of the original project: see `.github/workflows/` for each platform.
