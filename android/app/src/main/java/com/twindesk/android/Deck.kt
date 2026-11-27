@@ -242,7 +242,7 @@ class Deck(core: Core) : Feature(core) {
 fun JSONArray?.objs(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
 private fun JSONArray.removeWhere(fn: (JSONObject) -> Boolean) { for (i in length() - 1 downTo 0) if (optJSONObject(i)?.let(fn) == true) remove(i) }
 
-internal val DECK_COLORS = listOf("#2c2c2e", "#0a84ff", "#30b94d", "#ff9f0a", "#ff3b30", "#bf5af2", "#5e5ce6", "#64d2ff", "#ff2d55", "#ffd60a", "#a2845e", "#8e8e93")
+internal val DECK_COLORS = listOf("#2c2c2e", "#14a89a", "#30b94d", "#ff9f0a", "#ff3b30", "#bf5af2", "#5e5ce6", "#27b3cf", "#ff2d55", "#ffd60a", "#a2845e", "#8e8e93")
 internal fun deckColor(hex: String): Color = runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(Color(0xFF2C2C2E))
 private fun newId(p: String) = p + System.currentTimeMillis().toString(36) + (0..1295).random().toString(36)
 private const val ZONE_GRID = 12
@@ -467,7 +467,7 @@ private fun tourDone(ctx: Context, k: String) = ctx.getSharedPreferences(TOUR_PR
 private fun tourSet(ctx: Context, k: String) = ctx.getSharedPreferences(TOUR_PREFS, Context.MODE_PRIVATE).edit().putBoolean(k, true).apply()
 private fun ease(x: Float) = x.coerceIn(0f, 1f).let { it * it * (3 - 2 * it) }
 private fun span(t: Float, a: Float, b: Float) = ease((t - a) / (b - a))
-private val tourBlue = Color(0xFF0A84FF)
+private val tourBlue = Color(0xFF14A89A)
 private val tourApps = listOf(Color(0xFF30D158), Color(0xFFFF9F0A), Color(0xFFBF5AF2))
 
 // Three fingertips, sliding the way a space turns (portrait: down the screen).
@@ -779,7 +779,7 @@ private fun ColumnScope.TileSpace(core: Core, d: Deck, space: JSONObject, pageOf
                             .border(1.dp, pal.line, RoundedCornerShape(14.dp)).clickable {
                                 val id = newId("t")
                                 d.edit { l -> pageIn(l, p.optString("id"))?.optJSONArray("tiles")?.put(JSONObject().put("id", id).put("x", c).put("y", r).put("w", 1).put("h", 1)
-                                    .put("label", "").put("icon", "").put("color", "#0a84ff").put("action", JSONObject().put("k", "none"))) }
+                                    .put("label", "").put("icon", "").put("color", "#14a89a").put("action", JSONObject().put("k", "none"))) }
                                 open = id
                             },
                         contentAlignment = Alignment.Center,
@@ -1167,7 +1167,7 @@ private fun WindowSpace(d: Deck, space: JSONObject) {
                 val lit = a.optString("key") in sel
                 Box(Modifier.offset(x = maxWidth * fx, y = maxHeight * fy).size(maxWidth * fw, maxHeight * fh).padding(2.dp)
                     .clip(RoundedCornerShape(6.dp)).background(Color(0xFF2A3B5C))
-                    .border(if (lit) 2.dp else 1.dp, if (lit) Color(0xFF64D2FF) else Color.White.copy(alpha = 0.18f), RoundedCornerShape(6.dp)),
+                    .border(if (lit) 2.dp else 1.dp, if (lit) Color(0xFF27B3CF) else Color.White.copy(alpha = 0.18f), RoundedCornerShape(6.dp)),
                     contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         AppIcon(a, 26.dp)
@@ -1178,7 +1178,7 @@ private fun WindowSpace(d: Deck, space: JSONObject) {
             // Where it would go: under the dragged app, or the place tapped first.
             (hover ?: armed)?.let { z ->
                 Box(Modifier.offset(x = u * z.optInt("x"), y = v * z.optInt("y")).size(u * z.optInt("w"), v * z.optInt("h")).padding(4.dp)
-                    .clip(RoundedCornerShape(10.dp)).background(Color(0xFF0A84FF).copy(alpha = 0.5f)).border(2.dp, Color.White, RoundedCornerShape(10.dp)))
+                    .clip(RoundedCornerShape(10.dp)).background(Color(0xFF14A89A).copy(alpha = 0.5f)).border(2.dp, Color.White, RoundedCornerShape(10.dp)))
             }
             if (dragging != null) Box(Modifier.fillMaxSize().border(1.dp, Color.White.copy(alpha = 0.15f), RoundedCornerShape(14.dp)))
             Text(shownD?.str("name", 40) ?: "", color = Color.White.copy(alpha = 0.5f), fontSize = 11.sp, modifier = Modifier.align(Alignment.BottomStart).padding(8.dp))
@@ -1313,8 +1313,8 @@ private fun Mini(zones: List<JSONObject>, apps: List<JSONObject?>, m: Modifier, 
     zones.forEachIndexed { i, z ->
         val a = apps.getOrNull(i)
         Box(Modifier.offset(x = u * z.optInt("x"), y = v * z.optInt("y")).size(u * z.optInt("w", 12), v * z.optInt("h", 12)).padding(1.5.dp)
-            .clip(RoundedCornerShape(4.dp)).background(if (i < apps.size) Color(0xFF0A84FF).copy(alpha = 0.4f) else Color.White.copy(alpha = 0.06f))
-            .border(1.dp, if (i < apps.size) Color(0xFF64D2FF) else Color.White.copy(alpha = 0.2f), RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
+            .clip(RoundedCornerShape(4.dp)).background(if (i < apps.size) Color(0xFF14A89A).copy(alpha = 0.4f) else Color.White.copy(alpha = 0.06f))
+            .border(1.dp, if (i < apps.size) Color(0xFF27B3CF) else Color.White.copy(alpha = 0.2f), RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
             if (a != null) AppIcon(a, minOf(minOf(u * z.optInt("w", 12), v * z.optInt("h", 12)) * 0.6f, icon))
         }
     }
@@ -1396,7 +1396,7 @@ private fun TileEditor(core: Core, d: Deck, t: JSONObject, page: JSONObject, clo
     val id = t.optString("id")
     var label by remember(id) { mutableStateOf(t.str("label", 40)) }
     var icon by remember(id) { mutableStateOf(t.str("icon", 16)) }
-    var color by remember(id) { mutableStateOf(t.optString("color", "#0a84ff")) }
+    var color by remember(id) { mutableStateOf(t.optString("color", "#14a89a")) }
     var w by remember(id) { mutableStateOf(t.optInt("w", 1)) }
     var h by remember(id) { mutableStateOf(t.optInt("h", 1)) }
     var action by remember(id) { mutableStateOf(JSONObject((t.optJSONObject("action") ?: JSONObject().put("k", "none")).toString())) }

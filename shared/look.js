@@ -2,15 +2,15 @@
 // The window's look (General › Appearance), in the main process of each app: the style (Glass, the
 // default, or Simple; shared/ui-glass.css), the theme (System, Light, Dark) and the accent colour.
 // settings.ui.style, settings.ui.theme and settings.ui.accent; an empty accent
-// follows the system's accent colour (macOS and Windows; Linux has none to read: blue).
+// is BeckScreen's teal (FALLBACK). osAccent() is kept for reference but no longer used by default.
 // A local preference, never synchronized to another device.
 'use strict';
 
 const THEMES = ['system', 'light', 'dark'];
 const STYLES = ['glass', 'simple'];
 // The swatches offered beside "System"; any #rrggbb is accepted.
-const ACCENTS = ['#0a84ff', '#5e5ce6', '#bf5af2', '#d6409f', '#ff375f', '#ff453a', '#ff7a59', '#ff9f0a', '#30d158', '#00c7be', '#32ade6', '#ac8e68', '#8e8e93'];
-const FALLBACK = '#0a84ff';
+const ACCENTS = ['#14a89a', '#5e5ce6', '#bf5af2', '#d6409f', '#ff375f', '#ff453a', '#ff7a59', '#ff9f0a', '#30d158', '#00c7be', '#32ade6', '#ac8e68', '#8e8e93'];
+const FALLBACK = '#14a89a';
 const HEX = /^#[0-9a-f]{6}$/;
 
 const style = (v) => (STYLES.includes(v) ? v : 'glass');
@@ -30,7 +30,7 @@ function osAccent(systemPreferences) {
 function view(ui, systemPreferences) {
   const os = osAccent(systemPreferences);
   const a = accent(ui && ui.accent);
-  return { style: style(ui && ui.style), theme: theme(ui && ui.theme), accent: a, os: os || FALLBACK, color: a || os || FALLBACK, accents: ACCENTS };
+  return { style: style(ui && ui.style), theme: theme(ui && ui.theme), accent: a, os: FALLBACK, color: a || FALLBACK, accents: ACCENTS };
 }
 
 // nativeTheme.themeSource for a theme choice. On Linux, "system" is left to linux/theme.js.

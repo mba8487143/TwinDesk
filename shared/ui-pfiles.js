@@ -18,7 +18,7 @@ UI.tab({
   order: 8,
   title: tr('Phone Files'),
   icon: 'folder',
-  color: 'linear-gradient(#64d2ff, #0a84ff)',
+  color: 'linear-gradient(#27b3cf, #14a89a)',
   desc: tr('Browse the phone’s storage and copy files both ways. No wireless debugging needed.'),
   for: ['android', 'ios'], // a phone's: Android, iPhone or iPad (shared/ui-kinds.js)
   wifiOnly: true, // files are too big for Bluetooth: Connect with Wi-Fi Direct on top, nothing loads

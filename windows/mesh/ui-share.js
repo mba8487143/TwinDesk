@@ -10,7 +10,7 @@ UI.tab({
   title: 'Share screen',
   heading: '{me}’s screen on {name}',
   icon: 'display',
-  color: 'linear-gradient(#5ac8fa, #0a84ff)',
+  color: 'linear-gradient(#15d1b8, #14a89a)',
   desc: 'See {me} in a window on the other computer.',
   master: { get: (s) => s.pcScreen.mode !== 'off', set: (v) => UI.api.setPcScreenMode(v ? 'last' : 'off') },
   badge: (s) => (s.pcScreen.mode !== 'off' ? 'on' : ''), // sharing on, as the Mac's (watched or not)
@@ -93,7 +93,7 @@ UI.tab({
       for (const d of displays) {
         const who = targets.filter((t) => t.mode === 'mirror' && t.monitor === d.id).map((t) => t.name);
         const box = el('div', { text: [UI.monitorLabel(d.name + (d.primary ? ' (main)' : '')), d.w + ' × ' + d.h].concat(who.length ? ['→ ' + who.join(', ')] : []).join(String.fromCharCode(10)) });
-        box.style.cssText = `position:absolute;box-sizing:border-box;border:1px solid var(--accent,#0a84ff);border-radius:4px;font-size:11px;white-space:pre;overflow:hidden;padding:2px 4px;opacity:${who.length ? 1 : 0.6};`
+        box.style.cssText = `position:absolute;box-sizing:border-box;border:1px solid var(--accent,#14a89a);border-radius:4px;font-size:11px;white-space:pre;overflow:hidden;padding:2px 4px;opacity:${who.length ? 1 : 0.6};`
           + `left:${(d.x - x0) * k}px;top:${(d.y - y0) * k}px;width:${d.w * k}px;height:${d.h * k}px`;
         map.append(box);
       }

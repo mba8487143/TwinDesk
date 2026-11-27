@@ -24,9 +24,9 @@
     ['saver', t('Battery saver'), 'M3.5 6.5h11v7h-11z M14.5 8.5h2v3h-2 M9 8v4 M7 10h4'],
   ];
   const QS_COLOR = {
-    wifi: 'linear-gradient(#5ac8fa, #007aff)', bluetooth: 'linear-gradient(#5ac8fa, #007aff)', data: 'linear-gradient(#5ee07a, #30b94d)',
+    wifi: 'linear-gradient(#15d1b8, #14a89a)', bluetooth: 'linear-gradient(#15d1b8, #14a89a)', data: 'linear-gradient(#5ee07a, #30b94d)',
     hotspot: 'linear-gradient(#5ee07a, #30b94d)', torch: 'linear-gradient(#ffd60a, #ff9f0a)', dnd: 'linear-gradient(#7d7aff, #5856d6)',
-    rotate: 'linear-gradient(#64d2ff, #30b0c7)', saver: 'linear-gradient(#ffd60a, #ff9f0a)',
+    rotate: 'linear-gradient(#27b3cf, #30b0c7)', saver: 'linear-gradient(#ffd60a, #ff9f0a)',
   };
   const QS_STANDARD = { rows: 1, items: ['wifi', 'bluetooth', 'dnd', 'torch'].map((id) => ({ id, s: 's' })) }; // the rest under Customize › Add
   // Shortcuts: what's done with the phone from here in a click; pages as their own sidebar tiles.
@@ -124,10 +124,10 @@
         // shortcuts
         const ringing = !!(ctl && ctl.ringing);
         shortcuts.render([
-          { id: 'show', label: t('Show screen'), icon: GLYPH.show, color: 'linear-gradient(#5ac8fa, #007aff)', state: ready ? devName : t('Needs wireless debugging (Connection)'), run: () => ready && api.phoneScreen(true) },
+          { id: 'show', label: t('Show screen'), icon: GLYPH.show, color: 'linear-gradient(#15d1b8, #14a89a)', state: ready ? devName : t('Needs wireless debugging (Connection)'), run: () => ready && api.phoneScreen(true) },
           { id: 'ring', label: ringing ? t('Stop ringing') : t('Ring'), icon: GLYPH.ring, color: 'linear-gradient(#ff6961, #ff3b30)', has: can('ring'), on: ringing, state: t('Find {phone}', { phone: devName }), run: () => doIt({ do: ringing ? 'ringStop' : 'ring' }) },
           { id: 'lock', label: t('Lock'), icon: GLYPH.lock, color: 'linear-gradient(#8e8e93, #48484a)', has: can('lock'), state: devName, run: () => doIt({ do: 'lock' }) },
-          { id: 'files', label: t('Send files'), icon: GLYPH.send, color: 'linear-gradient(#64d2ff, #0a84ff)', state: t('To {phone}', { phone: devName }), run: () => api.chooseSendFiles() },
+          { id: 'files', label: t('Send files'), icon: GLYPH.send, color: 'linear-gradient(#27b3cf, #14a89a)', state: t('To {phone}', { phone: devName }), run: () => api.chooseSendFiles() },
           ...D.pageTiles(s),
         ]);
 

@@ -35,7 +35,7 @@
 .layout { display: flex; align-items: center; gap: 24px; padding: 18px; }
 .layout-grid { display: grid; grid-template-columns: 70px 150px 70px; grid-template-rows: 44px 94px 44px; gap: 6px; flex: none; }
 .screen { border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
-.mac-screen { background: linear-gradient(135deg, #5ac8fa, #0a84ff); color: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
+.mac-screen { background: linear-gradient(135deg, #15d1b8, #14a89a); color: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
 .slot { border: 1.5px dashed var(--control-line); border-radius: 6px; background: none; font-weight: 600; font-size: 12px; color: #fff; cursor: default; }
 .slot { transition: border-color 0.2s, background-color 0.2s, transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1); }
 .slot:hover { border-color: var(--accent); background: var(--accent-soft); }

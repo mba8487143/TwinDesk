@@ -11,7 +11,7 @@ UI.tab({
   heading: I18n.t('{me} on {name}'),
   icon: 'display',
   desc: I18n.t('Use {me} as a second screen for {name}.'),
-  color: 'linear-gradient(#5ac8fa, #0a84ff)',
+  color: 'linear-gradient(#15d1b8, #14a89a)',
   master: { get: (s) => s.sharing && s.sharing.on, set: (v) => UI.api.setSharing(v) },
   badge: (s) => (s.sharing && s.sharing.on ? 'on' : ''),
   build(body) {

@@ -21,7 +21,7 @@
     order: 9,
     title: tr('Mirroring'),
     icon: 'phone',
-    color: 'linear-gradient(#64d2ff, #0a84ff)',
+    color: 'linear-gradient(#27b3cf, #14a89a)',
     desc: tr('Its screen in a window here, shared from the iPhone or iPad itself.'),
     hidden: (s) => !(s && s.phone && s.phone.connected),
     build(body) {

@@ -29,7 +29,7 @@
     order: 9,
     title: tr('Mirroring'),
     icon: 'phone',
-    color: 'linear-gradient(#64d2ff, #0a84ff)',
+    color: 'linear-gradient(#27b3cf, #14a89a)',
     desc: tr('The phone’s screen in a window, with touch, mouse and keyboard.'),
     for: ['android'], // an iPhone's or iPad's: shared/ui-ios-screen.js
     hidden: (s) => !isPhone(s),
@@ -139,7 +139,7 @@
     title: tr('Apps'),
     heading: tr('Phone apps'),
     icon: 'apps',
-    color: 'linear-gradient(#5ac8fa, #007aff)',
+    color: 'linear-gradient(#15d1b8, #14a89a)',
     desc: tr('Open any phone app in its own window.'),
     for: ['android'], // an iPhone's apps can't open here (iOS gives no app them)
     hidden: (s) => !isPhone(s),

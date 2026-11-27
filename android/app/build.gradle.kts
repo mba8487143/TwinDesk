@@ -26,13 +26,13 @@ android {
             dimension = "dist"
             buildConfigField("boolean", "NOTIF_LISTENER", "false")
             buildConfigField("boolean", "ACCESSIBILITY", "false")
-            buildConfigField("boolean", "UPDATER", "true")
+            buildConfigField("boolean", "UPDATER", "false") // BeckScreen: updates off
         }
         create("full") {
             dimension = "dist"
             buildConfigField("boolean", "NOTIF_LISTENER", "true")
             buildConfigField("boolean", "ACCESSIBILITY", "true")
-            buildConfigField("boolean", "UPDATER", "true")
+            buildConfigField("boolean", "UPDATER", "false") // BeckScreen: updates off
         }
         create("fdroid") {
             dimension = "dist"

@@ -13,7 +13,7 @@ UI.tab({
   icon: 'link',
   group: 'Device',
   desc: '',
-  color: 'linear-gradient(#5ac8fa, #007aff)',
+  color: 'linear-gradient(#15d1b8, #14a89a)',
   badge: (s) => (s.discovery && (!s.discovery.on || !s.discovery.localNetwork) ? '!' : ''),
   build(body) {
     const { el, api } = UI;

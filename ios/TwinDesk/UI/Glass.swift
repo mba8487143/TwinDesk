@@ -83,8 +83,8 @@ enum TDColor {
 // The computers' accent swatches (shared/look.js ACCENTS), any #rrggbb.
 enum Accent {
     static let key = "accent"
-    static let fallback = "#0a84ff"
-    static let swatches = ["#0a84ff", "#5e5ce6", "#bf5af2", "#ff375f", "#ff453a", "#ff9f0a", "#30d158", "#00c7be", "#8e8e93"]
+    static let fallback = "#14a89a"
+    static let swatches = ["#14a89a", "#5e5ce6", "#bf5af2", "#ff375f", "#ff453a", "#ff9f0a", "#30d158", "#00c7be", "#8e8e93"]
 
     static func color(_ hex: String) -> UIColor {
         let h = hex.lowercased()

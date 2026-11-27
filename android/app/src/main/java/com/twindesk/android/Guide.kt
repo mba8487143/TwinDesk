@@ -72,7 +72,7 @@ fun WirelessGuide(core: Core, ctx: Context, v: Int) {
     Box(Modifier.fillMaxSize().background(pal.content).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Tile(Ico.display, listOf(Color(0xFF5AC8FA), Color(0xFF0A84FF)), 44)
+                Tile(Ico.display, listOf(Color(0xFF15D1B8), Color(0xFF14A89A)), 44)
                 Column(Modifier.padding(start = 14.dp)) {
                     Text(tr("Wireless debugging"), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = pal.text)
                     Text(tr("A one-time setup so {name} can show this screen and control it with a mouse and keyboard", "name" to name), color = pal.muted, fontSize = 13.5.sp)

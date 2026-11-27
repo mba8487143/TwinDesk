@@ -7,7 +7,7 @@ UI.tab({
   id: 'about',
   order: 110,
   title: I18n.t('About'),
-  color: 'linear-gradient(#64d2ff, #0a84ff)',
+  color: 'linear-gradient(#27b3cf, #14a89a)',
   desc: '',
   bottom: true,
   badge: (s) => (s.updates && s.updates.available ? '1' : ''),
@@ -58,11 +58,7 @@ UI.tab({
 
     body.append(
       hero,
-      UI.card(t('Updates'), [
-        updRow,
-        UI.row(t('Check automatically'), t('Looks for new releases on GitHub every few hours'), [updAuto]),
-        instRow,
-      ], { cls: 'keep-on' }),
+      // BeckScreen: updates are off, no Updates card.
       UI.card(t('Made by'), [
         UI.row('Inuka Asith', 'inukaasith.vercel.app', [link(t('Portfolio'), 'portfolio')]),
         UI.row(t('Source code'), 'github.com/InukaAsith/TwinDesk', [link('GitHub', 'github')]),

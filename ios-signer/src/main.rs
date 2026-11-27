@@ -87,6 +87,7 @@ use zeroize::Zeroizing;
 
 const MACHINE_NAME: &str = "TwinDesk";
 const TWINDESK_IPA: &str = "https://github.com/InukaAsith/TwinDesk/releases/latest/download/TwinDesk.ipa";
+const DOWNLOAD_OFF: bool = true;
 const MAX_IPA: u64 = 1 << 30;
 const MAX_LINE: usize = 64 * 1024;
 const ASK_SECS: u64 = 10 * 60;
@@ -382,6 +383,12 @@ async fn apps(udid: &str) -> Result<Value, Report> {
 }
 
 async fn download(to: &Path) -> Result<(), Report> {
+    // BeckScreen: the app is never downloaded from the original project's GitHub releases.
+    // Pass a local IPA ("ipa": path) instead.
+    if DOWNLOAD_OFF {
+        let _ = to;
+        bail!("Downloading the app is turned off in BeckScreen; choose an IPA file");
+    }
     use tokio::io::AsyncWriteExt;
     let client = reqwest::Client::builder().https_only(true).build()?;
     let resp = client.get(TWINDESK_IPA).send().await?.error_for_status()?;

@@ -7,7 +7,7 @@ UI.tab({
   id: 'clipboard',
   order: 40,
   title: I18n.t('Clipboard'),
-  color: 'linear-gradient(#64d2ff, #30b0c7)',
+  color: 'linear-gradient(#27b3cf, #30b0c7)',
   desc: I18n.t('Copy on one computer, paste on the other.'),
   master: { get: (s) => s.clipboard.enabled, set: (v) => UI.api.setClipboard({ enabled: v }) },
   badge: (s) => (!s.clipboard.enabled ? '' : s.link.state === 'connected' && !s.clipboard.peerAccepts ? 'warn' : 'on'),

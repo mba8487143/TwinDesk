@@ -10,7 +10,7 @@ UI.tab({
   title: 'Share screen',
   heading: '{me}’s screen on {name}',
   icon: 'display',
-  color: 'linear-gradient(#5ac8fa, #0a84ff)',
+  color: 'linear-gradient(#15d1b8, #14a89a)',
   desc: 'See {me} in a window on the other computer.',
   master: { get: (s) => s.pcScreen.mode !== 'off', set: (v) => UI.api.setPcScreenMode(v ? 'last' : 'off') },
   badge: (s) => (s.pcScreen.mode !== 'off' ? 'on' : ''), // sharing on, as the Mac's (watched or not)

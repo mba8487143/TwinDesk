@@ -149,16 +149,16 @@ fun TilesCard(core: Core) {
     val page = { tab: String -> MainActivity.openTab.value = tab }
     val now = core.pcMedia.now
     val defs = listOf(
-        Def("screen", tr("Its screen"), Ico.display, g(0xFF5AC8FA, 0xFF0A84FF), state = { name }) {
+        Def("screen", tr("Its screen"), Ico.display, g(0xFF15D1B8, 0xFF14A89A), state = { name }) {
             ctx.startActivity(Intent(ctx, ViewerActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         },
         Def("voice", tr("Voice typing"), Ico.mic, g(0xFFFF6482, 0xFFFF2D55), state = { tr("Speak, it types on {name}", "name" to name) }) { remote("voice") },
         Def("touchpad", tr("Touchpad"), Ico.touchpad, g(0xFFFFB340, 0xFFFF9500), state = { tr("And keyboard") }) { remote("pad") },
         Def("gamepad", tr("Gamepad"), Ico.gamepad, g(0xFFBF5AF2, 0xFF8944AB), state = { tr("Keys or a controller") }) { remote("gamepad") },
-        Def("air", tr("Air mouse"), Ico.air, g(0xFF5AC8FA, 0xFF30B0C7), state = { tr("Point to move") }) { remote("air") },
+        Def("air", tr("Air mouse"), Ico.air, g(0xFF15D1B8, 0xFF30B0C7), state = { tr("Point to move") }) { remote("air") },
         Def("present", tr("Presentation"), Ico.present, g(0xFFFF9F0A, 0xFFFF6B00), state = { tr("Next, previous, pointer") }) { remote("present") },
-        Def("files", tr("Send files"), Ico.send, g(0xFF64D2FF, 0xFF0A84FF), state = { tr("To Downloads") }) { pick.launch("*/*") },
-        Def("clipboard", tr("Send clipboard"), Ico.clipboard, g(0xFF64D2FF, 0xFF30B0C7), state = { tr("What’s copied here") }) {
+        Def("files", tr("Send files"), Ico.send, g(0xFF27B3CF, 0xFF14A89A), state = { tr("To Downloads") }) { pick.launch("*/*") },
+        Def("clipboard", tr("Send clipboard"), Ico.clipboard, g(0xFF27B3CF, 0xFF30B0C7), state = { tr("What’s copied here") }) {
             toast(if (core.clip.sendCurrent(true)) tr("Clipboard sent to {name}", "name" to name) else tr("Nothing to send on the clipboard"))
         },
         Def("media", if (now?.playing == true) tr("Pause") else tr("Play"), if (now?.playing == true) Ico.pause else Ico.play, g(0xFFFF6482, 0xFFBF5AF2),
@@ -171,7 +171,7 @@ fun TilesCard(core: Core) {
             on = { c?.optBoolean("ringing") == true }, state = { tr("Find {name}", "name" to name) }) { core.dev.ask(if (c?.optBoolean("ringing") == true) "ringStop" else "ring") },
         Def("dnd", tr("Do not disturb"), Ico.dnd, g(0xFF7D7AFF, 0xFF5856D6), has = { can?.optBoolean("dnd") == true && c?.has("dnd") == true },
             on = { c?.optBoolean("dnd") == true }, state = { if (c?.optBoolean("dnd") == true) tr("On") else tr("Off") }) { core.dev.ask("dnd", "on" to (c?.optBoolean("dnd") != true)) },
-        Def("bluetooth", tr("Bluetooth"), Ico.bluetooth, g(0xFF5AC8FA, 0xFF0A84FF), has = { can?.optBoolean("bluetooth") == true && c?.has("bluetooth") == true },
+        Def("bluetooth", tr("Bluetooth"), Ico.bluetooth, g(0xFF15D1B8, 0xFF14A89A), has = { can?.optBoolean("bluetooth") == true && c?.has("bluetooth") == true },
             on = { c?.optBoolean("bluetooth") == true }, state = { if (c?.optBoolean("bluetooth") == true) tr("On") else tr("Off") }) { core.dev.ask("bluetooth", "on" to (c?.optBoolean("bluetooth") != true)) },
         Def("sound", tr("Sound"), Ico.audio, g(0xFFFF6482, 0xFFFF2D55), on = { core.sync.get("audio", "in") }, state = { if (core.sync.get("audio", "in")) tr("Playing here") else tr("{name}’s sound", "name" to name) }) { page("Sound") },
         Def("camera", tr("Webcam"), Ico.camera, g(0xFFBF5AF2, 0xFF8944AB), on = { core.adb.camera.on }, state = { tr("This camera on {name}", "name" to name) }) { page("Camera") },
@@ -186,7 +186,7 @@ fun TilesCard(core: Core) {
             state = { if (core.sync.get("mic", "out")) tr("A microphone on {name}", "name" to name) else tr("Off") }) { core.sync.set("mic", "out", !core.sync.get("mic", "out")) },
         Def("notifications", tr("Notifications"), Ico.bell, g(0xFFFF6961, 0xFFFF3B30), state = { tr("Both ways") }) { page("Notifications") },
         // History's own views (History.kt).
-        Def("clipHistory", tr("Clipboard history"), Ico.history, g(0xFF64D2FF, 0xFF30B0C7), state = { tr("{count} items", "count" to core.history.clip().size) }) { History.view.value = "clip" },
+        Def("clipHistory", tr("Clipboard history"), Ico.history, g(0xFF27B3CF, 0xFF30B0C7), state = { tr("{count} items", "count" to core.history.clip().size) }) { History.view.value = "clip" },
         Def("notifHistory", tr("Notification history"), Ico.history, g(0xFFFF6961, 0xFFFF3B30), state = { tr("{count} items", "count" to core.history.notifs().size) }) { History.view.value = "notifs" },
     )
     // Deck tiles pinned here: they run on the computer as on the Deck page.
@@ -194,7 +194,7 @@ fun TilesCard(core: Core) {
         val tid = item.id.removePrefix("deck:")
         val found = core.deck.find(tid)?.first
         val a = found?.optJSONObject("action")
-        val col = deckColor(found?.optString("color") ?: "#0a84ff")
+        val col = deckColor(found?.optString("color") ?: "#14a89a")
         Def(item.id, found?.let { deckLabel(it, core.deck.platform) } ?: tr("Deck"), found?.let { DeckCatalog.symbol(deckIcon(it)) } ?: Ico.deck, listOf(col, col),
             has = { core.deck.offered && a != null && a.optString("k") !in listOf("nav", "none", "slider") && core.deck.runs(a) },
         ) { core.deck.run(tid) }

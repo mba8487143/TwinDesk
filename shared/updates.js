@@ -18,6 +18,7 @@ const RELEASES = `https://github.com/${REPO}/releases`;
 const FIRST_DELAY = 15 * 1000;
 const EVERY = 6 * 60 * 60 * 1000;
 const CHECK_MS = 15000;
+const UPDATES_OFF = true;
 
 // Escape HTML entities to prevent any injection in release notes.
 function escapeHtml(str) {
@@ -197,7 +198,9 @@ class Updates {
     this.isBusy = opts.isBusy || (() => false);
     // The Microsoft Store's copy (windows/storepkg.js): the Store updates it. Nothing is checked,
     // downloaded or installed here.
-    this.store = opts.store === true;
+    // BeckScreen: updates are turned off in every build. Nothing is ever checked, downloaded or
+    // installed, so the app makes no request to GitHub (UPDATES_OFF).
+    this.store = UPDATES_OFF || opts.store === true;
     this.self = this.store ? null : opts.selfUpdate === undefined ? makeSelf(opts.platform, this.fetch) : opts.selfUpdate;
     this.idleTimer = null;
     this.status = {
@@ -270,7 +273,7 @@ class Updates {
   }
 
   async check(manual = true) {
-    if (this.store || this.status.checking) return;
+    if (UPDATES_OFF || this.store || this.status.checking) return;
     this._set({ checking: true, error: '', promptUpdate: false });
     try {
       const url = `${API}?_=${Date.now()}`;

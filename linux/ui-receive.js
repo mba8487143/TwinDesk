@@ -13,7 +13,7 @@ UI.tab({
   title: 'Receive screen',
   heading: '{Name}’s screen on {me}',
   icon: 'receive',
-  color: 'linear-gradient(#5ac8fa, #0a84ff)',
+  color: 'linear-gradient(#15d1b8, #14a89a)',
   desc: 'See the other computer’s screen in a window here.',
   master: {
     get: (s) => s.stream.state === 'on' || !!(s.stream.remote && s.stream.remote.on),

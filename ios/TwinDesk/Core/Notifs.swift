@@ -57,7 +57,7 @@ final class PhoneInfo: Feature {
         let level = d.batteryLevel
         var m = msg(Proto.T.phoneInfo, [
             "model": core.store.model, "maker": "Apple", "release": d.systemVersion, "sdk": 0,
-            "colors": ["#0a84ff", "#5e5ce6"], "app": Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "",
+            "colors": ["#14a89a", "#5e5ce6"], "app": Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "",
             "platform": d.userInterfaceIdiom == .pad ? "ipados" : "ios", "caps": [String](),
         ])
         if level >= 0 { m["battery"] = Int(level * 100) }

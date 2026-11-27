@@ -83,9 +83,9 @@
         const ringing = !!(ctl && ctl.ringing);
         const can = (k) => !!(ctl && ctl.can && ctl.can[k]);
         shortcuts.render([
-          { id: 'show', label: t('Show screen'), icon: G.show, color: 'linear-gradient(#5ac8fa, #007aff)', state: ble ? t('Needs Wi-Fi or the cable') : t('Asks {phone} to share it', { phone: devName }), run: () => !ble && api.phoneScreen(true) },
+          { id: 'show', label: t('Show screen'), icon: G.show, color: 'linear-gradient(#15d1b8, #14a89a)', state: ble ? t('Needs Wi-Fi or the cable') : t('Asks {phone} to share it', { phone: devName }), run: () => !ble && api.phoneScreen(true) },
           { id: 'ring', label: ringing ? t('Stop ringing') : t('Ring'), icon: G.ring, color: 'linear-gradient(#ff6961, #ff3b30)', has: can('ring'), on: ringing, state: t('Find {phone}', { phone: devName }), run: () => doIt({ do: ringing ? 'ringStop' : 'ring' }) },
-          { id: 'files', label: t('Send files'), icon: G.send, color: 'linear-gradient(#64d2ff, #0a84ff)', has: !!api.chooseSendFiles, state: t('To {phone}', { phone: devName }), run: () => api.chooseSendFiles() },
+          { id: 'files', label: t('Send files'), icon: G.send, color: 'linear-gradient(#27b3cf, #14a89a)', has: !!api.chooseSendFiles, state: t('To {phone}', { phone: devName }), run: () => api.chooseSendFiles() },
           ...D.pageTiles(s),
         ]);
 

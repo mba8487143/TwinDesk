@@ -68,7 +68,7 @@ class Updates(private val core: Core) {
     fun checkNow() = core.bg.execute { check(true) }
 
     private fun check(manual: Boolean) {
-        if (checking) return
+        if (!BuildConfig.UPDATER || checking) return // BeckScreen: updates off
         checking = true
         error = ""
         core.changed()

@@ -95,7 +95,7 @@ private fun PlayTab(core: Core, name: String) {
             // The art: the computer doesn't send any, so the app's place in TwinDesk's colours.
             Box(
                 Modifier.fillMaxWidth(0.62f).aspectRatio(1f).clip(RoundedCornerShape(28.dp))
-                    .background(Brush.linearGradient(listOf(Color(0xFFFF6482), Color(0xFFBF5AF2), Color(0xFF0A84FF)))),
+                    .background(Brush.linearGradient(listOf(Color(0xFFFF6482), Color(0xFFBF5AF2), Color(0xFF14A89A)))),
                 contentAlignment = Alignment.Center,
             ) { Icon(Ico.media, null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(72.dp)) }
             Spacer(Modifier.height(18.dp))

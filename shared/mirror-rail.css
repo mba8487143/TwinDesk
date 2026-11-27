@@ -16,7 +16,7 @@ body.sound #rail, body.netsound #rail, body.mic #rail, body.sound #b-rail, body.
 }
 #rail .ctl:hover { background: var(--hover, rgba(255, 255, 255, 0.1)); }
 #rail svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-#rail .ctl.on svg, #b-rail.on svg { stroke: #0a84ff; }
+#rail .ctl.on svg, #b-rail.on svg { stroke: #14a89a; }
 /* Recording: the button red and its dot beating; the title bar's rail button too, while the rail's hidden. */
 .ctl.recording svg, body.recording:not(.rail) #b-rail svg { stroke: #ff453a; }
 .ctl .dot { stroke: none; fill: var(--text, #f5f5f7); opacity: 0.85; }

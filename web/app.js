@@ -222,7 +222,7 @@
   const save = (o) => { try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (_) {} };
   const prefs = {
     sound: true, touch: 'pad', speed: 1, tap: true, pad: {}, pen: true, control: true, pacing: 'fast', quality: 'auto', mode: 'mirror', full: false,
-    theme: 'system', accent: '#0a84ff', keepAlive: false, push: true,
+    theme: 'system', accent: '#14a89a', keepAlive: false, push: true,
     ...((load().prefs) || {}),
   };
   const savePrefs = () => { const o = load(); o.prefs = prefs; save(o); };
@@ -259,12 +259,12 @@
   const darkQ = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => prefs.theme === 'dark' || (prefs.theme !== 'light' && darkQ.matches);
   const logo = () => (isDark() ? '/logo-dark.png' : '/logo-light.png');
-  const ACCENTS = ['#0a84ff', '#5e5ce6', '#bf5af2', '#ff375f', '#ff453a', '#ff9f0a', '#30d158', '#00c7be', '#8e8e93'];
+  const ACCENTS = ['#14a89a', '#5e5ce6', '#bf5af2', '#ff375f', '#ff453a', '#ff9f0a', '#30d158', '#00c7be', '#8e8e93'];
   function applyLook() {
     const h = document.documentElement;
     h.classList.toggle('dark', isDark());
     h.classList.remove('mac');
-    h.style.setProperty('--accent', prefs.accent || '#0a84ff');
+    h.style.setProperty('--accent', prefs.accent || '#14a89a');
     const m = $('theme-color');
     if (m) requestAnimationFrame(() => { m.content = getComputedStyle(document.body).backgroundColor; });
     for (const img of document.querySelectorAll('img.logo')) img.src = logo();
@@ -678,12 +678,12 @@
   const PAGES = [
     { id: 'overview', title: tr('Overview'), icon: 'overview', c: ['#8E8E93', '#636366'], g: 1 },
     { id: 'connection', title: tr('Connection'), icon: 'link', c: ['#30D158', '#248A3D'], g: 1 },
-    { id: 'receive', title: tr('Receive screen'), short: tr('Screen'), icon: 'display', c: ['#5AC8FA', '#0A84FF'], g: 2 },
-    { id: 'send', title: tr('Send screen'), icon: 'cast', c: ['#64D2FF', '#5E5CE6'], g: 2 },
+    { id: 'receive', title: tr('Receive screen'), short: tr('Screen'), icon: 'display', c: ['#15d1b8', '#14A89A'], g: 2 },
+    { id: 'send', title: tr('Send screen'), icon: 'cast', c: ['#27b3cf', '#5E5CE6'], g: 2 },
     { id: 'remote', title: tr('Remote'), icon: 'remote', c: ['#BF5AF2', '#8944AB'], g: 3 },
-    { id: 'clipboard', title: tr('Clipboard'), icon: 'clipboard', c: ['#64D2FF', '#30B0C7'], g: 4 },
+    { id: 'clipboard', title: tr('Clipboard'), icon: 'clipboard', c: ['#27b3cf', '#30B0C7'], g: 4 },
     { id: 'notifications', title: tr('Notifications'), short: tr('Alerts'), icon: 'bell', c: ['#FF6961', '#FF3B30'], g: 4 },
-    { id: 'files', title: tr('Files'), icon: 'files', c: ['#64D2FF', '#0A84FF'], g: 4 },
+    { id: 'files', title: tr('Files'), icon: 'files', c: ['#27b3cf', '#14A89A'], g: 4 },
     { id: 'drop', title: tr('Drop'), icon: 'drop', c: ['#FFB340', '#FF9500'], g: 4 },
     { id: 'mount', title: tr('Mount'), icon: 'drive', c: ['#AEAEB2', '#636366'], g: 4 },
     { id: 'sound', title: tr('Sound'), icon: 'audio', c: ['#FF6482', '#FF2D55'], g: 5 },
@@ -691,7 +691,7 @@
     { id: 'background', title: tr('Background'), icon: 'moon', c: ['#7D7AFF', '#5E5CE6'], g: 6 },
     { id: 'shortcuts', title: tr('Shortcuts'), icon: 'bolt', c: ['#FF6482', '#BF5AF2'], g: 6 },
     { id: 'general', title: tr('General'), icon: 'general', c: ['#AEAEB2', '#636366'], g: 'bottom' },
-    { id: 'about', title: tr('About'), icon: 'about', c: ['#64D2FF', '#0A84FF'], g: 'bottom' },
+    { id: 'about', title: tr('About'), icon: 'about', c: ['#27b3cf', '#14A89A'], g: 'bottom' },
   ];
   const PAGE = Object.fromEntries(PAGES.map((p) => [p.id, p]));
   const BOTTOM = ['overview', 'receive', 'files', 'drop'];
@@ -963,9 +963,9 @@
     const installBox = installFirst();
     const serve = el('div', { class: 'desc' });
     const F = [
-      ['display', ['#5AC8FA', '#0A84FF'], tr('Screen sharing'), tr('View and control your computer, with audio')],
-      ['files', ['#64D2FF', '#0A84FF'], tr('File transfer'), tr('Send and receive files in both directions')],
-      ['clipboard', ['#64D2FF', '#30B0C7'], tr('Shared clipboard'), tr('Copy on one device, paste on the other')],
+      ['display', ['#15d1b8', '#14A89A'], tr('Screen sharing'), tr('View and control your computer, with audio')],
+      ['files', ['#27b3cf', '#14A89A'], tr('File transfer'), tr('Send and receive files in both directions')],
+      ['clipboard', ['#27b3cf', '#30B0C7'], tr('Shared clipboard'), tr('Copy on one device, paste on the other')],
       ['remote', ['#BF5AF2', '#8944AB'], tr('Remote control'), tr('Trackpad, keyboard, air mouse, slides and gamepad')],
       ['bell', ['#FF6961', '#FF3B30'], tr('Notifications'), tr('Computer notifications on your lock screen')],
       ['camera', ['#BF5AF2', '#8944AB'], tr('Camera and microphone'), tr('Use this device as a webcam')],
@@ -1038,7 +1038,7 @@
       const how = ME.apple ? el('div', { class: 'desc', html: tr('Tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>. It opens connected, with alerts on the Lock Screen.') })
         : MAC_SAFARI ? el('div', { class: 'desc', html: tr('In Safari’s menu bar, choose <b>File › Add to Dock</b>. It opens connected, in its own window.') })
           : el('div', { class: 'desc', text: tr('It opens connected in its own window, with alerts and the share menu.') });
-      box.replaceChildren(tile('down', ['#64d2ff', '#0a84ff'], 40), el('div', { class: 'ic-text' }, [el('b', { text: tr('Install TwinDesk for {name}', { name: pcName() }) }), how]),
+      box.replaceChildren(tile('down', ['#27b3cf', '#14a89a'], 40), el('div', { class: 'ic-text' }, [el('b', { text: tr('Install TwinDesk for {name}', { name: pcName() }) }), how]),
         el('div', { class: 'ic-btns' }, [ME.apple || MAC_SAFARI ? null : installBtn(), notNow].filter(Boolean)));
     };
     return box;
@@ -1171,6 +1171,7 @@
   // The newest published release's IPA on GitHub (its address, kept for this visit), or '' (none, or offline).
   let ipaAsk = null;
   function latestIpa() {
+    return Promise.resolve(''); // BeckScreen: no IPA lookups on GitHub
     if (ipaAsk) return ipaAsk;
     try { const k = sessionStorage.getItem('twindesk.web.ipa'); if (k) return (ipaAsk = Promise.resolve(k)); } catch (_) {}
     ipaAsk = fetch('https://api.github.com/repos/InukaAsith/TwinDesk/releases?per_page=15', { headers: { Accept: 'application/vnd.github+json' } })

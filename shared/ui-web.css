@@ -26,7 +26,7 @@
 .hub-bubble.out .web-del { left: -6px; }
 .hub-bubble:hover .web-del { opacity: .85; }
 /* The sidebar tile: as a phone's, with a plain tint for a wallpaper. */
-.web-wall { background: linear-gradient(160deg, #5e5ce6, #0a84ff); color: #fff; }
+.web-wall { background: linear-gradient(160deg, #5e5ce6, #14a89a); color: #fff; }
 /* Web devices under the phones and computers, spaced as they are. */
 #webdevs { display: flex; flex-direction: column; gap: 6px; margin: -6px 0 12px; }
 #webdevs:empty { display: none; }
@@ -53,10 +53,10 @@
 .web-xfer-text { flex: 1; min-width: 0; }
 .web-xfer-text .web-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .web-xfer-bar { height: 3px; border-radius: 2px; margin-top: 5px; background: rgba(127, 127, 127, 0.2); overflow: hidden; }
-.web-xfer-bar i { display: block; height: 100%; background: var(--accent, #0a84ff); transition: width 0.3s; }
+.web-xfer-bar i { display: block; height: 100%; background: var(--accent, #14a89a); transition: width 0.3s; }
 .web-xfer.in .web-xfer-bar { display: none; }
 .web-xfer-acts { display: flex; gap: 6px; flex: none; }
-.card.hub-drop { outline: 2px dashed var(--accent, #0a84ff); outline-offset: -4px; }
+.card.hub-drop { outline: 2px dashed var(--accent, #14a89a); outline-offset: -4px; }
 
 /* The web device's Overview */
 .dv-hero .device.phone.big.tablet { width: 112px; height: 140px; border-radius: 14px; }
@@ -119,7 +119,7 @@
 .mg-phone[data-step="1"] .mg-cc, .mg-phone[data-step="2"] .mg-cc { opacity: 1; transform: none; }
 .mg-row { display: flex; gap: 6px; }
 .mg-tile { display: block; flex: 1; height: 22px; border-radius: 7px; background: rgba(255, 255, 255, 0.18); }
-.mg-tile.blue { background: #0a84ff; } .mg-tile.green { background: #30d158; } .mg-tile.orange { background: #ff9f0a; }
+.mg-tile.blue { background: #14a89a; } .mg-tile.green { background: #30d158; } .mg-tile.orange { background: #ff9f0a; }
 .mg-tile.wide { height: 34px; }
 .mg-mirror { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 7px; color: #fff; font-size: 8.5px; font-weight: 600; transition: background .2s; }
 .mg-mirror-ic { width: 12px; height: 9px; flex: none; border: 1.5px solid #fff; border-radius: 2px; }

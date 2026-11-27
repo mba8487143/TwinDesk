@@ -12,7 +12,7 @@ UI.tab({
   heading: I18n.t('{name} on {me}'),
   icon: 'receive',
   desc: I18n.t('See its screen in a window here.'),
-  color: 'linear-gradient(#5ac8fa, #0a84ff)',
+  color: 'linear-gradient(#15d1b8, #14a89a)',
   // The switch is the screen window (open = watching = the other side sends).
   master: { get: (s) => !!(s.receive && s.receive.open), set: (v) => (v ? UI.api.showPcView() : UI.api.closePcView()) },
   badge: (s) => (s.receive && s.receive.status === 'live' ? 'on' : ''),

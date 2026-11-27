@@ -39,7 +39,7 @@
   // Swatches: "System" (the system's accent colour) first, then the fixed colours.
   UI.accentRow = (onChange) => {
     const box = UI.el('div', { class: 'swatches', attrs: { role: 'radiogroup', 'aria-label': t('Accent colour') } });
-    const row = UI.row(t('Accent colour'), t('System uses this computer’s accent colour'), [box]);
+    const row = UI.row(t('Accent colour'), t('Default is the BeckScreen teal'), [box]);
     let built = '';
     const buttons = [];
     const make = (value, color, label) => {
@@ -57,7 +57,7 @@
         built = key;
         box.textContent = '';
         buttons.length = 0;
-        make('', look.os, t('System'));
+        make('', look.os, t('Default'));
         for (const c of look.accents || []) make(c, c, c);
       }
       for (const b of buttons) {

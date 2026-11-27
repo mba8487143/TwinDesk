@@ -110,7 +110,7 @@
     title: 'TwinDesk Web',
     heading: 'twindesk.local (TwinDesk Web)', // the page's title; the sidebar keeps TwinDesk Web
     desc: 'Use an iPhone, iPad or any device with a web browser with this computer: no app to install. Pair it once with the QR code.',
-    color: 'linear-gradient(#5ac8fa, #007aff)',
+    color: 'linear-gradient(#15d1b8, #14a89a)',
     master: { get: (s) => !!W(s).cfg.on, set: (v) => api().webSet({ on: v }) },
     badge: (s) => (W(s).running ? (W(s).devices.some((d) => d.online) ? 'on' : '') : ''),
     build(body) {
@@ -364,9 +364,9 @@
   const like = (id, k) => ((UI.tabs.find((t) => t.id === id) || {})[k]);
   // The same on every platform, whatever order the pages load in (and whatever a platform calls its own).
   const LOOK = {
-    share: ['display', 'linear-gradient(#5ac8fa, #0a84ff)'], receive: ['receive', 'linear-gradient(#5ac8fa, #0a84ff)'],
-    remote: ['remote', 'linear-gradient(#bf5af2, #8944ab)'], clipboard: ['clipboard', 'linear-gradient(#64d2ff, #30b0c7)'],
-    notifications: ['bell', 'linear-gradient(#ff6961, #ff3b30)'], files: ['files', 'linear-gradient(#64d2ff, #0a84ff)'],
+    share: ['display', 'linear-gradient(#15d1b8, #14a89a)'], receive: ['receive', 'linear-gradient(#15d1b8, #14a89a)'],
+    remote: ['remote', 'linear-gradient(#bf5af2, #8944ab)'], clipboard: ['clipboard', 'linear-gradient(#27b3cf, #30b0c7)'],
+    notifications: ['bell', 'linear-gradient(#ff6961, #ff3b30)'], files: ['files', 'linear-gradient(#27b3cf, #14a89a)'],
     audio: ['audio', 'linear-gradient(#ff6482, #ff2d55)'], camera: ['camera', 'linear-gradient(#bf5af2, #8944ab)'],
   };
   const devPage = (id, base, extra) => UI.tab({ id, web: true, icon: (LOOK[base] || [])[0] || like(base, 'icon') || base, color: (LOOK[base] || [])[1] || like(base, 'color') || 'linear-gradient(#8e8e93, #636366)', ...extra });
@@ -479,7 +479,7 @@
         const al = d.allow || {};
         const w = W(s);
         shortcuts.render([
-          { id: 'files', label: tr('Send files'), icon: GL.files, color: 'linear-gradient(#64d2ff, #0a84ff)', has: !!d.online && al.files !== false,
+          { id: 'files', label: tr('Send files'), icon: GL.files, color: 'linear-gradient(#27b3cf, #14a89a)', has: !!d.online && al.files !== false,
             state: tr('To {name}', { name: d.name }), run: () => api().webChooseFiles({ id: d.id, kind: 'files' }) },
           { id: 'stop', label: tr('Stop screen'), icon: GL.stop, color: 'linear-gradient(#ff6961, #ff3b30)', has: !!d.watching, run: () => api().webStopScreen(d.id) },
           { id: 'disconnect', label: tr('Disconnect'), icon: GL.disconnect, color: 'linear-gradient(#8e8e93, #636366)', has: !!d.online, run: () => api().webDisconnect(d.id) },

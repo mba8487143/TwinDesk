@@ -18,7 +18,7 @@ function draw() {
   const off = (performance.now() / 8) % 600;
   for (let y = 80; y < c.height; y += 20) g.fillText(lorem.repeat(4), 20 - off + ((y * 7) % 300), y);
   const x = (performance.now() / 3) % (c.width - 200);
-  g.fillStyle = '#0a84ff'; g.fillRect(x, c.height / 2 - 100, 200, 200);
+  g.fillStyle = '#14a89a'; g.fillRect(x, c.height / 2 - 100, 200, 200);
   requestAnimationFrame(draw);
 }
 draw();

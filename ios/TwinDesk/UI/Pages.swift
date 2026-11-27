@@ -785,6 +785,7 @@ struct AboutView: View {
                         Button(copied ? tr("Copied") : tr("Copy")) { core.clip.write(core.store.deviceId); copied = true }.secondaryButton()
                     }
                 }
+                if !Updates.off { // BeckScreen: updates off
                 DenseCard(title: tr("Updates")) {
                     let u = core.updates
                     DenseRow(symbol: "arrow.triangle.2.circlepath", title: "TwinDesk", hint: updateHint, divider: false) {
@@ -808,6 +809,7 @@ struct AboutView: View {
                     ToggleRow(title: tr("Check automatically"), detail: tr("Looks for new releases on GitHub every few hours"),
                               on: Binding(get: { _ = core.tick; return core.updates.auto }, set: { core.updates.auto = $0 }))
                         .font(.subheadline).padding(.vertical, 9)
+                }
                 }
                 DenseCard(title: tr("This app")) {
                     fact("app.badge", tr("Version"), version, first: true)

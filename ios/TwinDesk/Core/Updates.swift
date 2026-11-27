@@ -15,6 +15,7 @@ final class Updates {
     private static let api = URL(string: "https://api.github.com/repos/\(repo)/releases/latest")!
     static let releases = URL(string: "https://github.com/\(repo)/releases")!
     private static let every: TimeInterval = 6 * 60 * 60
+    static let off = true // BeckScreen: updates off, nothing is ever checked
 
     private(set) var checking = false
     private(set) var latest = ""
@@ -33,7 +34,7 @@ final class Updates {
 
     // TwinDesk came on screen: a check when it's on and the last one is old enough.
     func onScreen() {
-        guard auto, !checking else { return }
+        guard !Self.off, auto, !checking else { return }
         if let at = checkedAt, Date().timeIntervalSince(at) < Self.every { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in
             guard let self = self, self.core.inFront, !self.checking else { return }
@@ -45,7 +46,7 @@ final class Updates {
     func checkNow() { check(manual: true) }
 
     private func check(manual: Bool) {
-        guard !checking else { return }
+        guard !Self.off, !checking else { return }
         checking = true
         error = ""
         core.changed()

@@ -2,7 +2,7 @@
 /* Same look as the Mac app (mac/control.css, System Settings style) so both windows match;
    Windows changes: Segoe UI, a solid sidebar (no vibrancy), no title-bar drag regions. */
 :root {
-  --accent: #0a84ff; --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent: #14a89a; --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --content: #f2f2f5; --card: #ffffff; --line: rgba(0, 0, 0, 0.08); --row-line: rgba(0, 0, 0, 0.06);
   --text: #1d1d1f; --muted: #6e6e73; --faint: #a1a1a6;
   --good: #30b94d; --warn: #e8a10c; --bad: #e5373a; --idle: #a1a1a6;

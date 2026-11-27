@@ -76,7 +76,7 @@
   const CODE = /^[A-Za-z0-9]{1,32}$/;
   const MAX_SPACES = 12, MAX_PAGES = 20, MAX_STEPS = 20, MAX_LAYOUTS = 16, MAX_ZONES = 12, MAX_SETS = 24, MAX_SET_APPS = 6;
   const GRID = [2, 8], SPAN = 4, ZONE_GRID = 12;
-  const COLORS = ['#2c2c2e', '#0a84ff', '#30b94d', '#ff9f0a', '#ff3b30', '#bf5af2', '#5e5ce6', '#64d2ff', '#ff2d55', '#ffd60a', '#a2845e', '#8e8e93'];
+  const COLORS = ['#2c2c2e', '#14a89a', '#30b94d', '#ff9f0a', '#ff3b30', '#bf5af2', '#5e5ce6', '#27b3cf', '#ff2d55', '#ffd60a', '#a2845e', '#8e8e93'];
   // The symbols every surface draws with its own icons; anything else in icon is shown as it is (an emoji).
   const SYMBOLS = [
     'play', 'pause', 'next', 'prev', 'stop', 'volume', 'volumeDown', 'mute', 'mic', 'micOff', 'speaker', 'headphones',
@@ -317,7 +317,7 @@
             t('lock', 3, 2, 1, 1, 'Lock', '', '#2c2c2e', { k: 'sys', what: 'lock' }),
             t('copy', 0, 3, 1, 1, 'Copy', '', '#30b94d', { k: 'clip', what: 'copy' }),
             t('paste', 1, 3, 1, 1, 'Paste', '', '#30b94d', { k: 'clip', what: 'paste' }),
-            t('desk', 2, 3, 1, 1, 'Desktop', '', '#0a84ff', { k: 'sys', what: 'desktop' }),
+            t('desk', 2, 3, 1, 1, 'Desktop', '', '#14a89a', { k: 'sys', what: 'desktop' }),
             t('keys', 3, 3, 1, 1, 'Shortcuts', 'keyboard', '#bf5af2', { k: 'nav', what: 'page', to: 'keys' }),
           ] },
           { id: 'keys', name: 'Shortcuts', cols: 4, rows: 4, tiles: [
@@ -329,10 +329,10 @@
             t('left', 0, 2, 1, 1, 'Left', 'left', '#2c2c2e', { k: 'keys', combo: 'ArrowLeft' }),
             t('down', 1, 2, 1, 1, 'Down', 'down', '#2c2c2e', { k: 'keys', combo: 'ArrowDown' }),
             t('right', 2, 2, 1, 1, 'Right', 'right', '#2c2c2e', { k: 'keys', combo: 'ArrowRight' }),
-            t('save', 3, 1, 1, 1, 'Save', '', '#0a84ff', { k: 'keys', combo: 'Mod+KeyS' }),
-            t('find', 3, 2, 1, 1, 'Find', '', '#0a84ff', { k: 'keys', combo: 'Mod+KeyF' }),
+            t('save', 3, 1, 1, 1, 'Save', '', '#14a89a', { k: 'keys', combo: 'Mod+KeyS' }),
+            t('find', 3, 2, 1, 1, 'Find', '', '#14a89a', { k: 'keys', combo: 'Mod+KeyF' }),
             t('switch', 0, 3, 2, 1, 'Switch apps', '', '#5e5ce6', { k: 'sys', what: 'switcher' }),
-            t('newtab', 2, 3, 1, 1, 'New tab', '', '#0a84ff', { k: 'keys', combo: 'Mod+KeyT' }),
+            t('newtab', 2, 3, 1, 1, 'New tab', '', '#14a89a', { k: 'keys', combo: 'Mod+KeyT' }),
             t('back', 3, 3, 1, 1, 'Main', 'left', '#bf5af2', { k: 'nav', what: 'page', to: 'main' }),
           ] },
         ] },

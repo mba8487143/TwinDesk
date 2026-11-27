@@ -78,7 +78,7 @@
     order: 85,
     title: 'ReZume',
     icon: 'rezume',
-    color: 'linear-gradient(#64d2ff, #0a84ff)',
+    color: 'linear-gradient(#27b3cf, #14a89a)',
     desc: tr('Pick up where you left off on your other device.'),
     badge: (s) => (s.rezume && s.rezume.on ? 'on' : ''),
     master: {

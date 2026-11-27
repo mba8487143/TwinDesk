@@ -77,12 +77,12 @@ data class Palette(
 )
 
 private val Light = Palette(
-    accent = Color(0xFF0A84FF), accentSoft = Color(0x1F0A84FF), content = Color(0xFFF2F2F5), sidebar = Color(0xFFE8E8ED), card = Color.White,
+    accent = Color(0xFF14A89A), accentSoft = Color(0x1F14A89A), content = Color(0xFFF2F2F5), sidebar = Color(0xFFE8E8ED), card = Color.White,
     line = Color(0x14000000), text = Color(0xFF1D1D1F), muted = Color(0xFF6E6E73), faint = Color(0xFFA1A1A6),
     good = Color(0xFF30B94D), warn = Color(0xFFE8A10C), bad = Color(0xFFE5373A), trackOff = Color(0x1F000000), hover = Color(0x0D000000),
 )
 private val Dark = Palette(
-    accent = Color(0xFF0A84FF), accentSoft = Color(0x380A84FF), content = Color(0xFF1E1E1F), sidebar = Color(0xFF2B2B2D), card = Color(0xFF2A2A2C),
+    accent = Color(0xFF14A89A), accentSoft = Color(0x3814A89A), content = Color(0xFF1E1E1F), sidebar = Color(0xFF2B2B2D), card = Color(0xFF2A2A2C),
     line = Color(0x12FFFFFF), text = Color(0xFFF5F5F7), muted = Color(0xFF98989D), faint = Color(0xFF6C6C70),
     good = Color(0xFF32D74B), warn = Color(0xFFFFB340), bad = Color(0xFFFF453A), trackOff = Color(0x29FFFFFF), hover = Color(0x0FFFFFFF),
 )
@@ -99,8 +99,8 @@ object Modern { var on = true }
 
 object Look {
     val THEMES = listOf("system", "light", "dark")
-    val ACCENTS = listOf(0xFF0A84FF, 0xFF5E5CE6, 0xFFBF5AF2, 0xFFFF375F, 0xFFFF453A, 0xFFFF9F0A, 0xFF30D158, 0xFF00C7BE, 0xFF8E8E93)
-    private const val FALLBACK = 0xFF0A84FF
+    val ACCENTS = listOf(0xFF14A89A, 0xFF5E5CE6, 0xFFBF5AF2, 0xFFFF375F, 0xFFFF453A, 0xFFFF9F0A, 0xFF30D158, 0xFF00C7BE, 0xFF8E8E93)
+    private const val FALLBACK = 0xFF14A89A
     var theme by androidx.compose.runtime.mutableStateOf("system")
     var accent by androidx.compose.runtime.mutableStateOf(0L) // 0: the system's
     private var prefs: android.content.SharedPreferences? = null
@@ -120,6 +120,8 @@ object Look {
         if (android.os.Build.VERSION.SDK_INT >= 31) {
             (if (dark) androidx.compose.material3.dynamicDarkColorScheme(ctx) else androidx.compose.material3.dynamicLightColorScheme(ctx)).primary
         } else Color(FALLBACK)
+    // BeckScreen: "System" shows the brand teal rather than the phone's wallpaper colour.
+    @Suppress("UNUSED_PARAMETER") fun brand(ctx: android.content.Context, dark: Boolean): Color = Color(FALLBACK)
 }
 
 @Composable
@@ -127,7 +129,7 @@ fun Theme(content: @Composable () -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     Look.load(ctx)
     val dark = when (Look.theme) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
-    val a = if (Look.accent != 0L) Color(Look.accent) else Look.system(ctx, dark)
+    val a = if (Look.accent != 0L) Color(Look.accent) else Look.brand(ctx, dark)
     val base = (if (dark) Dark else Light)
     // The phone: neutral greys, no accent in the backgrounds. The branding on the grey, the page in a
     // big rounded off-white sheet under it, white cards on that, light grey inner containers.
@@ -276,7 +278,7 @@ fun AppearanceCard() {
             Text(tr("Accent colour"), color = pal.text, fontSize = 15.sp)
             Text(tr("System uses this phone’s wallpaper colours"), color = pal.muted, fontSize = 12.5.sp)
             val ctx = androidx.compose.ui.platform.LocalContext.current
-            val sys = Look.system(ctx, isSystemInDarkTheme())
+            val sys = Look.brand(ctx, isSystemInDarkTheme())
             Row(Modifier.padding(top = 10.dp).horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 for (c in listOf(0L) + Look.ACCENTS) {
                     val color = if (c == 0L) sys else Color(c)

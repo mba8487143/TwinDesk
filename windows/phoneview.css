@@ -31,7 +31,7 @@ body[data-controls="side"] #panel { display: flex; }
 body[data-controls="side"] #stage { right: 44px; }
 #screen { max-width: 100%; max-height: 100%; outline: none; cursor: default; }
 #status { position: absolute; color: var(--muted); text-align: center; padding: 0 24px; }
-body.drop #stage { outline: 3px solid #0a84ff; outline-offset: -3px; }
+body.drop #stage { outline: 3px solid #14a89a; outline-offset: -3px; }
 body.sound #bar, body.sound #panel, body.netsound #bar, body.netsound #panel { display: none !important; }
 #bar { justify-content: flex-start; }
 #bar .tools { margin-left: auto; }

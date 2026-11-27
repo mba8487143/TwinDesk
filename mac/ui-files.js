@@ -9,7 +9,7 @@ UI.tab({
   title: I18n.t('File Sharing'),
   icon: 'globe',
   desc: I18n.t('Drag files between your computers, or share a folder.'),
-  color: 'linear-gradient(#64d2ff, #0a84ff)',
+  color: 'linear-gradient(#27b3cf, #14a89a)',
   badge: (s) => (s.files && s.files.acceptDrops ? 'on' : ''),
   build(body) {
     const { el, api } = UI;

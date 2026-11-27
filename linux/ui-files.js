@@ -11,7 +11,7 @@ UI.tab({
   title: I18n.t('File Sharing'),
   icon: 'globe',
   heading: I18n.t('File Sharing'),
-  color: 'linear-gradient(#64d2ff, #0a84ff)',
+  color: 'linear-gradient(#27b3cf, #14a89a)',
   desc: I18n.t('Send files and folders between your devices, or share a folder.'),
   badge: (s) => (s.files.dropToMac || s.files.acceptFromMac ? 'on' : ''),
   build(body) {

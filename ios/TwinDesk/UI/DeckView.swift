@@ -16,7 +16,7 @@ private func isLight(_ hex: String) -> Bool {
     guard hex.count == 7, let n = UInt32(hex.dropFirst(), radix: 16) else { return false }
     return (0.2126 * Double(n >> 16 & 255) + 0.7152 * Double(n >> 8 & 255) + 0.0722 * Double(n & 255)) / 255 > 0.62
 }
-let deckColors = ["#2c2c2e", "#0a84ff", "#30b94d", "#ff9f0a", "#ff3b30", "#bf5af2", "#5e5ce6", "#64d2ff", "#ff2d55", "#ffd60a", "#a2845e", "#8e8e93"]
+let deckColors = ["#2c2c2e", "#14a89a", "#30b94d", "#ff9f0a", "#ff3b30", "#bf5af2", "#5e5ce6", "#27b3cf", "#ff2d55", "#ffd60a", "#a2845e", "#8e8e93"]
 
 // What a tile is called (its label, or its action's name) and the symbol it shows.
 func deckLabel(_ t: JSON, _ platform: String) -> String {
@@ -732,7 +732,7 @@ struct DeckTileSpace: View {
         let id = Deck.newId("t")
         core.deck.edit { l in Deck.editPage(&l, p.str("id")) { pg in
             var ts = (pg["tiles"] as? [JSON]) ?? []
-            ts.append(["id": id, "x": x, "y": y, "w": 1, "h": 1, "label": "", "icon": "", "color": "#0a84ff", "action": ["k": "none"]])
+            ts.append(["id": id, "x": x, "y": y, "w": 1, "h": 1, "label": "", "icon": "", "color": "#14a89a", "action": ["k": "none"]])
             pg["tiles"] = ts
         } }
         open = EditTarget(id: id)
@@ -1565,7 +1565,7 @@ struct DeckTileEditor: View {
     @State private var label = ""
     @State private var icon = ""
     @State private var emoji = ""
-    @State private var color = "#0a84ff"
+    @State private var color = "#14a89a"
     @State private var w = 1
     @State private var h = 1
     @State private var action: JSON = ["k": "none"]
@@ -1675,7 +1675,7 @@ struct DeckTileEditor: View {
         label = t.str("label", max: 40)
         let i = t.str("icon", max: 16)
         if DeckCatalog.sf[i] != nil || i.isEmpty { icon = i } else { emoji = i }
-        color = t.str("color", max: 7).isEmpty ? "#0a84ff" : t.str("color", max: 7)
+        color = t.str("color", max: 7).isEmpty ? "#14a89a" : t.str("color", max: 7)
         w = t.int("w", 1); h = t.int("h", 1)
         action = t.obj("action") ?? ["k": "none"]
         pinned = TileLayout.pinned(core.store, tileId)

@@ -142,26 +142,26 @@ private fun grad(a: Long, b: Long) = listOf(Color(a), Color(b))
 private enum class Tab(val title: String, val icon: ImageVector, val colors: List<Color>, val group: String) {
     // Overview: the computer itself, only while connected; Connection: pairing, Nearby, the link.
     Overview("Overview", Ico.overview, grad(0xFF8E8E93, 0xFF636366), ""),
-    Connection("Connection", Ico.link, grad(0xFF5AC8FA, 0xFF0A84FF), ""),
+    Connection("Connection", Ico.link, grad(0xFF15D1B8, 0xFF14A89A), ""),
     // On the computer, from this phone (Hub.kt): their settings here.
     Calls("Calls", Ico.call, grad(0xFF5EE07A, 0xFF30B94D), "Phone"),
     Messages("Messages", Ico.message, grad(0xFF5EE07A, 0xFF30B94D), "Phone"),
     Photos("Photos", Ico.photo, grad(0xFFFFD60A, 0xFFFF9F0A), "Phone"),
-    FileAccess("File access", Ico.folder, grad(0xFF64D2FF, 0xFF0A84FF), "Phone"),
-    Screen("Screen", Ico.display, grad(0xFF5AC8FA, 0xFF0A84FF), "Display"),
+    FileAccess("File access", Ico.folder, grad(0xFF27B3CF, 0xFF14A89A), "Phone"),
+    Screen("Screen", Ico.display, grad(0xFF15D1B8, 0xFF14A89A), "Display"),
     Cursor("Mouse", Ico.cursor, grad(0xFFFFB340, 0xFFFF9500), "Input"),
     Keyboard("Keyboard", Ico.keyboard, grad(0xFFD1D1D6, 0xFF8E8E93), "Input"),
     Remote("Remote", Ico.remote, grad(0xFFBF5AF2, 0xFF8944AB), "Input"),
     Deck("Deck", Ico.deck, grad(0xFFBF5AF2, 0xFF5E5CE6), "Input"), // only while the computer offers it (Deck.kt)
-    Clipboard("Clipboard", Ico.clipboard, grad(0xFF64D2FF, 0xFF30B0C7), "Share"),
+    Clipboard("Clipboard", Ico.clipboard, grad(0xFF27B3CF, 0xFF30B0C7), "Share"),
     Notifications("Notifications", Ico.bell, grad(0xFFFF6961, 0xFFFF3B30), "Share"),
-    Files("Files", Ico.files, grad(0xFF64D2FF, 0xFF0A84FF), "Share"),
-    Rezume("ReZume", Ico.rezume, grad(0xFF64D2FF, 0xFF0A84FF), "Share"),
+    Files("Files", Ico.files, grad(0xFF27B3CF, 0xFF14A89A), "Share"),
+    Rezume("ReZume", Ico.rezume, grad(0xFF27B3CF, 0xFF14A89A), "Share"),
     Sound("Sound", Ico.audio, grad(0xFFFF6482, 0xFFFF2D55), "More"),
     Media("Media", Ico.media, grad(0xFFFF6482, 0xFFBF5AF2), "More"),
     Camera("Camera", Ico.camera, grad(0xFFBF5AF2, 0xFF8944AB), "More"),
     General("General", Ico.general, grad(0xFFAEAEB2, 0xFF636366), "bottom"),
-    About("About", Ico.about, grad(0xFF64D2FF, 0xFF0A84FF), "bottom"),
+    About("About", Ico.about, grad(0xFF27B3CF, 0xFF14A89A), "bottom"),
 }
 
 // Another phone holds the session (Peer.kt; one at a time, so no computer): the pages are that
@@ -2021,7 +2021,7 @@ private fun AboutPage(core: Core, v: Int) {
     val open = { url: String -> ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     val u = core.updates
     if (!BuildConfig.UPDATER) MacCard(tr("Updates")) {
-        MacRow("TwinDesk", tr("Version {current}. F-Droid installs new versions.", "current" to u.current), first = true)
+        MacRow("BeckScreen", tr("Version {current}", "current" to u.current), first = true)
     } else MacCard(tr("Updates")) {
         @Suppress("UNUSED_EXPRESSION") v
         MacRow(

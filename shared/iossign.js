@@ -55,6 +55,7 @@ const DEVICE_WAIT_MS = 30 * 1000; // a refresh the iPhone asked for waits this l
 const MAX_LINE = 256 * 1024;
 const MAX_STATE = 64 * 1024;
 const MAX_IPA = 4 * 1024 * 1024 * 1024;
+const RELEASE_OFF = true;
 const RELEASE_API = 'https://api.github.com/repos/InukaAsith/TwinDesk/releases/latest';
 const RELEASE_MS = 6 * 60 * 60 * 1000;
 const { compare } = require('./updates.js');
@@ -164,6 +165,7 @@ class IosSign extends EventEmitter {
 
   // The latest release's version, for Update TwinDesk (looked up at most every 6 hours).
   async _release(force = false) {
+    if (RELEASE_OFF) return; // BeckScreen: no release lookups on GitHub
     if (this.cfg().on !== true || this.releasing || (!force && Date.now() - this.latestAt < RELEASE_MS)) return;
     this.releasing = true;
     try {

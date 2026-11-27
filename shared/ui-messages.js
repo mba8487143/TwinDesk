@@ -72,7 +72,7 @@ UI.tab({
   order: 6,
   title: tr('Messages'),
   icon: 'message',
-  color: 'linear-gradient(#64d2ff, #0a84ff)',
+  color: 'linear-gradient(#27b3cf, #14a89a)',
   desc: tr('Read and send your phone’s texts here.'),
   for: ['android'], // iOS gives no app its calls or texts (shared/ui-kinds.js)
   master: { get: (s) => !!(s.hub && s.hub.messages), set: (v) => UI.api.hub({ do: 'set', what: 'messages', on: v }) },

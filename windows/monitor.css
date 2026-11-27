@@ -72,7 +72,7 @@ body.framegen #video { opacity: 0; }
 #drop-status.ok { color: #6ee787; }
 #drop-status.bad { color: #ff8a80; }
 #drop-status.hidden { display: none; }
-body.dragging #video { outline: 3px solid #0a84ff; outline-offset: -3px; }
+body.dragging #video { outline: 3px solid #14a89a; outline-offset: -3px; }
 /* Toolbar: top centre, in when the pointer reaches the top edge (monitor-bar.js). */
 #bar {
   position: fixed;

@@ -11,7 +11,7 @@ UI.tab({
   heading: I18n.t('{me} on {name}'),
   icon: 'display',
   desc: I18n.t('Use {me} as a second screen for {name}.'),
-  color: 'linear-gradient(#5ac8fa, #0a84ff)',
+  color: 'linear-gradient(#15d1b8, #14a89a)',
   master: { get: (s) => s.sharing && s.sharing.on, set: (v) => UI.api.setSharing(v) },
   badge: (s) => (s.sharing && s.sharing.on ? 'on' : ''),
   build(body) {
@@ -108,7 +108,7 @@ UI.tab({
       for (const d of displays) {
         const who = targets.filter((t) => t.mode === 'mirror' && t.displayId === d.id).map((t) => t.name);
         const box = el('div', { text: [UI.monitorLabel(d.name) + (d.primary ? I18n.t(' (main)') : ''), d.w + ' × ' + d.h].concat(who.length ? ['→ ' + who.join(', ')] : []).join(String.fromCharCode(10)) });
-        box.style.cssText = `position:absolute;box-sizing:border-box;border:1px solid var(--accent,#0a84ff);border-radius:4px;font-size:11px;white-space:pre;overflow:hidden;padding:2px 4px;opacity:${who.length ? 1 : 0.6};`
+        box.style.cssText = `position:absolute;box-sizing:border-box;border:1px solid var(--accent,#14a89a);border-radius:4px;font-size:11px;white-space:pre;overflow:hidden;padding:2px 4px;opacity:${who.length ? 1 : 0.6};`
           + `left:${(d.x - x0) * k}px;top:${(d.y - y0) * k}px;width:${d.w * k}px;height:${d.h * k}px`;
         map.append(box);
       }

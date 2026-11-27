@@ -4,7 +4,7 @@
    floating tab bar (narrow) or a sidebar with the page centred beside it (html.wide). Dark: html.dark
    (General › Theme; System follows the device), in neutral greys. */
 :root {
-  --accent: #0a84ff;
+  --accent: #14a89a;
   --outer: color-mix(in srgb, #ededf2 91%, var(--accent));
   --sheet: color-mix(in srgb, var(--outer) 35%, #fff);
   --card: #fff;
@@ -404,7 +404,7 @@ html.dark .dv-hero { background: color-mix(in srgb, var(--card) 96%, var(--accen
 .qr-sheet { position: fixed; inset: 0; z-index: 200; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 24px 16px;
   background: rgba(0, 0, 0, .88); color: #fff; text-align: center; }
 .qr-sheet .desc { color: rgba(255, 255, 255, .8); max-width: 320px; }
-.qr-sheet a { color: #64d2ff; }
+.qr-sheet a { color: #27b3cf; }
 .qr-frame { position: relative; width: min(80vw, 340px); aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #000; }
 .qr-video { width: 100%; height: 100%; object-fit: cover; }
 .qr-aim { position: absolute; inset: 14%; border: 3px solid rgba(255, 255, 255, .9); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .25); }

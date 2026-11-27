@@ -21,7 +21,7 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--text); font
 #fullBtn { margin-left: 2px; }
 #panelBtn:hover, #fullBtn:hover, #b-pin:hover, #b-rail:hover { background: var(--hover); }
 #panelBtn svg, #fullBtn svg, #b-pin svg, #b-rail svg { width: 15px; height: 15px; fill: none; stroke: var(--text); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-#panelBtn.on svg, #b-pin.on svg { stroke: #0a84ff; }
+#panelBtn.on svg, #b-pin.on svg { stroke: #14a89a; }
 /* The panel button off: only the title, like a clean window. Fullscreen: only the picture. */
 body.nopanel .tools { display: none; }
 body.nopanel #via { margin-right: auto; }
@@ -36,5 +36,5 @@ body.app #b-recents, body.app #b-notifs, body.app #b-rotate { display: none; }
 body.camera #b-torch, body.camera #b-flip, body.camera #b-zoomin, body.camera #b-zoomout { display: grid; }
 body.camera #b-back, body.camera #b-home, body.camera #b-recents, body.camera #b-notifs, body.camera #b-rotate { display: none; }
 button.active { background: rgba(10, 132, 255, 0.4); }
-body.drop #stage { outline: 3px solid #0a84ff; outline-offset: -3px; }
+body.drop #stage { outline: 3px solid #14a89a; outline-offset: -3px; }
 body.sound #bar { display: none; }
