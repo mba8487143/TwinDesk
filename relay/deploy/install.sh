@@ -9,7 +9,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 
 # Node 18+ (the relay needs 16+ and no packages)
 if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 16 ]; then
-  apt-get update -y
+  # A third-party repo with a changed label (e.g. ondrej/php) must not stop the install.
+  apt-get update -y --allow-releaseinfo-change || apt-get update -y || true
   apt-get install -y nodejs
   if [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 16 ]; then
     echo "This system's nodejs is older than 16. Install Node 18+ first (e.g. Ubuntu 24.04, or nodesource.com)."; exit 1
