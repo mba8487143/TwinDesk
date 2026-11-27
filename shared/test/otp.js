@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/otp.js: the one-time code in a notification (Copy on Overview and the toast), and only that.
 'use strict';
 

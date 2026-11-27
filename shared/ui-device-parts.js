@@ -1,15 +1,15 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The pieces every device's Overview is made of (Mac, PC and Linux). Each kind of device has its
 // own Overview page that puts them together:
 //   shared/ui-device-pc.js       another computer
 //   shared/ui-device-android.js  an Android phone
 //   shared/ui-device-ios.js      an iPhone or iPad
-// (TwinDesk Web devices: shared/ui-web.js.)
+// (BeckScreen Web devices: shared/ui-web.js.)
 // The pieces: the page's setup, the hero (picture, name, link, battery, the actions, the facts),
 // what plays there, ReZume's offer, and below: the notifications on the left, on the right the
 // clipboard's recent items, the most used apps (a phone that says them) and a drop zone that sends
 // files. A column with nothing in it gives the other the whole width; with nothing on, none of it
-// shows. What the other side doesn't report (an older TwinDesk) is left out, not shown as off.
+// shows. What the other side doesn't report (an older BeckScreen) is left out, not shown as off.
 'use strict';
 
 (function () {
@@ -148,7 +148,7 @@
       else pic.style.removeProperty('--phone-wall');
     },
 
-    // Which TwinDesk it runs (dev.state's app: shared/appinfo.js), red when older than this one.
+    // Which BeckScreen it runs (dev.state's app: shared/appinfo.js), red when older than this one.
     version(ctl) {
       const ac = ctl && ctl.appCheck;
       if (!ac) return null;
@@ -178,7 +178,7 @@
     // A page as a tile, with its sidebar icon and colour (left out where there's no such page);
     // has: shown for this device now.
     // Every page in the sidebar for the device in session (Overview aside), as tiles: shortcuts to any of them.
-    // TwinDesk Web's own pages (def.web) are a browser's, not this device's; one page per family
+    // BeckScreen Web's own pages (def.web) are a browser's, not this device's; one page per family
     // (variantOf), in the sidebar's order, each with the sidebar's icon.
     pageTiles(s) {
       const order = [...document.querySelectorAll('#nav .nav-item[data-base]')].map((b) => b.dataset.base);
@@ -206,7 +206,7 @@
     // color: a CSS gradient, has, on, state, title (its tooltip), run}], drawn again only when something in them changed.
     tiles({ key, standard, onDraw = () => {} }) {
       const { el } = UI;
-      const store = 'twindesk.tiles.' + key;
+      const store = 'beckscreen.tiles.' + key;
       const load = () => {
         try {
           const o = JSON.parse(localStorage.getItem(store) || 'null');

@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Send to Computer, in the share sheet: what's shared (files, photos, videos, a link, text) goes to
-// TwinDesk (the app, on 127.0.0.1:47831, ShareIn.swift there), which sends it over its session:
+// BeckScreen (the app, on 127.0.0.1:47831, ShareIn.swift there), which sends it over its session:
 // files as File Sharing's, text and links to the computer's clipboard. Through the app, as Share
 // Screen does: no pairing, App Group or certificate of the extension's own. When the app isn't
-// running (iOS ended it) there's nothing to hand them to: it says to open TwinDesk.
+// running (iOS ended it) there's nothing to hand them to: it says to open BeckScreen.
 //
 // To the app: a JSON line, then for a file its bytes:
 //   {"t":"hello"}  {"t":"file","name","size"} <size bytes>  {"t":"text","text"}  {"t":"end"}
@@ -73,7 +73,7 @@ final class ShareViewController: UIViewController {
     @objc private func close() {
         conn?.cancel()
         if finished { extensionContext?.completeRequest(returningItems: nil) }
-        else { extensionContext?.cancelRequest(withError: NSError(domain: "TwinDesk", code: 1)) }
+        else { extensionContext?.cancelRequest(withError: NSError(domain: "BeckScreen", code: 1)) }
     }
 
     private func show(_ title: String, _ text: String, done: Bool = false) {
@@ -159,7 +159,7 @@ final class ShareViewController: UIViewController {
     // ---- to the app ----
 
     private func deliver(_ items: [Item]) {
-        if items.isEmpty { return show(tr("Nothing to send"), tr("TwinDesk couldn’t read what was shared."), done: true) }
+        if items.isEmpty { return show(tr("Nothing to send"), tr("BeckScreen couldn’t read what was shared."), done: true) }
         for it in items { if case .file(let u, _) = it { total += Int64((try? u.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0) } }
         let c = NWConnection(host: "127.0.0.1", port: 47831, using: .tcp)
         conn = c
@@ -176,7 +176,7 @@ final class ShareViewController: UIViewController {
                     let to = (o["to"] as? String) ?? ""
                     let on = o["connected"] as? Bool == true
                     self.show(on ? tr("Sending to {name}", ["name": to.isEmpty ? tr("the computer") : to]) : tr("Send to Computer"),
-                              on ? self.summary(items) : tr("TwinDesk isn’t connected: they go when it is."))
+                              on ? self.summary(items) : tr("BeckScreen isn’t connected: they go when it is."))
                     self.send(items, 0)
                 }
             case .failed, .waiting: if !started { started = true; self.notRunning() }
@@ -197,7 +197,7 @@ final class ShareViewController: UIViewController {
 
     private func notRunning() {
         conn?.cancel()
-        show(tr("TwinDesk isn’t running"), tr("Open TwinDesk, then share again. With Stay connected on (General) it keeps running in the background and this works from anywhere."), done: true)
+        show(tr("BeckScreen isn’t running"), tr("Open BeckScreen, then share again. With Stay connected on (General) it keeps running in the background and this works from anywhere."), done: true)
     }
 
     private func line(_ o: [String: Any]) {
@@ -212,7 +212,7 @@ final class ShareViewController: UIViewController {
             return readLine(timeout: 30) { o in
                 let on = o?["sent"] as? Bool == true
                 self.show(o == nil ? tr("Something went wrong") : on ? tr("Sent") : tr("Waiting to send"),
-                          o == nil ? tr("TwinDesk stopped answering.") : on ? tr("It’s on its way to the computer.") : tr("TwinDesk sends them once it’s connected."), done: true)
+                          o == nil ? tr("BeckScreen stopped answering.") : on ? tr("It’s on its way to the computer.") : tr("BeckScreen sends them once it’s connected."), done: true)
                 if o != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { self.close() } }
             }
         }
@@ -235,7 +235,7 @@ final class ShareViewController: UIViewController {
                 left -= Int64(n)
                 conn?.send(content: d, completion: .contentProcessed { [weak self] e in
                     guard let self = self else { return }
-                    if e != nil { return self.show(tr("Something went wrong"), tr("TwinDesk stopped answering."), done: true) }
+                    if e != nil { return self.show(tr("Something went wrong"), tr("BeckScreen stopped answering."), done: true) }
                     self.sent += Int64(n)
                     self.lastProgress = Date()
                     let p = self.total > 0 ? Float(Double(self.sent) / Double(self.total)) : 0
@@ -247,7 +247,7 @@ final class ShareViewController: UIViewController {
         }
     }
 
-    // TwinDesk stopped taking the bytes (iOS suspended it behind this app): said, not waited on forever.
+    // BeckScreen stopped taking the bytes (iOS suspended it behind this app): said, not waited on forever.
     private var watching = false
     private func watchStall() {
         if watching { return }
@@ -257,7 +257,7 @@ final class ShareViewController: UIViewController {
                 guard let self = self, !self.finished else { return }
                 if Date().timeIntervalSince(self.lastProgress) > 20 {
                     self.conn?.cancel()
-                    return self.show(tr("TwinDesk stopped answering"), tr("iOS paused it in the background. Open TwinDesk, then share again."), done: true)
+                    return self.show(tr("BeckScreen stopped answering"), tr("iOS paused it in the background. Open BeckScreen, then share again."), done: true)
                 }
                 check()
             }

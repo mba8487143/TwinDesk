@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // This PC's notifications, read from the
 // notification database %LOCALAPPDATA%\Microsoft\Windows\Notifications\wpndatabase.db (SQLite,
 // readable by the user) through winsqlite3.dll, which ships with Windows 10+. Polled once a second

@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Portable (windows/portable.js): a pill beside the name, as Multi-device's MESH, saying
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Portable (windows/portable.js): a pill beside the name, as Multi-device's MESH, saying
 // PORTABLE · LIMITED (without administrator rights) or PORTABLE · FULL (as administrator), and a card
 // on General with what this run can and can't do. The state's `portable` is null in an installed app:
 // then there's no pill and no card.
@@ -24,18 +24,18 @@
     const full = p.level === 'full';
     pill.classList.toggle('limited', !full);
     pill.lastChild.textContent = ' · ' + (full ? t('FULL') : t('LIMITED'));
-    pill.title = full ? t('TwinDesk Portable, running as administrator: everything it can do without installing')
-      : t('TwinDesk Portable, without administrator rights: what needs an administrator is off');
+    pill.title = full ? t('BeckScreen Portable, running as administrator: everything it can do without installing')
+      : t('BeckScreen Portable, without administrator rights: what needs an administrator is off');
   };
 
   // What each level does (windows/portable.js and ps.js decide; this says it).
-  const NEEDS_ADMIN = ['Fix the firewall for TwinDesk', 'Share a folder with the Mac (SMB)', 'Wake on LAN', 'SSH keys of administrator accounts'];
+  const NEEDS_ADMIN = ['Fix the firewall for BeckScreen', 'Share a folder with the Mac (SMB)', 'Wake on LAN', 'SSH keys of administrator accounts'];
   const NEVER = ['Virtual display', 'Virtual camera', 'Real gamepad', 'Installing OpenSSH Server', 'Calls’ sound on this PC', 'Full KVM', 'Updating itself'];
 
   UI.portableCard = () => {
-    const level = UI.row(t('TwinDesk Portable'), '', [], { literal: true });
+    const level = UI.row(t('BeckScreen Portable'), '', [], { literal: true });
     const admin = UI.row(t('Needs administrator'), '', [], { literal: true });
-    const never = UI.row(t('Needs the installed TwinDesk'), NEVER.map((x) => t(x)).join(' · '), [], { literal: true });
+    const never = UI.row(t('Needs the installed BeckScreen'), NEVER.map((x) => t(x)).join(' · '), [], { literal: true });
     const card = UI.card(t('Portable'), [level, admin, never]);
     card.hidden = true;
     return {
@@ -47,7 +47,7 @@
         const full = p.level === 'full';
         level.setHint(full
           ? t('Running as administrator: everything that works without installing, the steps that need an administrator included')
-          : t('Running without administrator rights. Everything else works; to use what needs an administrator, close TwinDesk and run it again with Run as administrator'));
+          : t('Running without administrator rights. Everything else works; to use what needs an administrator, close BeckScreen and run it again with Run as administrator'));
         admin.setHint((full ? t('On') : t('Off')) + ' · ' + NEEDS_ADMIN.map((x) => t(x)).join(' · '));
       },
     };

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // What a copied text is, for the button beside it in Clipboard › Recent (every computer, and the
 // phone's page in Multi-device): a web link → Open, an email address → Email, a phone number → Call
 // (the computer's own app for tel:, FaceTime or Phone Link). Only when the whole text is that one

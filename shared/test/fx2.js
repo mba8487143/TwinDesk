@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Tests for fast files v2 (shared/fx2.js, shared/fx2-engine.js, its glue in shared/fastfile.js): a host and
 // a guest in one process, each with its own files engine and real HTTPS, files both ways in ranges,
 // receivers that only get adopt(), a bad hash, and every fallback to fx.
@@ -331,7 +331,7 @@ async function arrived(to, id, p) {
     assert.notStrictEqual(h.state, 'stopped', 'never stops during a session');
     // The tokens came back with it: a range request with the session's token isn't refused for it.
     const code = await new Promise((resolve) => {
-      const req = https.request({ host: '127.0.0.1', port: h.port, path: '/twindesk/fx2/x?i=0&off=0&len=1&total=1', method: 'GET', rejectUnauthorized: false, headers: { 'x-twindesk-fx': token } }, (res) => { res.resume(); resolve(res.statusCode); });
+      const req = https.request({ host: '127.0.0.1', port: h.port, path: '/beckscreen/fx2/x?i=0&off=0&len=1&total=1', method: 'GET', rejectUnauthorized: false, headers: { 'x-beckscreen-fx': token } }, (res) => { res.resume(); resolve(res.statusCode); });
       req.on('error', () => resolve(0));
       req.end();
     });

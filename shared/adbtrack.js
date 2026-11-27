@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The adb server's own list of devices, as it changes (its host:track-devices service on
 // 127.0.0.1:5037), so adb.devices() doesn't start an `adb devices` process every poll (wired.js
 // polls every 2 s while an Android phone is linked). One idle socket: no CPU while nothing changes.

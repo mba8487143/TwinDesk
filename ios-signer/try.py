@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 # A manual test of the signing helper from a terminal (try.sh builds it and runs this): signs in to
-# Apple with the Apple ID typed here, signs TwinDesk's latest release and installs it on the
+# Apple with the Apple ID typed here, signs BeckScreen's latest release and installs it on the
 # connected iPhone. The password is read without echo and goes to the helper on stdin only.
 #
 # In the app the iPhone keeps the signing state (the certificate's key, the anisette identity) and
@@ -15,10 +15,10 @@ import subprocess
 import sys
 
 here = os.path.dirname(os.path.abspath(__file__))
-helper = os.path.join(here, "target", "debug", "twindesk-ios-signer")
+helper = os.path.join(here, "target", "debug", "beckscreen-ios-signer")
 if "--ipa" in sys.argv:
     arch = "arm64" if os.uname().machine in ("arm64", "aarch64") else "x64"
-    helper = os.path.join(here, "bin", arch, "twindesk-ios-signer")
+    helper = os.path.join(here, "bin", arch, "beckscreen-ios-signer")
 state_path = os.path.join(here, ".try-state.json")
 
 
@@ -51,8 +51,8 @@ def send(obj):
 
 
 request = {"op": "install", "udid": devices[0]["udid"], "email": email, "state": state}
-# --ipa <file>: that IPA in place of TwinDesk's latest release (a build that installs other apps:
-# TWINDESK_SIGNER_ANY_IPA=1 ./build.sh, which try.sh then runs from bin/).
+# --ipa <file>: that IPA in place of BeckScreen's latest release (a build that installs other apps:
+# BECKSCREEN_SIGNER_ANY_IPA=1 ./build.sh, which try.sh then runs from bin/).
 if "--ipa" in sys.argv:
     request["ipa"] = os.path.abspath(sys.argv[sys.argv.index("--ipa") + 1])
 if password:

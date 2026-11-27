@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The mesh's monitor map (#225): every device's monitors where they really are, as in the system's
 // display settings, and where the pointer crosses from one device to another.
 //

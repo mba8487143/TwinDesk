@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The pointer is hidden on this PC while it drives the Mac ("Crossing between the
 // computers"). The blank replacements keep each cursor's size; coming back reloads the user's scheme.
 // A crash guard reloads it too, only if blank cursors were left behind.
@@ -39,7 +39,7 @@ namespace MacShare
         static readonly Dictionary<uint, string> animations = new Dictionary<uint, string>();
         static EventWaitHandle recovery, guardReady;
 
-        internal static string RecoveryName(int pid) { return @"Local\TwinDesk.CursorRecovery." + pid; }
+        internal static string RecoveryName(int pid) { return @"Local\BeckScreen.CursorRecovery." + pid; }
         internal static string ReadyName(int pid) { return RecoveryName(pid) + ".Ready"; }
         internal static void PrepareRecovery()
         {

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -165,7 +165,7 @@ for (const language of [undefined, 'en', 'zh-CN']) {
   assert.strictEqual(f.windows[0].loaded.query.name, 'Camera {name} $&');
 }
 
-// A new language restarts TwinDesk (windows load only their language's catalog): the real handler
+// A new language restarts BeckScreen (windows load only their language's catalog): the real handler
 // bodies relaunch and quit cleanly (never exit, which would skip before-quit), and message no window.
 for (const file of ['windows/main.js', 'windows/mesh/main.js', 'linux/main.js', 'linux/mesh/main.js', 'mac/main.js', 'mac/mesh/main.js']) {
   const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -181,7 +181,7 @@ for (const file of ['windows/main.js', 'windows/mesh/main.js', 'linux/main.js', 
     BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => false, webContents: { send: (...args) => messages.push(args) } }] },
   };
   vm.runInNewContext(source.slice(start, end) + '\nchangeLanguage();', context, { filename: file });
-  assert.deepStrictEqual(calls.map((c) => c[0]), ['relaunch', 'quit'], `${file} restarts TwinDesk`);
+  assert.deepStrictEqual(calls.map((c) => c[0]), ['relaunch', 'quit'], `${file} restarts BeckScreen`);
   if (calls[0][1]) assert.ok(!calls[0][1].args.includes('--hidden'), `${file} shows the window again`);
   assert.deepStrictEqual(messages, [], `${file} messages no window`);
 }

@@ -1,5 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. Release data is local; no network or installed app is used.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. Release data is local; no network or installed app is used.
 'use strict';
+// BeckScreen turns updates off (shared/updates.js UPDATES_OFF): nothing here applies.
+if (require('../updates.js').UPDATES_OFF) { console.log('skipped: updates are off in BeckScreen'); process.exit(0); }
 const assert = require('assert');
 const { Updates } = require('../updates');
 const current = '2.3.0', latest = '2.4.0-rc.1'; // real versions (#117: a tag that isn't one is ignored); the notes stay literal below
@@ -24,7 +26,7 @@ async function run() {
     await owner.check(manual);
     assert.equal(notifications.length, 1, 'new version produces one notification');
     const [title, body, onClick] = notifications[0];
-    assert.equal(title, language === 'zh-CN' ? `TwinDesk ${latest} 可用` : `TwinDesk ${latest} is available`, 'notification title uses local language and literal release version');
+    assert.equal(title, language === 'zh-CN' ? `BeckScreen ${latest} 可用` : `BeckScreen ${latest} is available`, 'notification title uses local language and literal release version');
     const expected = language === 'zh-CN'
       ? manual ? '点击查看更新详情。' : `当前版本为 ${current}。点击查看更新详情和发行说明。`
       : manual ? 'Click to view update details.' : `You have ${current}. Click to view update details and release notes.`;
@@ -42,8 +44,8 @@ async function run() {
     assert.equal(owner.status.promptUpdate, true);
     assert.equal(owner.status.latest, latest);
     assert.equal(owner.status.releaseNotes, notes, 'remote release notes are never translated');
-    assert.match(requests[0].url, /^https:\/\/api\.github\.com\/repos\/InukaAsith\/TwinDesk\/releases\/latest\?_=/);
-    assert.equal(requests[0].options.headers['User-Agent'], `TwinDesk/${current}`);
+    assert.match(requests[0].url, /^https:\/\/api\.github\.com\/repos\/InukaAsith\/BeckScreen\/releases\/latest\?_=/);
+    assert.equal(requests[0].options.headers['User-Agent'], `BeckScreen/${current}`);
     assert.equal(requests[0].options.cache, 'no-store');
     await owner.check(manual);
     assert.equal(notifications.length, 1, 'already notified version stays suppressed');
@@ -59,7 +61,7 @@ async function run() {
   });
   language = 'zh-CN';
   await owner.check(true);
-  assert.equal(notifications[0][0], 'TwinDesk 2.4.0 可用', 'language changes before a check affect the new notification');
+  assert.equal(notifications[0][0], 'BeckScreen 2.4.0 可用', 'language changes before a check affect the new notification');
   console.log('i18n-update-notifications: manual/auto EN/ZH, default Linux English, literal versions/notes, current language and unchanged click/check behavior passed');
 }
 run().catch((error) => { console.error(error); process.exitCode = 1; });

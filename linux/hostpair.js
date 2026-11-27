@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Host role: pairing responder (numeric comparison),
 // paired.json (the computers that connect to this PC), and `hello` auth. Port of mac/pairing.js.
 //

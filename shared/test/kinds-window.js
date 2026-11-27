@@ -1,10 +1,10 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Each kind of device gets its own pages (shared/ui-kinds.js): the real Windows (or Linux) window,
 // both modes, with another computer, an Android phone, an iPhone and an iPad in session. Checks the
 // sidebar's pages for each, that Overview and Mirroring open the kind's own version (also when the
 // device changes with the page open), what each Overview shows, which way Camera starts, and that
 // no page throws.
-// Run: <electron> shared/test/kinds-window.js   (TWINDESK_PLATFORM=linux for Linux's pages)
+// Run: <electron> shared/test/kinds-window.js   (BECKSCREEN_PLATFORM=linux for Linux's pages)
 'use strict';
 if (!process.versions.electron) {
   console.log('kinds-window: run with Electron to check the actual pages');
@@ -16,8 +16,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
-const PLATFORM = process.env.TWINDESK_PLATFORM === 'linux' ? 'linux' : 'windows';
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-kinds-window-'));
+const PLATFORM = process.env.BECKSCREEN_PLATFORM === 'linux' ? 'linux' : 'windows';
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-kinds-window-'));
 app.setPath('userData', temp);
 app.commandLine.appendSwitch('disable-gpu');
 app.on('window-all-closed', () => {});
@@ -56,7 +56,7 @@ async function testMode(mode) {
     notifs: { ...settings.notifs, receive: true, history: [{ id: 'n', at: 1, appName: 'App', title: 'Hello', body: 'code 123456' }], apps: [] },
     phone: { nearby: [], assets: 0, settings: settings.phone },
     setup: { missing: [], show: false }, net: { ...settings.net, radio: 'on' },
-    web: { cfg: { ...settings.web }, devices: [] }, hub: { ...settings.hub, connected: false }, about: { app: { name: 'TwinDesk', version: '2.5.0' }, pc: {} }, updates: {}, mesh: {}, peers: [],
+    web: { cfg: { ...settings.web }, devices: [] }, hub: { ...settings.hub, connected: false }, about: { app: { name: 'BeckScreen', version: '2.5.0' }, pc: {} }, updates: {}, mesh: {}, peers: [],
   };
   let state = base;
   const win = new BrowserWindow({ show: false, width: 1100, height: 850, webPreferences: {

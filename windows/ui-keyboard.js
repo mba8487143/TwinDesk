@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Keyboard tab: typing follows the pointer. The Hotkey card (double-tap = mouse and keyboard back
 // here; keyboard-only switching), then two direction cards; the directions are the
 // same switches as on the Cursor tab. Behaviour: kvm.js and windows-helper.
@@ -50,7 +50,7 @@ UI.tab({
       switchSw.disable(!cursorOff);
       switchRow.setHint(!cursorOff ? t('Only when Cursor is off') : t('Double-tap to type on {device} and back', { device: p.the }));
       otherHotkey.label.textContent = t('Hotkey on {device}', { device: p.the });
-      otherHotkey.setHint(t('Set in TwinDesk on {device}', { device: p.the }));
+      otherHotkey.setHint(t('Set in BeckScreen on {device}', { device: p.the }));
       // Ctrl/Cmd swapping only between a Mac and a PC.
       swapRow.hidden = p.os !== 'mac';
       shortcutsRow.hidden = p.os !== 'mac';

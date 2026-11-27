@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A live toast with a progress bar (files on their way), changed in place: its text and bar are
 // bound to NotificationData, so each step updates them without a new toast (no sound, no banner
 // again). Dismissed by the person: left alone until the end. main passes the app's
@@ -16,7 +16,7 @@ namespace MacShare
 {
     static class Toast
     {
-        const string Group = "twindesk-files";
+        const string Group = "beckscreen-files";
         static readonly object gate = new object();
         static readonly Dictionary<string, uint> seq = new Dictionary<string, uint>(); // tag -> last update
         static readonly HashSet<string> gone = new HashSet<string>(); // dismissed: no more updates

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Settings › General › Advanced › Engines in use (Mac, PC and Linux), while connected: the link, how
 // input travels (tdv2 native or JS, tdv1), how files go (fx2, fx, file.chunk) and why a fallback,
 // the files engine, and the screen's codec and encoder. state.engines from shared/engines.js.
@@ -62,7 +62,7 @@ UI.enginesRows = () => {
       files.row.setHint([why, last].filter(Boolean).join(' · '));
 
       engine.v.textContent = ENGINE[e.engine] ? ENGINE[e.engine]() : String(e.engine || '');
-      engine.row.setHint(e.engineWhy ? t('In TwinDesk itself: {why}', { why: e.engineWhy }) : '');
+      engine.row.setHint(e.engineWhy ? t('In BeckScreen itself: {why}', { why: e.engineWhy }) : '');
       screen.row.hidden = !e.screen;
       if (e.screen) screen.v.textContent = [e.screen.codec, e.screen.encoder].filter(Boolean).join(' · ');
     },

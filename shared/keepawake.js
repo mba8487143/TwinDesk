@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // General › Keep the display awake (#240), as the Mac has had: while another computer is connected,
 // this one's display doesn't turn off and it doesn't go to sleep (Electron's powerSaveBlocker
 // 'prevent-display-sleep'), so the screen you cross to is there. Let go as soon as nothing is

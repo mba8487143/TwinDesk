@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // What the machine node (headless.js) gives for require('electron'): it runs as plain Node
 // (ELECTRON_RUN_AS_NODE) at the login screen, with no windows and no display. app.getPath() is the
-// machine folder (TWINDESK_MACHINE_DIR: /var/lib/twindesk, %ProgramData%\TwinDesk\machine), so store.js
+// machine folder (BECKSCREEN_MACHINE_DIR: /var/lib/beckscreen, %ProgramData%\BeckScreen\machine), so store.js
 // and identity.js read the copy of the person's settings and certificate that System-wide made
-// (linux/fullkvm/install.sh, Windows' twindesk-fullkvm.exe --apply). The monitors: the app's own when
+// (linux/fullkvm/install.sh, Windows' beckscreen-fullkvm.exe --apply). The monitors: the app's own when
 // System-wide was turned on (fullkvm-displays.json, written by manager.js), else, on Linux, the
 // kernel's (DRM), as no display server is ours.
 'use strict';
@@ -13,7 +13,7 @@ const os = require('os');
 const path = require('path');
 const { EventEmitter } = require('events');
 
-const DIR = process.env.TWINDESK_MACHINE_DIR || '/var/lib/twindesk';
+const DIR = process.env.BECKSCREEN_MACHINE_DIR || '/var/lib/beckscreen';
 const OS = path.join(__dirname, '..', '..', process.platform === 'win32' ? 'windows' : 'linux');
 const pkg = (() => { try { return require(path.join(OS, 'package.json')); } catch (_) { return { version: '0.0.0' }; } })();
 
@@ -61,7 +61,7 @@ const app = Object.assign(new EventEmitter(), {
   isPackaged: true,
   getPath: (name) => (name === 'temp' ? os.tmpdir() : name === 'logs' ? path.join(DIR, 'logs') : DIR),
   getVersion: () => pkg.version,
-  getName: () => 'TwinDesk',
+  getName: () => 'BeckScreen',
   getLocale: () => 'en',
   whenReady: () => Promise.resolve(),
   isReady: () => true,

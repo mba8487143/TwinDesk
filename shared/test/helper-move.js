@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Each app's Helper.sendMove writes the same line as send('inject', {ev: {t: 'k.mm', dx, dy}}).
 'use strict';
 const assert = require('assert');

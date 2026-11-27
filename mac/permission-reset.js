@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
 // A packaged copy may have a different bundle ID from the installed app. Never reset another app's
 // privacy grants if the copy's identity cannot be read and validated.
 'use strict';

@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Real sandboxed Electron pages, isolated from native helpers and network/device discovery.
 // Run: windows/node_modules/electron/dist/electron.exe shared/test/i18n-window.js
-// Linux's pages (the same renderer code, run here): TWINDESK_PLATFORM=linux before it.
+// Linux's pages (the same renderer code, run here): BECKSCREEN_PLATFORM=linux before it.
 'use strict';
 if (!process.versions.electron) {
   console.log('i18n-window: run with Electron to verify the actual Windows pages');
@@ -15,12 +15,12 @@ const path = require('path');
 const vm = require('vm');
 const I18n = require('../i18n.js');
 const ROOT = path.resolve(__dirname, '../..');
-const PLATFORM = process.env.TWINDESK_PLATFORM === 'linux' ? 'linux' : 'windows';
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-i18n-window-'));
+const PLATFORM = process.env.BECKSCREEN_PLATFORM === 'linux' ? 'linux' : 'windows';
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-i18n-window-'));
 app.setPath('userData', temp);
 app.commandLine.appendSwitch('disable-gpu');
 app.on('window-all-closed', () => {}); // keep the test process alive between the two modes
-const screenshotDir = process.env.TWINDESK_I18N_SCREENSHOTS;
+const screenshotDir = process.env.BECKSCREEN_I18N_SCREENSHOTS;
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const errors = [];
 const watchdog = setTimeout(() => { console.error('Windows renderer test timed out'); app.exit(1); }, 45000);
@@ -41,7 +41,7 @@ async function testMode(mode) {
     files: { ...settings.files, received: 'C:\\Downloads', smb: {}, incoming: [], drag: {}, clip: {} },
     notifs: { ...settings.notifs, history: [], apps: [] }, phone: { nearby: [], assets: 0, settings: settings.phone },
     setup: { missing: [], show: false }, net: { ...settings.net, radio: 'on' },
-    hub: { ...settings.hub, connected: false }, about: { app: { name: 'TwinDesk', version: '2.5.0-beta.1' }, pc: {} }, updates: {}, mesh: {}, peers: [],
+    hub: { ...settings.hub, connected: false }, about: { app: { name: 'BeckScreen', version: '2.5.0-beta.1' }, pc: {} }, updates: {}, mesh: {}, peers: [],
   };
   const win = new BrowserWindow({ show: false, width: 1000, height: 850, webPreferences: {
     preload: path.join(dir, 'preload-app.js'), sandbox: true, contextIsolation: true, nodeIntegration: false,
@@ -54,9 +54,9 @@ async function testMode(mode) {
   const push = () => win.webContents.send('state', { ...state, ui: settings.ui });
   const mainSource = fs.readFileSync(path.join(dir, 'main.js'), 'utf8');
   const reloadCode = mainSource.slice(mainSource.indexOf('function changeLanguage()'), mainSource.indexOf('function saveBounds()'));
-  // A new language restarts TwinDesk: the real handler relaunches and quits; the "restarted" app
+  // A new language restarts BeckScreen: the real handler relaunches and quits; the "restarted" app
   // opens the settings window in the saved language, as startup does.
-  const reload = vm.createContext({ process: { argv: ['TwinDesk.exe'] }, app: { relaunch() {}, quit: () => win.loadFile(path.join(dir, 'app.html'), { query: { language: settings.ui.language } }) } });
+  const reload = vm.createContext({ process: { argv: ['BeckScreen.exe'] }, app: { relaunch() {}, quit: () => win.loadFile(path.join(dir, 'app.html'), { query: { language: settings.ui.language } }) } });
   const ctx = {
     settings,
     buildState: () => ({ ...state, ui: settings.ui }),
@@ -110,7 +110,7 @@ async function testMode(mode) {
           const e = n.parentElement, text = n.nodeValue.trim();
           if (e && e.getClientRects().length && !e.closest('svg,kbd,code,pre') && text) texts.push(text);
         }
-        return [...new Set(texts.filter(text => TwinDeskLanguages.en[text] && TwinDeskLanguages['zh-CN'][text] !== text))];
+        return [...new Set(texts.filter(text => BeckScreenLanguages.en[text] && BeckScreenLanguages['zh-CN'][text] !== text))];
       })()`);
       assert.deepStrictEqual(english, [], `${mode} ${kind} ${id} has no untranslated application labels`);
     }
@@ -162,7 +162,7 @@ async function testMode(mode) {
     state.setup = { missing: ['firewall'], show: true };
     state.firewall = { checking: true };
     push(); await delay(60);
-    assert.ok(await read('document.querySelector(".setup-page").textContent.includes("设置 TwinDesk")'));
+    assert.ok(await read('document.querySelector(".setup-page").textContent.includes("设置 BeckScreen")'));
     if (winFirewall) {
       state.firewall = require('../../windows/firewall').interpret({ rules: [], networks: [
         { alias: networkName, index: 9, category: 'Public', ipv4: 'Internet' },

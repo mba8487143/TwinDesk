@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/ui-ios-sign.js builds and updates through every state without throwing (a stand-in DOM and
 // UI kit), sends the password once and clears the field, and asks before Keep a copy.
 'use strict';
@@ -55,7 +55,7 @@ const find = (node, pred, out = []) => { if (node instanceof El) { if (pred(node
 const button = (label) => find(body, (n) => n.tag === 'button' && n.textContent === label)[0];
 const base = { on: true, available: true, anyIpa: true, anisette: 'https://a.example', auto: true, days: 3, how: 'self', which: 'all', retry: 6, retries: [1, 3, 6, 12, 24], keep: false, canKeep: true, devices: [{ udid: 'U1', name: 'An iPhone', usb: false, wifi: true }], udid: 'U1', near: [], session: null, apps: [], phone: null, kept: null, pending: false, ipa: '', run: null, last: null };
 const soon = Math.floor(Date.now() / 1000) + 3600;
-const td = { bundleId: 'com.twindesk.ios.T', name: 'TwinDesk', version: '3', teamName: 'T', expires: soon, twindesk: true };
+const td = { bundleId: 'com.beckscreen.ios.T', name: 'BeckScreen', version: '3', teamName: 'T', expires: soon, beckscreen: true };
 const states = [
   {}, { iosSign: { available: false } }, { iosSign: { ...base, on: false } }, { iosSign: base },
   { iosSign: { ...base, devices: [], udid: '' } },
@@ -65,24 +65,24 @@ const states = [
   { iosSign: { ...base, apps: [td, { bundleId: 'x', name: 'Other', version: '', teamName: '', expires: 0 }] } },
   { iosSign: { ...base, phone: { signedIn: true, email: 'a@b.c', until: 1, auto: true } } },
   { iosSign: { ...base, run: { from: 'here', step: 'signin', percent: 0, seen: ['signin'], need: { what: 'code', numbers: [], error: 'Wrong code' } } } },
-  { iosSign: { ...base, run: { from: 'here', step: 'cert', percent: 0, seen: ['signin', 'register', 'cert'], need: { what: 'cert', certs: [{ serial: 'S1', name: 'iOS Development', machine: 'AltStore', expires: soon, ours: false }, { serial: 'S2', name: 'iOS Development', machine: 'TwinDesk', expires: soon, ours: true }] } } } },
+  { iosSign: { ...base, run: { from: 'here', step: 'cert', percent: 0, seen: ['signin', 'register', 'cert'], need: { what: 'cert', certs: [{ serial: 'S1', name: 'iOS Development', machine: 'AltStore', expires: soon, ours: false }, { serial: 'S2', name: 'iOS Development', machine: 'BeckScreen', expires: soon, ours: true }] } } } },
   { iosSign: { ...base, run: { from: 'phone', step: 'install', percent: 40, seen: ['session', 'register', 'cert', 'appid', 'profile', 'sign', 'install'], need: { what: 'code' } } } },
   { iosSign: { ...base, last: { error: { kind: 'auth', code: -80045, message: 'Apple didn’t accept the sign-in', detail: 'This action cannot be completed' } } } },
   { iosSign: { ...base, last: { done: { expires: soon } }, pending: true } },
-  { iosSign: { ...base, last: { info: 'Waking TwinDesk on the iPhone over Bluetooth…' } } },
+  { iosSign: { ...base, last: { info: 'Waking BeckScreen on the iPhone over Bluetooth…' } } },
   { iosSign: { ...base, keep: true, kept: { email: 'a@b.c', until: 1, signedIn: true }, ipa: 'App.ipa' } },
 ];
 for (const s of states) update(s);
 
 const card = (title) => find(body, (n) => n.tag === 'section' && n.titleSpan && n.titleSpan.textContent === title)[0];
 const order = () => body.children.map((c) => (c.titleSpan ? c.titleSpan.textContent : c.className));
-// TwinDesk not on the device: Install right under the devices; there: Reinstall after the options
+// BeckScreen not on the device: Install right under the devices; there: Reinstall after the options
 update({ iosSign: base });
-assert.ok(order().indexOf('Devices') < order().indexOf('Install TwinDesk'), order().join());
-assert.ok(order().indexOf('Install TwinDesk') < order().indexOf('Automatic refresh'), order().join());
+assert.ok(order().indexOf('Devices') < order().indexOf('Install BeckScreen'), order().join());
+assert.ok(order().indexOf('Install BeckScreen') < order().indexOf('Automatic refresh'), order().join());
 update(states[8]);
 assert.ok(order().indexOf('Reinstall') > order().indexOf('Apple developer account'), order().join());
-// While off: the picture, the warning and TwinDesk Web under the switch; gone once on
+// While off: the picture, the warning and BeckScreen Web under the switch; gone once on
 const warnEl = find(body, (n) => n.className === 'ios-warn')[0];
 const heroEl = find(body, (n) => n.className === 'ios-hero')[0];
 const webEl = find(body, (n) => n.className === 'ios-alt')[0];
@@ -90,13 +90,13 @@ assert.deepStrictEqual([heroEl, warnEl, webEl].map((n) => body.children.indexOf(
 assert.ok(warnEl.hidden && heroEl.hidden && webEl.hidden);
 update({ iosSign: { ...base, on: false } });
 assert.ok(!warnEl.hidden && !heroEl.hidden && !webEl.hidden);
-button('Open TwinDesk Web').click();
+button('Open BeckScreen Web').click();
 assert.strictEqual(went.pop(), 'web');
 // A run: Progress at the top, above the devices
 update(states[11]);
 assert.ok(order().indexOf('Progress') < order().indexOf('Devices'), order().join());
 
-// Revoke: every certificate offers it, TwinDesk's own first (another tool's is confirmed by the app's dialog)
+// Revoke: every certificate offers it, BeckScreen's own first (another tool's is confirmed by the app's dialog)
 update(states[11]);
 const revokes = find(body, (n) => n.tag === 'button' && n.textContent === 'Revoke');
 assert.strictEqual(revokes.length, 2);
@@ -118,10 +118,10 @@ update({ iosSign: base });
 const inputs = find(body, (n) => n.tag === 'input' && (n.type === 'email' || n.type === 'password'));
 inputs[0].value = ' a@b.c ';
 inputs[1].value = 'pw';
-button('Install TwinDesk').click();
+button('Install BeckScreen').click();
 assert.deepStrictEqual(sent.pop(), { a: 'signin', email: 'a@b.c', password: 'pw' });
 assert.strictEqual(inputs[1].value, '');
-button('Install TwinDesk').click();
+button('Install BeckScreen').click();
 assert.strictEqual(sent.length, 0, 'nothing without a password');
 
 // Keep a copy: a plain switch; App IDs once the session is stored here
@@ -130,6 +130,6 @@ assert.ok(/Keep a copy of the Apple developer session/.test(keep.text));
 update({ iosSign: { ...base, keep: true, kept: { email: 'a@b.c', until: 1, signedIn: true } } });
 button('View app IDs').click();
 assert.deepStrictEqual(sent.pop(), { a: 'appids' });
-update({ iosSign: { ...base, keep: true, kept: { email: 'a@b.c', until: 1, signedIn: true }, ids: { list: [{ id: 'com.twindesk.ios.T', name: 'TwinDesk', expires: soon }], available: 9, teamName: 'Me' } } });
-assert.ok(/Reload/.test(keep.text) && /TwinDesk/.test(keep.text), keep.text);
+update({ iosSign: { ...base, keep: true, kept: { email: 'a@b.c', until: 1, signedIn: true }, ids: { list: [{ id: 'com.beckscreen.ios.T', name: 'BeckScreen', expires: soon }], available: 9, teamName: 'Me' } } });
+assert.ok(/Reload/.test(keep.text) && /BeckScreen/.test(keep.text), keep.text);
 console.log('ui-ios-sign: ok');

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The other device's controls on Overview, and this computer's for it (Mac, PC and Linux; a phone
 // or a computer, whichever the session is with):
 //   dev.do    {do, on?, level?, mode?, id?, stream?}  ask the other side (ring, ringStop, lock, sleep,
@@ -6,12 +6,12 @@
 //   dev.state {can: {ring, lock, …}, ringing, bluetooth?, dnd?, volume?, battery?, charging?, qs?: {wifi, bluetooth, …,
 //             detail: {id: text}, panel: {id: true}, volume, ringer}, top?: [package]}
 // Sent at the start of every session and whenever something changed. A side that doesn't know them
-// (an older TwinDesk) never answers: Overview then leaves the controls out.
+// (an older BeckScreen) never answers: Overview then leaves the controls out.
 // Looking (asks: 1 in our dev.state): this side's window shows the other side's controls only while
 // it's on screen (watching()), and then asks (ask: true) at once and every POLL_MS. A side whose peer
 // says asks reads its own volume, Bluetooth… (processes: PowerShell on Windows) only while asked
 // within ASKED_MS, instead of every POLL_MS for the whole session. A peer without asks (an older
-// TwinDesk, a phone): every POLL_MS as before.
+// BeckScreen, a phone): every POLL_MS as before.
 // link: on(type | 'welcome' | 'closed', fn), send(msg), current? (the session's ctx: os)
 // local: DevLocal (shared/devlocal.js); adb() → {adb, serial} while a phone's wireless debugging is
 // ready (what an app can't switch on the phone goes that way: shared/devadb.js), else null.
@@ -53,7 +53,7 @@ function clean(m) {
     const n = (v) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Math.round(Number(v)) : undefined);
     out.info = { storageUsed: n(i.storageUsed), storageTotal: n(i.storageTotal), wifi: str(i.wifi, 64), cell: str(i.cell, 64), signal: str(i.signal, 20) };
   }
-  out.app = AppInfo.clean(m.app); // which TwinDesk it runs (null: older than 2.5)
+  out.app = AppInfo.clean(m.app); // which BeckScreen it runs (null: older than 2.5)
   if (m.asks === 1) out.asks = 1; // it asks while it looks (see Looking above)
   // A laptop's battery (a computer's dev.state; phones send theirs in phone.info).
   if (Number.isInteger(m.battery) && m.battery >= 0 && m.battery <= 100) { out.battery = m.battery; out.charging = m.charging === true; }
@@ -181,7 +181,7 @@ class DevCtl extends EventEmitter {
     if (this.sessionUp) this.link.send(msg);
   }
 
-  // The other side's TwinDesk against this one ({version, older, newer, missing}), null until it says.
+  // The other side's BeckScreen against this one ({version, older, newer, missing}), null until it says.
   get app() {
     if (!this.remote || !this.version) return null;
     const cur = this.link.current;

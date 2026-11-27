@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // The Multi-device switch (docs/multi-device.md, rules 1 and 2), with `electron` stubbed: off (no
 // multi.json, or on: false), linux/main.js loads nothing of linux/mesh/ or the mesh core; on, it hands
 // over to mesh/main.js, which loads with every module it requires. Each case runs in a child process of
@@ -47,7 +47,7 @@ const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 
 test('off (no multi.json): main.js loads nothing of the mesh', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-switch-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-switch-'));
   const files = start(dir);
   assert.ok(files.includes('linux/main.js') && files.includes('linux/link.js'), 'the one-to-one app loaded');
   assert.deepStrictEqual(files.filter((f) => f.startsWith('linux/mesh/')), [], 'no linux/mesh/ module');
@@ -55,14 +55,14 @@ test('off (no multi.json): main.js loads nothing of the mesh', () => {
 });
 
 test('off (on: false): the same', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-switch-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-switch-'));
   fs.writeFileSync(path.join(dir, 'multi.json'), JSON.stringify({ on: false, layout: { rev: 3 } }));
   const files = start(dir);
   assert.deepStrictEqual(files.filter((f) => f.startsWith('linux/mesh/') || MESH_CORE.includes(f)), []);
 });
 
 test('on: main.js hands over to mesh/main.js, which loads with all it requires', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-switch-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-switch-'));
   fs.writeFileSync(path.join(dir, 'multi.json'), JSON.stringify({ on: true }));
   const files = start(dir);
   for (const f of ['linux/mesh/main.js', 'linux/mesh/hub.js', 'linux/mesh/server.js', 'linux/mesh/kvm.js', 'linux/mesh/ipc.js', 'shared/mesh.js']) {

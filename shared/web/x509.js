@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The smallest X.509 writer TwinDesk Web needs, in plain Node (no openssl, no PowerShell), the same on
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The smallest X.509 writer BeckScreen Web needs, in plain Node (no openssl, no PowerShell), the same on
 // the three computers: a local certificate authority (the one an iPhone trusts once) and the server
 // certificate it signs (the names and addresses this computer is reached by). ECDSA P-256, SHA-256.
 //
@@ -65,7 +65,7 @@ const OID = {
   subjectKeyId: '2.5.29.14', authorityKeyId: '2.5.29.35', nameConstraints: '2.5.29.30', serverAuth: '1.3.6.1.5.5.7.3.1',
 };
 
-const name = (cn) => seq(set(seq(oid(OID.org), utf8('TwinDesk'))), set(seq(oid(OID.cn), utf8(cn))));
+const name = (cn) => seq(set(seq(oid(OID.org), utf8('BeckScreen'))), set(seq(oid(OID.cn), utf8(cn))));
 const ext = (id, critical, value) => seq(oid(id), ...(critical ? [bool(true)] : []), octets(value));
 // keyUsage bits, as a BIT STRING with the unused bits counted (digitalSignature=0, keyCertSign=5, cRLSign=6).
 function keyUsage(...bitsOn) {
@@ -127,7 +127,7 @@ function tbsOf({ serial, issuer, subject, days, publicKey, extensions }) {
 const newKeys = () => crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
 const pemKey = (k) => k.export({ type: 'pkcs8', format: 'pem' });
 
-function makeCa({ cn = 'TwinDesk Local Authority', days = 3650, constrain = true } = {}) {
+function makeCa({ cn = 'BeckScreen Local Authority', days = 3650, constrain = true } = {}) {
   const { publicKey, privateKey } = newKeys();
   const tbs = tbsOf({
     serial: crypto.randomBytes(16), issuer: name(cn), subject: name(cn), days, publicKey,

@@ -1,4 +1,4 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
 /* macOS System Settings look: vibrant sidebar, grouped cards, native-feeling controls. */
 :root {
   --accent: #14a89a; --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
@@ -36,7 +36,7 @@ button, input, select { font: inherit; color: inherit; -webkit-app-region: no-dr
 .side-drag { height: 46px; margin: 0 -10px; -webkit-app-region: drag; }
 .identity { -webkit-app-region: drag; }
 .identity { display: flex; align-items: center; gap: 14px; padding: 6px 8px 20px 4px; }
-.app-mark { /* the TwinDesk icon (shared/icon/teindesk; teindesk-dark on a dark appearance), as on Windows */
+.app-mark { /* the BeckScreen icon (shared/icon/teindesk; teindesk-dark on a dark appearance), as on Windows */
   width: 60px; height: 60px; flex: none;
   background: image-set(url(assets/sidebar-icon-light@1x.png) 1x, url(assets/sidebar-icon-light@2x.png) 2x,
     url(assets/sidebar-icon-light@3x.png) 3x, url(assets/sidebar-icon-light@4x.png) 4x) center / contain no-repeat;
@@ -297,7 +297,7 @@ select { padding: 3px 24px 3px 8px; border-radius: 6px; border: 1px solid var(--
   .app-mark { background-image: image-set(url(assets/sidebar-icon@1x.png) 1x, url(assets/sidebar-icon@2x.png) 2x, url(assets/sidebar-icon@3x.png) 3x, url(assets/sidebar-icon@4x.png) 4x); }
 }
 
-/* ---------- TwinDesk iPhone (shared/ui-ios-sign.js) ---------- */
+/* ---------- BeckScreen iPhone (shared/ui-ios-sign.js) ---------- */
 .ios-warn { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin: 0 0 22px; border-radius: 12px;
   background: color-mix(in srgb, var(--bad) 9%, transparent); border: 1px solid color-mix(in srgb, var(--bad) 35%, transparent); }
 .ios-warn > svg { flex: none; width: 24px; height: 24px; color: var(--bad); }
@@ -334,7 +334,7 @@ select { padding: 3px 24px 3px 8px; border-radius: 6px; border: 1px solid var(--
 .ios-how[open] > summary::before { transform: rotate(45deg); }
 .ios-how[open] > summary { margin-bottom: 6px; }
 .ios-how p { margin: 0 0 10px; line-height: 1.55; color: var(--muted); }
-/* TwinDesk iPhone while off: the picture and the TwinDesk Web note */
+/* BeckScreen iPhone while off: the picture and the BeckScreen Web note */
 .ios-hero { display: flex; justify-content: center; margin: 4px 0 2px; }
 .ios-hero svg { width: 150px; height: 112px; }
 .ios-hero .arc { fill: none; stroke: var(--accent, #5e5ce6); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }

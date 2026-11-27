@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The iOS signing helper. One run does one thing, asked for by one line of JSON on stdin and
 // answered by lines of JSON on stdout (the app's shared/iossign.js is the other end):
 //
@@ -6,16 +6,16 @@
 //   {"op":"devices"}               the iPhones and iPads usbmuxd sees
 //   {"op":"apps","udid":…}         the sideloaded apps on a device and when each expires
 //   {"op":"appids","state":{…}}    the Apple ID's app IDs, with a kept developer session (no password)
-//   {"op":"install","udid":…[,"ipa":path][,"twindesk_ipa":path][,"save_ipa":path][,"profile_only":bundleId[,"no_ipa":true]][,"new_cert":true][,"anisette":url] and either
+//   {"op":"install","udid":…[,"ipa":path][,"beckscreen_ipa":path][,"save_ipa":path][,"profile_only":bundleId[,"no_ipa":true]][,"new_cert":true][,"anisette":url] and either
 //        "sealed":true             the Apple ID comes from the iPhone, sealed for this run (below)
 //     or "email":…,"password":…[,"state":{…}]   typed on this computer, for this run only}
 //
 // install signs in to Apple (GrandSlam, as Xcode does), makes or reuses a development certificate
-// named "TwinDesk", registers the device and the app's ids, signs the app and installs it. While it
+// named "BeckScreen", registers the device and the app's ids, signs the app and installs it. While it
 // runs it may ask: {"ev":"need2fa",…} wants {"code":"123456"} (or {"sms":id}, {"devices":true},
 // {"resend":true}, {"abort":true}); {"ev":"needcert","certs":[…]} (no free certificate slot) wants
 // {"revoke":["serial",…]} or {"abort":true}. A certificate is only ever revoked by that answer, or
-// with "new_cert" (Start over: TwinDesk's own, asked for by the person).
+// with "new_cert" (Start over: BeckScreen's own, asked for by the person).
 //
 // NOTHING IS KEPT ON THE COMPUTER. No keychain, no file, no log: this process has what it needs
 // while it runs and then it is gone. What has to last from one refresh to the next (the
@@ -29,15 +29,15 @@
 // the iPhone answers {"pub":…,"box":…}: its own key for this run and {"email","password","state"}
 // under ChaCha20-Poly1305, the keys from HKDF-SHA256 over the shared secret (salt: both public keys;
 // one key each way; the nonce counts messages). Every answer after that is {"box":…} too, and the
-// state goes back the same way. ios/TwinDesk/Core/Signer.swift is the other end.
+// state goes back the same way. ios/BeckScreen/Core/Signer.swift is the other end.
 //
 // What goes where: the Apple ID and the password's proof go to Apple (gsa.apple.com) and nowhere
 // else; the anisette server gets the state's random identifier and Apple's provisioning blob for
 // it, never the Apple ID, the password, a code or a token.
 //
-// Without the any-ipa feature the only app this signs is TwinDesk's own, which it downloads itself
-// from the project's releases; a path from outside is refused. twindesk_ipa: a copy of TwinDesk the
-// app keeps (checked: its main app must be com.twindesk.ios), used in place of the download;
+// Without the any-ipa feature the only app this signs is BeckScreen's own, which it downloads itself
+// from the project's releases; a path from outside is refused. beckscreen_ipa: a copy of BeckScreen the
+// app keeps (checked: its main app must be com.beckscreen.ios), used in place of the download;
 // save_ipa: where a download is copied to, so the next refresh needn't download it again.
 // profile_only: the app is installed and this is a refresh. As AltStore does, only new provisioning
 // profiles are installed (the app and its data stay as they are) when Apple's new profiles still hold
@@ -85,8 +85,8 @@ use tokio::{
 };
 use zeroize::Zeroizing;
 
-const MACHINE_NAME: &str = "TwinDesk";
-const TWINDESK_IPA: &str = "https://github.com/InukaAsith/TwinDesk/releases/latest/download/TwinDesk.ipa";
+const MACHINE_NAME: &str = "BeckScreen";
+const BECKSCREEN_IPA: &str = "https://github.com/InukaAsith/TwinDesk/releases/latest/download/BeckScreen.ipa";
 const DOWNLOAD_OFF: bool = true;
 const MAX_IPA: u64 = 1 << 30;
 const MAX_LINE: usize = 64 * 1024;
@@ -100,8 +100,8 @@ const KEY_ADSID: &str = "adsid";
 const KEY_TOKEN: &str = "xcode_token";
 const KEY_TOKEN_EXPIRY: &str = "xcode_token_expiry"; // ms since 1970, as Apple gives it
 const KEY_TOKEN_DURATION: &str = "xcode_token_duration";
-const INFO_IN: &[u8] = b"TwinDesk iOS signing 1: phone to helper";
-const INFO_OUT: &[u8] = b"TwinDesk iOS signing 1: helper to phone";
+const INFO_IN: &[u8] = b"BeckScreen iOS signing 1: phone to helper";
+const INFO_OUT: &[u8] = b"BeckScreen iOS signing 1: helper to phone";
 
 type State = BTreeMap<String, String>;
 
@@ -117,7 +117,7 @@ struct Request {
     password: Option<String>,
     state: Option<State>,
     ipa: Option<String>,
-    twindesk_ipa: Option<String>,
+    beckscreen_ipa: Option<String>,
     save_ipa: Option<String>,
     profile_only: Option<String>,
     #[serde(default)]
@@ -330,7 +330,7 @@ async fn provider(udid: &str) -> Result<UsbmuxdProvider, Report> {
     let mut found: Vec<_> = list.into_iter().filter(|d| d.udid == udid).collect();
     found.sort_by_key(|d| d.connection_type != Connection::Usb); // the cable first
     let dev = found.into_iter().next().ok_or_else(|| report!("That device isn't connected"))?;
-    Ok(dev.to_provider(UsbmuxdAddr::default(), "TwinDesk"))
+    Ok(dev.to_provider(UsbmuxdAddr::default(), "BeckScreen"))
 }
 
 // A provisioning profile is a signed (CMS) envelope around an XML property list.
@@ -391,7 +391,7 @@ async fn download(to: &Path) -> Result<(), Report> {
     }
     use tokio::io::AsyncWriteExt;
     let client = reqwest::Client::builder().https_only(true).build()?;
-    let resp = client.get(TWINDESK_IPA).send().await?.error_for_status()?;
+    let resp = client.get(BECKSCREEN_IPA).send().await?.error_for_status()?;
     if resp.content_length().is_some_and(|n| n > MAX_IPA) {
         bail!("The download is too large");
     }
@@ -492,11 +492,11 @@ fn certs_of(d: &plist::Dictionary) -> Vec<Vec<u8>> {
 enum Source {
     Ipa(PathBuf),
     Nothing,
-    TwinDesk { cached: Option<PathBuf>, save: Option<PathBuf> },
+    BeckScreen { cached: Option<PathBuf>, save: Option<PathBuf> },
 }
 
-// An IPA whose main app is TwinDesk: com.twindesk.ios as built, or com.twindesk.ios.TEAMID signed before.
-fn is_twindesk(path: &Path) -> bool {
+// An IPA whose main app is BeckScreen: com.beckscreen.ios as built, or com.beckscreen.ios.TEAMID signed before.
+fn is_beckscreen(path: &Path) -> bool {
     let check = || -> Option<bool> {
         let file = std::fs::File::open(path).ok()?;
         if file.metadata().ok()?.len() > MAX_IPA {
@@ -510,22 +510,22 @@ fn is_twindesk(path: &Path) -> bool {
         let mut raw = Vec::new();
         std::io::Read::read_to_end(&mut std::io::Read::take(zip.by_name(&name).ok()?, 4 << 20), &mut raw).ok()?;
         let info: plist::Dictionary = plist::from_bytes(&raw).ok()?;
-        // As built (com.twindesk.ios), or a copy signed before (com.twindesk.ios.TEAMID).
+        // As built (com.beckscreen.ios), or a copy signed before (com.beckscreen.ios.TEAMID).
         let id = info.get("CFBundleIdentifier").and_then(|v| v.as_string()).unwrap_or("");
-        Some(id == "com.twindesk.ios" || id.strip_prefix("com.twindesk.ios.").is_some_and(|t| !t.is_empty() && !t.contains('.')))
+        Some(id == "com.beckscreen.ios" || id.strip_prefix("com.beckscreen.ios.").is_some_and(|t| !t.is_empty() && !t.contains('.')))
     };
     check().unwrap_or(false)
 }
 
-// TwinDesk signed here carries "TDInstalledBy": "TwinDesk" in its Info.plist (added before signing,
-// so the signature covers it). The app reads it to know a computer's TwinDesk installed it, not
+// BeckScreen signed here carries "TDInstalledBy": "BeckScreen" in its Info.plist (added before signing,
+// so the signature covers it). The app reads it to know a computer's BeckScreen installed it, not
 // AltStore or SideStore: its Overview refresh card and its update through the computer show only then.
 const MARK_KEY: &str = "TDInstalledBy";
 
 fn marked(src: &Path, tmp: &Path) -> Option<PathBuf> {
     use std::io::{Read, Write};
     let mut zin = zip::ZipArchive::new(std::io::BufReader::new(std::fs::File::open(src).ok()?)).ok()?;
-    let out = tmp.join("TwinDesk-marked.ipa");
+    let out = tmp.join("BeckScreen-marked.ipa");
     let mut zout = zip::ZipWriter::new(std::fs::File::create(&out).ok()?);
     let mut done = false;
     for i in 0..zin.len() {
@@ -563,7 +563,7 @@ fn cert_view(c: &DevelopmentCertificate) -> Value {
 async fn install_op(req: Request, lines: Lines, tmp: &Path) -> Result<Value, Report> {
     #[cfg(not(feature = "any-ipa"))]
     if req.ipa.is_some() {
-        bail!("This build only installs TwinDesk");
+        bail!("This build only installs BeckScreen");
     }
     if req.udid.is_empty() {
         bail!("A device is needed");
@@ -580,7 +580,7 @@ async fn install_op(req: Request, lines: Lines, tmp: &Path) -> Result<Value, Rep
     let source = match req.ipa {
         Some(p) => Source::Ipa(PathBuf::from(p)),
         None if req.no_ipa => Source::Nothing,
-        None => Source::TwinDesk { cached: req.twindesk_ipa.map(PathBuf::from), save: req.save_ipa.map(PathBuf::from) },
+        None => Source::BeckScreen { cached: req.beckscreen_ipa.map(PathBuf::from), save: req.save_ipa.map(PathBuf::from) },
     };
     let result = sign_and_install(&io, &mem, &email, password, &req.udid, source, if req.new_cert { None } else { req.profile_only }, req.new_cert, req.anisette, tmp).await;
     // Whatever happened: a certificate made, or an identity Apple now knows, has to be kept.
@@ -753,7 +753,7 @@ async fn sign_and_install(
         .await
         .context("Apple didn't register the device")?;
 
-    // Start over: TwinDesk's certificates at Apple are revoked and the key kept for them is dropped,
+    // Start over: BeckScreen's certificates at Apple are revoked and the key kept for them is dropped,
     // so a new certificate is made below (apps signed with the old one need signing again).
     if new_cert {
         emit(json!({"ev": "step", "step": "revoke"}));
@@ -783,9 +783,9 @@ async fn sign_and_install(
         }
     }
 
-    let twindesk = match &source {
-        Source::TwinDesk { .. } => true,
-        Source::Ipa(p) => is_twindesk(p),
+    let beckscreen = match &source {
+        Source::BeckScreen { .. } => true,
+        Source::Ipa(p) => is_beckscreen(p),
         Source::Nothing => false,
     };
     let ipa: PathBuf = match source {
@@ -795,17 +795,17 @@ async fn sign_and_install(
             return Ok(json!({"ev": "error", "kind": "needipa", "message": "This app has to be signed again, and its IPA isn’t stored on this computer",
                 "detail": format!("{why} Install it again from its IPA.").trim().to_string()}));
         }
-        Source::TwinDesk { cached: Some(path), .. } if is_twindesk(&path) => {
+        Source::BeckScreen { cached: Some(path), .. } if is_beckscreen(&path) => {
             emit(json!({"ev": "step", "step": "cached"}));
             path
         }
-        Source::TwinDesk { cached, save } => {
+        Source::BeckScreen { cached, save } => {
             if cached.is_some() {
-                emit(json!({"ev": "note", "message": "The stored TwinDesk IPA isn't TwinDesk: downloading the release"}));
+                emit(json!({"ev": "note", "message": "The stored BeckScreen IPA isn't BeckScreen: downloading the release"}));
             }
             emit(json!({"ev": "step", "step": "download"}));
-            let to = tmp.join("TwinDesk.ipa");
-            download(&to).await.context("Couldn't download TwinDesk for iPhone")?;
+            let to = tmp.join("BeckScreen.ipa");
+            download(&to).await.context("Couldn't download BeckScreen for iPhone")?;
             if let Some(save) = save {
                 // Kept for the next refresh; a failed copy only means downloading again then.
                 let part = save.with_extension("part");
@@ -817,7 +817,7 @@ async fn sign_and_install(
         }
     };
 
-    let ipa = if twindesk { marked(&ipa, tmp).unwrap_or(ipa) } else { ipa };
+    let ipa = if beckscreen { marked(&ipa, tmp).unwrap_or(ipa) } else { ipa };
 
     // Signing is several of Apple's steps and then the signature itself: each is said as it starts,
     // so a slow one shows where it is (isideload calls back at 0.1, 0.15, 0.2, then 0.3 … 1).
@@ -952,7 +952,7 @@ async fn run(tmp: &Path) -> Result<Value, Report> {
 fn private_tmp() -> std::io::Result<PathBuf> {
     let mut name = [0u8; 12];
     SystemRandom::new().fill(&mut name).map_err(|_| std::io::Error::other("no random"))?;
-    let dir = std::env::temp_dir().join(format!("twindesk-signer-{}", hex::encode(name)));
+    let dir = std::env::temp_dir().join(format!("beckscreen-signer-{}", hex::encode(name)));
     #[cfg(unix)]
     {
         use std::os::unix::fs::DirBuilderExt;
@@ -1012,9 +1012,9 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    // An IPA of TwinDesk gets the mark in its main app's Info.plist; every other entry is copied as it is.
+    // An IPA of BeckScreen gets the mark in its main app's Info.plist; every other entry is copied as it is.
     #[test]
-    fn marks_twindesk() {
+    fn marks_beckscreen() {
         use std::io::Write;
         let dir = std::env::temp_dir().join(format!("td-mark-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -1022,31 +1022,31 @@ mod tests {
         let mut z = zip::ZipWriter::new(std::fs::File::create(&src).unwrap());
         let o = zip::write::SimpleFileOptions::default();
         let mut d = plist::Dictionary::new();
-        d.insert("CFBundleIdentifier".into(), plist::Value::String("com.twindesk.ios".into()));
+        d.insert("CFBundleIdentifier".into(), plist::Value::String("com.beckscreen.ios".into()));
         let mut b = Vec::new();
         plist::to_writer_xml(&mut b, &d).unwrap();
-        z.start_file("Payload/TwinDesk.app/Info.plist", o).unwrap();
+        z.start_file("Payload/BeckScreen.app/Info.plist", o).unwrap();
         z.write_all(&b).unwrap();
-        z.start_file("Payload/TwinDesk.app/TwinDesk", o).unwrap();
+        z.start_file("Payload/BeckScreen.app/BeckScreen", o).unwrap();
         z.write_all(b"bin").unwrap();
         z.finish().unwrap();
         let out = super::marked(&src, &dir).unwrap();
-        assert!(super::is_twindesk(&out));
+        assert!(super::is_beckscreen(&out));
         let mut zin = zip::ZipArchive::new(std::fs::File::open(&out).unwrap()).unwrap();
         let mut raw = Vec::new();
-        std::io::Read::read_to_end(&mut zin.by_name("Payload/TwinDesk.app/Info.plist").unwrap(), &mut raw).unwrap();
+        std::io::Read::read_to_end(&mut zin.by_name("Payload/BeckScreen.app/Info.plist").unwrap(), &mut raw).unwrap();
         let info: plist::Dictionary = plist::from_bytes(&raw).unwrap();
         assert_eq!(info.get(super::MARK_KEY).and_then(|v| v.as_string()), Some(super::MACHINE_NAME));
         assert_eq!(zin.len(), 2);
         std::fs::remove_dir_all(&dir).ok();
     }
 
-    // TWINDESK_TEST_IPA=path/to/TwinDesk.ipa cargo test: that one is TwinDesk, nothing else is.
+    // BECKSCREEN_TEST_IPA=path/to/BeckScreen.ipa cargo test: that one is BeckScreen, nothing else is.
     #[test]
-    fn twindesk_ipa() {
-        if let Ok(p) = std::env::var("TWINDESK_TEST_IPA") {
-            assert!(super::is_twindesk(std::path::Path::new(&p)));
+    fn beckscreen_ipa() {
+        if let Ok(p) = std::env::var("BECKSCREEN_TEST_IPA") {
+            assert!(super::is_beckscreen(std::path::Path::new(&p)));
         }
-        assert!(!super::is_twindesk(std::path::Path::new("Cargo.toml")));
+        assert!(!super::is_beckscreen(std::path::Path::new("Cargo.toml")));
     }
 }

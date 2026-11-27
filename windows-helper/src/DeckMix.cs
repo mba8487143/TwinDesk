@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Deck's mixer and media on Windows (shared/deck-sys.js), in this process with Windows' own
 // APIs: no other program is started (the media session used to be read through PowerShell; now
 // it's here, so nothing an antivirus could mind runs).

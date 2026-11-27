@@ -1,10 +1,10 @@
-// TwinDesk Drive in a computer's app (docs/drive.md): the Files page's switch and folder,
+// BeckScreen Drive in a computer's app (docs/drive.md): the Files page's switch and folder,
 // the engine (shared/drive.js) and the session link (shared/drive-link.js). The app requires this
 // only once Drive is on, and the engine and the link only load here, so with Drive off nothing of it
 // runs: no watcher, no timer, no index in memory.
 //
 // create({settings, save, me, meName, userData, trash, adapter, onChange}):
-//   settings.drive = {on, folder ('' = ~/TwinDesk Drive)}; save(); me, meName: this device's id and
+//   settings.drive = {on, folder ('' = ~/BeckScreen Drive)}; save(); me, meName: this device's id and
 //   name; userData: the app's folder (the index lives there); trash(abs) -> Promise.
 //   adapter: the app's session, {on(type, fn), onUp(fn), onDown(fn), onMoved(fn), send(msg),
 //   session() (fast files' {host, token, address, port?, fp?, transport}), peerName(),
@@ -22,7 +22,7 @@ const path = require('path');
 const P = require('./protocol.js');
 
 const DRIVE_TYPES = [P.T.DRIVE_HELLO, P.T.DRIVE_INDEX, P.T.DRIVE_UPDATE, P.T.DRIVE_WANT, P.T.DRIVE_GONE];
-const defaultFolder = () => path.join(os.homedir(), 'TwinDesk Drive');
+const defaultFolder = () => path.join(os.homedir(), 'BeckScreen Drive');
 
 function create({ settings, save, me, meName, userData, trash, adapter, onChange = () => {} }) {
   let drive = null, link = null, up = false, hooked = false, error = '';

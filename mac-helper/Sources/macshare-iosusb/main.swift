@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // An iPhone's or iPad's screen over its USB cable, the way QuickTime shows it: macOS itself offers a
 // cabled, trusted iOS device as a capture device once screen-capture devices are allowed
 // (CoreMediaIO's kCMIOHardwarePropertyAllowScreenCaptureDevices). No app on the phone.

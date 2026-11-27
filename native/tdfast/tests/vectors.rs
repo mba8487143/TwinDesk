@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The golden vectors of shared/inputlane.js (shared/test/inputlane-vectors.json): the same keys, the
 // same bytes on the wire, both ways.
 use tdfast::wire::*;

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
 // Exercise the real portal editor and UI controls without starting Electron or requesting permissions.
 'use strict';
 const assert = require('node:assert/strict');

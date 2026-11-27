@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Apps between two PCs : the other PC's apps on this
 // one. Port of mac/pcapps.js: list and open the other PC's Start-menu apps (papps.list /
 // papp.launch); each of their windows arrives as its own `rtc2` session (kind 'window') and is
@@ -299,7 +299,7 @@ class PeerApps {
     const a = this._app(w.info.id);
     const img = a && a.icon ? nativeImage.createFromDataURL(a.icon) : null;
     if (img && !img.isEmpty()) w.win.setIcon(img);
-    if (w.win.setAppDetails) w.win.setAppDetails({ appId: 'org.macshare.pcapp.' + crypto.createHash('sha1').update(w.info.id).digest('hex').slice(0, 10) });
+    if (w.win.setAppDetails) w.win.setAppDetails({ appId: 'com.beckscreen.pcapp.' + crypto.createHash('sha1').update(w.info.id).digest('hex').slice(0, 10) });
   }
 
   // Never bigger than the other PC's work area (1:1 pixels, nothing upscaled) nor this monitor's.

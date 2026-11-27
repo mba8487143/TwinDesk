@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume (shared/rezume.js): the file a window shows when the system's recent list alone doesn't
 // say it. Used by each platform's activity.js.
 //   A browser showing a local file (a PDF in Edge, Chrome, Firefox, Safari): its address is

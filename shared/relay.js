@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// Your own relay (General › Your own relay): a server you run (relay/twindesk-relay.js, on any
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// Your own relay (General › Your own relay): a server you run (relay/beckscreen-relay.js, on any
 // machine both can reach) that a phone away from this computer's network connects through. Off
 // until an address is added; nothing else changes:
 //   - The relay only pairs two connections and copies bytes. The session inside is the same TLS
@@ -44,7 +44,7 @@ function parseAddr(s) {
 
 const cleanKey = (k) => String(k || '').replace(/[^\x21-\x7e]/g, '').slice(0, 128);
 // The id a phone asks the relay for: from this computer's certificate, not its name or address.
-const idOf = (fp) => crypto.createHash('sha256').update(`twindesk-relay:${String(fp || '')}`).digest('hex').slice(0, 32);
+const idOf = (fp) => crypto.createHash('sha256').update(`beckscreen-relay:${String(fp || '')}`).digest('hex').slice(0, 32);
 
 // Reads one "\n"-ended line from a socket, then hands back what came after it.
 function readLine(sock, ms, cb) {
@@ -133,7 +133,7 @@ class RelayHost extends EventEmitter {
     const fail = (e) => { if (failed) return; failed = true; s.destroy(); if (this.ctl === s) this._retry(e); };
     s.once('connect', () => s.write(`TDR1 host ${this.id} ${this.key}\n`));
     readLine(s, 10000, (err, line, rest) => {
-      if (err || line !== 'ok') return fail(err ? err.message : line === 'key' ? 'The relay’s key is wrong' : 'Not a TwinDesk relay');
+      if (err || line !== 'ok') return fail(err ? err.message : line === 'key' ? 'The relay’s key is wrong' : 'Not a BeckScreen relay');
       this.wait = 5000;
       this._set('ready');
       let buf = rest.toString('utf8');

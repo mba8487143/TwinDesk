@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // An Android phone as a drive on the computer: a WebDAV server on 127.0.0.1 in front of the
 // phone's storage (/sdcard), reached through adb, which the system mounts as a network volume
 // (Finder on a Mac, a drive letter through Windows' WebClient, GVFS on Linux). Through the USB
 // cable when the phone allows USB debugging, else through wireless debugging (the network) while
-// the phone is connected to TwinDesk; it switches between the two as the cable comes and goes,
+// the phone is connected to BeckScreen; it switches between the two as the cable comes and goes,
 // and unmounts when neither is there.
 //
 // Nothing runs until Mount is clicked on the Mount page: no polling, no adb, no server. It looks
@@ -51,7 +51,7 @@ class PhoneDrive extends EventEmitter {
     this.usb = null; // {serial, state: 'device'|'unauthorized'|…, name}
     this.server = null;
     this.port = 0;
-    this.user = 'twindesk';
+    this.user = 'beckscreen';
     this.password = crypto.randomBytes(12).toString('hex');
     this.secret = mounter.auth === 'path' ? crypto.randomBytes(16).toString('hex') : '';
     this.volume = ''; // the name the system shows, the URL's last path segment
@@ -136,8 +136,8 @@ class PhoneDrive extends EventEmitter {
     this.busy = '';
     if (!this._via()) {
       this.message = this.usb && this.usb.state === 'unauthorized' ? 'Allow USB debugging on the phone (the prompt on its screen), then Mount again.'
-        : this.usb ? 'Turn on USB debugging on the phone (Developer options), or connect it to TwinDesk with wireless debugging.'
-          : 'Plug the phone in with a USB cable (USB debugging on), or connect it to TwinDesk.';
+        : this.usb ? 'Turn on USB debugging on the phone (Developer options), or connect it to BeckScreen with wireless debugging.'
+          : 'Plug the phone in with a USB cable (USB debugging on), or connect it to BeckScreen.';
       return this.emit('change');
     }
     this._set('mounting', '');
@@ -207,7 +207,7 @@ class PhoneDrive extends EventEmitter {
     if (this.server) return Promise.resolve();
     return new Promise((resolve, reject) => {
       const srv = http.createServer((req, res) => {
-        if (process.env.TWINDESK_DAV_DEBUG) {
+        if (process.env.BECKSCREEN_DAV_DEBUG) {
           const t = Date.now();
           res.on('finish', () => console.log(`[dav] ${req.method} ${req.url} ${req.headers.depth || ''} ${res.statusCode} ${Date.now() - t}ms`));
         }
@@ -329,7 +329,7 @@ class PhoneDrive extends EventEmitter {
       const auth = Buffer.from(String(req.headers.authorization || '').replace(/^Basic /, ''), 'base64').toString();
       if (auth !== `${this.user}:${this.password}`) {
         req.resume();
-        res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="TwinDesk"', 'Content-Length': 0 });
+        res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="BeckScreen"', 'Content-Length': 0 });
         return res.end();
       }
     }

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // The small API the main window gets from the main process.
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
@@ -70,7 +70,7 @@ contextBridge.exposeInMainWorld('macshare', {
   setAudio: call('setAudio'),
   camera: call('camera'),
   deckSave: call('deckSave'), deckTry: call('deckTry'), deckApps: call('deckApps'), deckState: call('deckState'), deckRun: call('deckRun'), deckPick: call('deckPick'), // the Deck page
-  iosSign: call('iosSign'), iosSignIpa: call('iosSignIpa'), // TwinDesk iPhone (shared/iossign.js)
+  iosSign: call('iosSign'), iosSignIpa: call('iosSignIpa'), // BeckScreen iPhone (shared/iossign.js)
   setRemote: call('setRemote'), // Remote tab (shared/phone-remote.js)
   setReZume: call('setReZume'), // ReZume tab (shared/rezume.js)
   rezumeDo: call('rezumeDo'), // … Open, Dismiss, Send to
@@ -81,7 +81,7 @@ contextBridge.exposeInMainWorld('macshare', {
   openTerminal: call('openTerminal'),
   setupSshd: call('setupSshd'),
   setFiles: call('setFiles'),
-  setDrive: call('setDrive'), // File Sharing › TwinDesk Drive
+  setDrive: call('setDrive'), // File Sharing › BeckScreen Drive
   pickDriveFolder: call('pickDriveFolder'),
   resetDriveFolder: call('resetDriveFolder'),
   openDriveFolder: call('openDriveFolder'),
@@ -140,7 +140,7 @@ contextBridge.exposeInMainWorld('macshare', {
   pathsOf: (files) => [...files].map((f) => webUtils.getPathForFile(f)).filter(Boolean), // dropped files → paths
   setNotifs: call('setNotifs'),
   muteNotifApp: call('muteNotifApp'),
-  // TwinDesk Web (shared/web/webwire.js)
+  // BeckScreen Web (shared/web/webwire.js)
   webSet: call('webSet'),
   webNewCode: call('webNewCode'),
   webAllow: call('webAllow'),

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 'use strict';
 if (!process.versions.electron) { console.log('i18n-hud-window: run with Electron'); return; }
 const { app, BrowserWindow } = require('electron');
@@ -8,7 +8,7 @@ const os = require('os');
 const path = require('path');
 const I18n = require('../i18n');
 const root = path.resolve(__dirname, '../..');
-app.setPath('userData', fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-hud-i18n-')));
+app.setPath('userData', fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-hud-i18n-')));
 app.commandLine.appendSwitch('disable-gpu');
 app.on('window-all-closed', () => {});
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -21,7 +21,7 @@ app.whenReady().then(async () => {
     const read = (code) => win.webContents.executeJavaScript(code);
     await win.loadFile(path.join(root, platform, 'hud.html'), { query: { language: locale } });
     // English and the page's own language only (shared/lang/pick.js, written in under the page's CSP).
-    assert.deepEqual(await read('Object.keys(TwinDeskLanguages).sort()'), [...new Set(['en', locale])].sort(), 'the HUD loads one language');
+    assert.deepEqual(await read('Object.keys(BeckScreenLanguages).sort()'), [...new Set(['en', locale])].sort(), 'the HUD loads one language');
     const literal = '{me} {name} $& <b>raw</b>';
     for (const [kind, key, vars] of [['away', 'Using {name}', { name: literal }], ['driven', '{name} is using {me}', { name: literal, me: literal }], ['home', 'Back on {me}', { me: literal }], ['lock', 'Cursor locked on {name}', { name: literal }], ['lock', 'Cursor unlocked', {}], ['linkOn', 'Cursor sharing on', {}], ['linkOff', 'Cursor sharing off over Bluetooth', {}], ['driven', 'Receiving {count} files from {name} · {percent} %', { count: 2, name: literal, percent: 50 }], ['away', 'Sending {file} to {name} · {percent} %', { file: literal, name: literal, percent: 75 }], ['away', 'Sent {file} to {name}', { file: literal, name: literal }], ['home', 'Opening it when the phone is ready…', {}]]) {
       const big = kind.startsWith('link');
@@ -38,9 +38,9 @@ app.whenReady().then(async () => {
     await delay(450);
     const bounds = await read(`(() => { const card = document.querySelector('#card').getBoundingClientRect(), sub = document.querySelector('#card-sub').getBoundingClientRect(); return { card: { left:card.left,right:card.right,bottom:card.bottom }, sub: { left:sub.left,right:sub.right,bottom:sub.bottom } }; })()`);
     assert.ok(bounds.sub.left >= bounds.card.left && bounds.sub.right <= bounds.card.right && bounds.sub.bottom <= bounds.card.bottom, 'long literal device names reflow inside the actual sharing card');
-    if (process.env.TWINDESK_I18N_SCREENSHOTS) {
-      fs.mkdirSync(process.env.TWINDESK_I18N_SCREENSHOTS, { recursive: true });
-      fs.writeFileSync(path.join(process.env.TWINDESK_I18N_SCREENSHOTS, platform + '-hud-' + locale + '.png'), (await win.webContents.capturePage()).toPNG());
+    if (process.env.BECKSCREEN_I18N_SCREENSHOTS) {
+      fs.mkdirSync(process.env.BECKSCREEN_I18N_SCREENSHOTS, { recursive: true });
+      fs.writeFileSync(path.join(process.env.BECKSCREEN_I18N_SCREENSHOTS, platform + '-hud-' + locale + '.png'), (await win.webContents.capturePage()).toPNG());
     }
     win.webContents.send('hud', { kind: 'home', text: literal }); await delay(20);
     assert.equal(await read("document.getElementById('text').textContent"), literal, 'raw native/user text remains literal');

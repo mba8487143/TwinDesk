@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
 // Two independent KVM processes exchange serialized messages over IPC. Native
 // input and display APIs are simulated; no Electron app or event tap is started.
 'use strict';

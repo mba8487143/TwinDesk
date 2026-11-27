@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// A Wayland GPU crash loop leaves TwinDesk with no window: on some drivers (Mesa 26 on AMD,
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// A Wayland GPU crash loop leaves BeckScreen with no window: on some drivers (Mesa 26 on AMD,
 // "Cannot create bo with format= RGBA_8888 and usage=SCANOUT") the GPU process dies as soon as
 // it starts, the page never reaches 'ready-to-show', and a window made with show: false stays
 // hidden while the app itself keeps running in the background. After a few GPU crashes in a row,
@@ -16,7 +16,7 @@ const BAD = new Set(['abnormal-exit', 'crashed', 'oom', 'launch-failed', 'integr
 function start(app) {
   if (app.commandLine.getSwitchValue('ozone-platform') === 'x11') return;
   if (app.commandLine.hasSwitch('disable-gpu')) return;
-  if (app.commandLine.hasSwitch('twindesk-gpu-fallback')) return; // fell back once already
+  if (app.commandLine.hasSwitch('beckscreen-gpu-fallback')) return; // fell back once already
   if (!process.env.DISPLAY) return; // Wayland only: no XWayland to fall back to
 
   let crashes = [];
@@ -32,7 +32,7 @@ function start(app) {
     // start the AppImage file again (APPIMAGE), else the Electron binary (dev, deb, rpm).
     app.relaunch({
       execPath: process.env.APPIMAGE || process.execPath,
-      args: process.argv.slice(1).concat(['--ozone-platform=x11', '--twindesk-gpu-fallback']),
+      args: process.argv.slice(1).concat(['--ozone-platform=x11', '--beckscreen-gpu-fallback']),
     });
     app.exit(0);
   });

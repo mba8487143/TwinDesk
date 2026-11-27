@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Quiet links (shared/quiet.js, #143): an idle session stops pinging every second only when both ends
 // say idle; an older app keeps today's pings; anything live makes it active at once, its silence limit
 // counted from then; holds, the partner flag and Keep pinging keep it active.

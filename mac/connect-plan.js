@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // What "Connect by address" does with one discovered device (or a bare address).
 // Pure: ipc.js applies the result (invite, dial, pair). A computer that dials us is in
 // `pairedIds`. A computer this Mac dials is in `hosts`, whatever its OS.

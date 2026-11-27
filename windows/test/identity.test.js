@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Tests for windows/identity.js: DPAPI-backed passphrase storage and legacy migration.
 // Run with: node --test windows/test/identity.test.js
 'use strict';
@@ -46,7 +46,7 @@ const { readPass, writePass } = require('../identity');
 Module._load = load;
 
 function fixture(t) {
-  tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-identity-'));
+  tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-identity-'));
   const passFile = path.join(tempDir, 'identity.pass');
   available = true;
   decryptFails = false;
@@ -90,7 +90,7 @@ test('legacy plaintext migration: 48-char hex plaintext is read and re-sealed wi
   const f = fixture(t);
   const legacyPass = 'fedcba9876543210fedcba9876543210fedcba9876543210';
 
-  // Write plain text file as older TwinDesk versions did
+  // Write plain text file as older BeckScreen versions did
   fs.writeFileSync(f.passFile, legacyPass, 'utf8');
 
   // readPass should attempt decrypt, fail, catch, verify 48-hex, re-seal, and return the passphrase

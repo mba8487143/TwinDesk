@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Keys from this computer to an Android phone, by what they type here. The phone gets Android key
 // codes, which its built-in virtual keyboard types as US QWERTY: an AZERTY Ctrl+A arrived as
 // Ctrl+Q, its letters in the wrong places, and AltGr's @ or € as nothing (#260). So (unless Phone ›

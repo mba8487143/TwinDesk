@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Deck's way into this Mac (shared/deck-sys.js), all in this process: no other program is
 // started for any of it, only macOS's own frameworks.
 //   deckAudio -> {outputs: [{id, name, on}], inputs: [...], volume, muted, micVolume, micMuted}
@@ -282,7 +282,7 @@ enum Deck {
   private static func axWindow(_ wid: Int) throws -> AXUIElement {
     if !AXIsProcessTrusted() {
       AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
-      throw HelperError(message: "Allow TwinDesk in Privacy & Security › Accessibility to move windows")
+      throw HelperError(message: "Allow BeckScreen in Privacy & Security › Accessibility to move windows")
     }
     if wid == 0 { if let f = front() { return f.1 }; throw HelperError(message: "No window in front") }
     let all = Apps.windows(pids: Set(NSWorkspace.shared.runningApplications.map { Int($0.processIdentifier) }))
@@ -359,7 +359,7 @@ enum Deck {
       let on = !darkOn()
       var err: NSDictionary?
       NSAppleScript(source: "tell application \"System Events\" to tell appearance preferences to set dark mode to \(on)")?.executeAndReturnError(&err)
-      if err != nil { throw HelperError(message: "Allow TwinDesk to control System Events in Privacy & Security › Automation") }
+      if err != nil { throw HelperError(message: "Allow BeckScreen to control System Events in Privacy & Security › Automation") }
       return ["on": on]
     case "desktop", "overview": // Mission Control: 1 shows the desktop, no argument shows every window
       let url = URL(fileURLWithPath: "/System/Applications/Mission Control.app")

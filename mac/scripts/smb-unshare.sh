@@ -1,5 +1,5 @@
 #!/bin/sh
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 # Undo smb-share.sh: remove the share, the folder ACL entry and the hidden account. Run as root.
 # Usage: smb-unshare.sh <folder>
 DIR="$1"; U=macshare

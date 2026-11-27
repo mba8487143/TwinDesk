@@ -1,13 +1,13 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Where the other side's ReZume shows on a computer (shared/rezume.js), each as ReZume's settings
 // say: a notification (silent, the last one only), and a button on the taskbar with the app's icon
 // ("Continue … from {name}") that opens it when clicked. Windows and Linux: a small window of its
 // own, minimized, so it sits on the taskbar until it's clicked (restored); the Mac passes its own
 // (a Dock icon, mac/dockstub.js). The tray's item and the tabs read rezume.view.
-// The button carries a small TwinDesk badge, so it reads as ReZume's and not the app's own: on
+// The button carries a small BeckScreen badge, so it reads as ReZume's and not the app's own: on
 // Windows the taskbar's overlay icon, elsewhere drawn into the corner of the icon (badged()).
 // opts: rezume, cfg() → settings.rezume, peerName(), appIcon (path, when the offer has none),
-//   badge? (path: TwinDesk's icon, default appIcon), appId (Windows: the button's own taskbar group),
+//   badge? (path: BeckScreen's icon, default appIcon), appId (Windows: the button's own taskbar group),
 //   dock? {show(o, take, dismiss), hide()} (o.icon there is already badged).
 'use strict';
 
@@ -91,7 +91,7 @@ class ReZumeShelf {
     return this._badgeImg && !this._badgeImg.isEmpty() ? this._badgeImg : null;
   }
 
-  // The taskbar's icon: the app's with TwinDesk in the corner (only TwinDesk's when the offer has none).
+  // The taskbar's icon: the app's with BeckScreen in the corner (only BeckScreen's when the offer has none).
   _barIcon(o) {
     const own = o.icon ? this._icon(o) : null;
     if (!own || own.isEmpty() || process.platform === 'win32') return own || this._icon(o); // Windows: the overlay icon
@@ -128,7 +128,7 @@ class ReZumeShelf {
       webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, javascript: false },
     });
     this.win = win;
-    if (process.platform === 'win32' && this.appId) this._details(win, o, icon); // its own button, not in TwinDesk's group
+    if (process.platform === 'win32' && this.appId) this._details(win, o, icon); // its own button, not in BeckScreen's group
     const img = o.icon ? `<img src="${esc(o.icon)}">` : '';
     win.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(`<!doctype html><meta charset="utf-8"><title>${esc(label)}</title>
 <style>body{margin:0;font:13px system-ui,sans-serif;background:#1f1f22;color:#eee;display:flex;align-items:center;gap:12px;padding:16px;height:78px;box-sizing:border-box}
@@ -147,7 +147,7 @@ ${img}<div><b>${esc(title)}</b><span>From ${esc(from)} · ${esc(what(o))}</span>
     const badge = this._badge();
     const overlay = () => {
       if (process.platform !== 'win32' || win.isDestroyed() || !badge) return;
-      try { win.setOverlayIcon(badge.resize({ width: 32, height: 32, quality: 'best' }), 'TwinDesk ReZume'); } catch (_) { /* older taskbar */ }
+      try { win.setOverlayIcon(badge.resize({ width: 32, height: 32, quality: 'best' }), 'BeckScreen ReZume'); } catch (_) { /* older taskbar */ }
     };
     win.once('ready-to-show', () => { toBar(); overlay(); });
     win.webContents.once('did-finish-load', () => setTimeout(() => { toBar(); overlay(); }, 50)); // ready-to-show can be skipped for a hidden window

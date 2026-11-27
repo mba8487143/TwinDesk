@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume here (shared/rezume.js): what is in use in the window in front. X11: the helper names
 // it (activeWindow: class, title); Wayland has no such query, and the accessibility bus (AT-SPI, on
 // by default on GNOME and KDE) says which window is active. A browser's address comes from its
@@ -20,7 +20,7 @@ const tabs = require('../shared/browsertabs.js');
 const docfind = require('../shared/docfind.js');
 
 const BROWSER = /firefox|navigator|librewolf|waterfox|chrom|brave|vivaldi|opera|msedge|microsoft-edge|zen/i;
-const SELF = /twindesk|macshare|electron/i;
+const SELF = /beckscreen|macshare|electron/i;
 const SHELL = /^(gnome-shell|plasmashell|xfdesktop|xfce4-panel|nautilus-desktop|desktop_window|gjs)$/i;
 
 const SCRIPT = String.raw`

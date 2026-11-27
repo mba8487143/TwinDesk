@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+<!-- BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
      The F-Droid build: the full build's services (a copy of src/full/AndroidManifest.xml), without
-     installing apps (F-Droid updates TwinDesk, Updates.kt is off).
+     installing apps (F-Droid updates BeckScreen, Updates.kt is off).
      As in the full build: notification access (the phone’s notifications on the computer), the
      SMS permissions (Messages on the computer) and the Accessibility service (the computer’s mouse
      and keyboard without wireless debugging). Play Protect blocks downloaded apps with any of them.
@@ -29,7 +29,7 @@
         <service
             android:name=".NotifListener"
             android:exported="true"
-            android:label="TwinDesk"
+            android:label="BeckScreen"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />

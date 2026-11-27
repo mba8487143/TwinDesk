@@ -1,5 +1,5 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
-/* TwinDesk Web's pages in the window (shared/ui-web.js). */
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
+/* BeckScreen Web's pages in the window (shared/ui-web.js). */
 .web-pair { display: flex; gap: 20px; align-items: center; padding: 16px; flex-wrap: wrap; }
 .web-qr { background: #fff; padding: 10px; border-radius: 12px; line-height: 0; flex: none; }
 .web-qr canvas { width: 176px; height: 176px; image-rendering: pixelated; }
@@ -95,7 +95,7 @@
 .apt-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 @media (max-width: 620px) { .apt { flex-direction: column; align-items: stretch; } .apt-pic { max-width: 100%; flex-basis: auto; } }
 
-/* Visit twindesk.local: an address bar typing it out (UI.typingBar) */
+/* Visit beckscreen.local: an address bar typing it out (UI.typingBar) */
 .wt { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 16px 16px; text-align: center; }
 .wt .hint { max-width: 460px; }
 .wt .hint, .mg-note { color: var(--muted); font-size: 12px; line-height: 1.4; }

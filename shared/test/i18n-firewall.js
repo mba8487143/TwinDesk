@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -12,7 +12,7 @@ const alias = '以太网 中文 $& {name} <tag>';
 
 // Exercise the shipped read-only script with deterministic network data, never real firewall rules.
 if (process.platform === 'win32') {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-firewall-encoding-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-firewall-encoding-'));
   try {
     const harness = path.join(dir, 'status-test.ps1');
     fs.writeFileSync(harness, '\ufeff' + `param([string]$StatusScript, [string]$TargetExe)

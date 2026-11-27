@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // General › Advanced › Hardware encoder (windows/encoder.js, #133): off adds Chromium's
 // disable-webrtc-hw-encoding at startup; a change asks for a restart; the stall watch fires when the
 // hardware encoder sends nothing while frames are captured (not for a still screen, nor in software),

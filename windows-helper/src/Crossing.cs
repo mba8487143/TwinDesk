@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, pengusto. GPL-3.0, see LICENSE.
 // Hold a key to cross (kvmConfig crossingModifier, #230) and the emergency return shortcut
 // (kvmConfig emergencyKeys, #178), as the Mac helper has them (CrossingModifier.swift,
 // EmergencyShortcut.swift, EmergencyInputGate.swift).

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // USB device plug/unplug events on Windows: RegisterDeviceNotification on a message-only window
 // delivers WM_DEVICECHANGE when any USB interface comes or goes; a registry check then says whether
 // an ADB phone (WinUSB, ssudadb, AndroidUsbDeviceClass driver) is now present, and

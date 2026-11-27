@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The AAC-ELD config as UxPlay (https://github.com/FDH2/UxPlay, GPL-3.0) decodes mirror sound with.
 // The AirPlay window: H.264 from the sender (AVCC, with its avcC record) through WebCodecs onto a
 // canvas. A new record (the device turned, or a new stream) configures the decoder again; after

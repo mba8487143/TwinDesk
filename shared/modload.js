@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // One module page script, loaded only when a module it serves is on (shared/modules.js):
 //   <script src="../shared/modload.js" data-src="ui-terminal.js"></script>
 // in place of <script src="ui-terminal.js">. document.write keeps the scripts' order: the page

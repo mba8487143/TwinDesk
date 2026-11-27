@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // #143: fx2 failing before a byte went makes the next files go the fx way for a minute, not for the
 // whole session, and says so (onFallback, with why); a files engine that restarts takes its port again
 // so the other side's port still works (or any port when that one is taken).

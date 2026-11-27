@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Setup screen (same page as the PC's):
 // a full page before the tabs while something isn't ready: the desktop session, input access on
 // Wayland (Fix = the helper's own setgid input copy + a uinput rule, one password prompt; never the
@@ -30,9 +30,9 @@ UI.setup = (() => {
 
   const page = el('section', { class: 'setup-page', hidden: true }, [
     el('div', { class: 'app-mark', attrs: { 'aria-hidden': 'true' } }),
-    el('h1', { text: t('Set up TwinDesk') }),
+    el('h1', { text: t('Set up BeckScreen') }),
     el('p', { text: t('A few things before {me} can share with the other computer.') }),
-    UI.card('', [UI.row(t('Language'), t('Some pages are still in English. Changing the language restarts TwinDesk.'), [language])]),
+    UI.card('', [UI.row(t('Language'), t('Some pages are still in English. Changing the language restarts BeckScreen.'), [language])]),
     UI.card('', [sessRow, inRow, fwRow, helperRow]),
     el('div', { class: 'setup-foot' }, [
       el('span', { class: 'hint', text: t('You can change these later in General.') }),
@@ -52,12 +52,12 @@ UI.setup = (() => {
     const ss = s.session || {};
     sessRow.hidden = !shown.has('session');
     sessPill.textContent = 'No desktop';
-    sessRow.setHint('No X11 or Wayland display found. Start TwinDesk from your desktop.');
+    sessRow.setHint('No X11 or Wayland display found. Start BeckScreen from your desktop.');
 
     const inBad = s.setup.missing.includes('input');
     inRow.hidden = !shown.has('input');
-    inRow.setHint(ss.inputNote || (!inBad ? '' : (ss.access || {}).stale ? 'TwinDesk was updated: Fix once more for its new helper (asks for your password).'
-      : 'On Wayland, TwinDesk’s helper reads the mouse and keyboard (/dev/input) to see them cross to the other computer, and injects through /dev/uinput. Fix gives that to the helper alone, not to your account, so other programs still can’t read your keyboard (asks for your password once). General › Input access › Remove undoes it.'));
+    inRow.setHint(ss.inputNote || (!inBad ? '' : (ss.access || {}).stale ? 'BeckScreen was updated: Fix once more for its new helper (asks for your password).'
+      : 'On Wayland, BeckScreen’s helper reads the mouse and keyboard (/dev/input) to see them cross to the other computer, and injects through /dev/uinput. Fix gives that to the helper alone, not to your account, so other programs still can’t read your keyboard (asks for your password once). General › Input access › Remove undoes it.'));
     inFix.hidden = !inBad;
     inDone.hidden = inBad;
 
@@ -71,7 +71,7 @@ UI.setup = (() => {
     const h = s.kvmState.helper;
     const helperBad = s.setup.missing.includes('helper');
     helperRow.hidden = !shown.has('helper');
-    helperRow.setHint(helperBad ? t('{message}. Restart TwinDesk if it stays like this.', { message: t(h) }) : '');
+    helperRow.setHint(helperBad ? t('{message}. Restart BeckScreen if it stays like this.', { message: t(h) }) : '');
     helperPill.hidden = !helperBad;
     helperDone.hidden = helperBad;
   }

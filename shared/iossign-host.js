@@ -1,10 +1,10 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/iossign.js in an app (Mac, PC and Linux): where the signing helper is, this feature's own
 // settings file, and the vault for a kept copy.
 //   ios-signing.json  {on, auto, days, how, which, retry, cache, keep, device, alone}: plain, nothing secret in it.
 //   ios-signing.bin   the kept copy (Keep a copy, on by default while the feature is on), sealed by the
 //                     system through Electron's safeStorage: the Keychain on a Mac (an item only
-//                     TwinDesk may read without asking), DPAPI on Windows and the Secret Service on
+//                     BeckScreen may read without asking), DPAPI on Windows and the Secret Service on
 //                     Linux (both open to any program of the same user). Without one of those there
 //                     is no vault and no Keep a copy.
 // create({app, safeStorage, link, near, usbSerials, onChange}) → an IosSign; pickIpa(sign, dialog, win).
@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const { IosSign } = require('./iossign.js');
 
-const EXE = process.platform === 'win32' ? 'twindesk-ios-signer.exe' : 'twindesk-ios-signer';
+const EXE = process.platform === 'win32' ? 'beckscreen-ios-signer.exe' : 'beckscreen-ios-signer';
 const ROOT = path.join(__dirname, '..', 'ios-signer');
 // As packaged (bin/<x64|arm64>/, ios-signer/build.sh), then a developer's own build.
 const BINS = [path.join(ROOT, 'bin', process.arch, EXE), path.join(ROOT, 'target', 'release', EXE), path.join(ROOT, 'target', 'debug', EXE)];
@@ -27,7 +27,7 @@ function create({ app, safeStorage, link, near, usbSerials, onChange }) {
   try { cfg = JSON.parse(fs.readFileSync(cfgFile, 'utf8')) || {}; } catch {}
   // Only a real system store counts: Linux's "basic_text" fallback is a fixed key, which is no vault.
   // Asked only when the vault is used (Keep a copy on): on a Mac, asking at all is a Keychain prompt,
-  // so nothing here touches safeStorage while TwinDesk iPhone is off or keeps no copy.
+  // so nothing here touches safeStorage while BeckScreen iPhone is off or keeps no copy.
   const sealed = () => {
     try {
       if (!safeStorage.isEncryptionAvailable()) return false;
@@ -37,7 +37,7 @@ function create({ app, safeStorage, link, near, usbSerials, onChange }) {
     }
   };
   // Whether there can be one: a Mac and Windows always have theirs. On Linux, asking at all opens the
-  // login keyring (an unlock prompt when it's locked), so it is asked only once TwinDesk iPhone is on
+  // login keyring (an unlock prompt when it's locked), so it is asked only once BeckScreen iPhone is on
   // and wants the vault (shared/iossign.js reads vault.possible only then), never at start.
   let possibleSeen;
   const vault = {
@@ -82,7 +82,7 @@ async function enable(sign, dialog, win) {
   const r = await dialog.showMessageBox(win || undefined, {
     type: 'warning',
     message: 'Not recommended',
-    detail: 'TwinDesk will sign in to Apple with your Apple ID to request development certificates and provisioning profiles for your iPhone or iPad. Apple may reject the sign-in, temporarily lock the account, or prevent it from signing apps.\n\nWe recommend AltStore for installing and refreshing TwinDesk.\n\nUse a dedicated Apple ID rather than your primary account.',
+    detail: 'BeckScreen will sign in to Apple with your Apple ID to request development certificates and provisioning profiles for your iPhone or iPad. Apple may reject the sign-in, temporarily lock the account, or prevent it from signing apps.\n\nWe recommend AltStore for installing and refreshing BeckScreen.\n\nUse a dedicated Apple ID rather than your primary account.',
     buttons: ['Cancel', 'Turn On'], defaultId: 0, cancelId: 0,
   });
   if (r.response === 1) sign.set({ on: true });
@@ -97,7 +97,7 @@ function act(sign, dialog, o) {
   sign.act(o);
 }
 
-// Revoking a certificate: TwinDesk's own as asked; another tool's after a warning of what it stops.
+// Revoking a certificate: BeckScreen's own as asked; another tool's after a warning of what it stops.
 async function revoke(sign, dialog, serial) {
   const need = sign.run && sign.run.need;
   const cert = need && need.what === 'cert' && need.certs.find((c) => c.serial === serial);

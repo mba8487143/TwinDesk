@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// General › Your own relay (Mac, Windows, Linux): the address (and key) of a TwinDesk Relay you run
-// (relay/twindesk-relay.js, shared/relay.js), so a phone away from this network can connect. Empty
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// General › Your own relay (Mac, Windows, Linux): the address (and key) of a BeckScreen Relay you run
+// (relay/beckscreen-relay.js, shared/relay.js), so a phone away from this network can connect. Empty
 // by default: nothing runs and nothing is sent anywhere until an address is saved.
 //   const r = UI.relayCard(); page.append(r.el); on each state: r.update(state.net.relay)
 'use strict';
@@ -14,7 +14,7 @@
     const save = UI.button(t('Save'), () => UI.api.setNet({ relay: { addr: addr.value.trim(), key: key.value } }), 'small');
     const remove = UI.button(t('Remove'), () => { addr.value = ''; key.value = ''; UI.api.setNet({ relay: { addr: '', key: '' } }); }, 'small');
     const row = UI.row(t('Relay address'), '', [addr, key, save, remove]);
-    const how = UI.row(t('How it works'), t('Run TwinDesk Relay (relay/twindesk-relay.js in TwinDesk’s source, Node only) on a server both devices can reach, and add its address here. A phone that isn’t on this network then connects through it. The relay only passes on the session, which stays encrypted end to end with this computer’s certificate: it can’t read anything or tell which devices they are.'), []);
+    const how = UI.row(t('How it works'), t('Run BeckScreen Relay (relay/beckscreen-relay.js in BeckScreen’s source, Node only) on a server both devices can reach, and add its address here. A phone that isn’t on this network then connects through it. The relay only passes on the session, which stays encrypted end to end with this computer’s certificate: it can’t read anything or tell which devices they are.'), []);
     const card = UI.card(t('Your own relay'), [row, how]);
     let typed = false;
     addr.oninput = key.oninput = () => { typed = true; };

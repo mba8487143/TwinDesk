@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Dev check for the touchpad gestures of the Wayland backend (wl.c pad_frame, #222): with the pads
 // grabbed, a tap clicks (one finger left, two right, three middle), two fingers scroll (natural
 // or not, as the desktop has it) and pinch, and a slow touch or a two-finger scroll is no click.

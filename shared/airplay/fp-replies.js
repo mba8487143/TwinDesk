@@ -1,4 +1,4 @@
-// TwinDesk — GPL-3.0, see LICENSE.
+// BeckScreen — GPL-3.0, see LICENSE.
 // From UxPlay (https://github.com/FDH2/UxPlay, GPL-3.0), unchanged.
 // FairPlay setup answers, one per mode (UxPlay lib/fairplay_playfair.c, reply_message).
 module.exports = [

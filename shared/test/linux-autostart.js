@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// linux/autostart.js: the "Open at login" entry, ~/.config/autostart/twindesk.desktop.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// linux/autostart.js: the "Open at login" entry, ~/.config/autostart/beckscreen.desktop.
 //   - for an ordinary path, its Exec line has no $ and no backslash: systemd's XDG autostart
 //     generator (KDE Plasma 6) kept the backslash of "exec \"\$0\" ...", so sh ran a command
 //     named $0 and exited 127 (#189)
@@ -21,9 +21,9 @@ if (process.platform === 'win32') { // a Linux file: its paths (no backslash) an
   process.exit(0);
 }
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-autostart-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-autostart-'));
 process.env.XDG_CONFIG_HOME = path.join(dir, 'config');
-delete process.env.TWINDESK_BIN;
+delete process.env.BECKSCREEN_BIN;
 
 // autostart.js asks electron's app how it was started; stub it so it loads under plain node.
 const load = Module._load;
@@ -33,7 +33,7 @@ Module._load = function (id, ...args) {
 const autostart = require('../../linux/autostart.js');
 Module._load = load;
 
-const desktop = path.join(process.env.XDG_CONFIG_HOME, 'autostart', 'twindesk.desktop');
+const desktop = path.join(process.env.XDG_CONFIG_HOME, 'autostart', 'beckscreen.desktop');
 const execLine = () => fs.readFileSync(desktop, 'utf8').split('\n').find((l) => l.startsWith('Exec=')).slice(5);
 
 // The Exec value as the Desktop Entry spec reads it: the string escapes first, then the quoting (a
@@ -60,9 +60,9 @@ function argv(value) {
 }
 
 const apps = [
-  [path.join(dir, 'Applications', 'TwinDesk.AppImage'), true],
-  [path.join(dir, 'My Apps', 'TwinDesk.AppImage'), true],
-  [path.join(dir, 'it\'s "$HOME" 100%', 'TwinDesk.AppImage'), false],
+  [path.join(dir, 'Applications', 'BeckScreen.AppImage'), true],
+  [path.join(dir, 'My Apps', 'BeckScreen.AppImage'), true],
+  [path.join(dir, 'it\'s "$HOME" 100%', 'BeckScreen.AppImage'), false],
 ];
 for (const [app, ordinary] of apps) {
   process.env.APPIMAGE = app;
@@ -89,7 +89,7 @@ for (const [app, ordinary] of apps) {
 
 // An entry from an older version (sh's "$0" and "$@") is written again.
 process.env.APPIMAGE = apps[0][0];
-fs.writeFileSync(desktop, '[Desktop Entry]\nType=Application\nName=TwinDesk\nExec=sh -c "exec \\\\"\\\\$0\\\\" \\\\"\\\\$@\\\\" >/dev/null 2>&1" ' + apps[0][0] + ' --hidden\n');
+fs.writeFileSync(desktop, '[Desktop Entry]\nType=Application\nName=BeckScreen\nExec=sh -c "exec \\\\"\\\\$0\\\\" \\\\"\\\\$@\\\\" >/dev/null 2>&1" ' + apps[0][0] + ' --hidden\n');
 autostart.refresh();
 assert.ok(!/[$\\]/.test(execLine()), 'refresh() kept the old entry: ' + execLine());
 

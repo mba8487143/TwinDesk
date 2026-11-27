@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Keyboard tab: keyboard sharing switch, the hotkey (double-tap = mouse and keyboard back here),
 // keyboard-only switching with the hotkey, Ctrl <-> Cmd mapping (only between a Mac and a PC).
 'use strict';
@@ -50,7 +50,7 @@ UI.tab({
       shortcutsRow.hidden = p.same;
       swapRow.hidden = p.same;
       swap.set(s.keys && s.keys.swapCtrlCmd);
-      otherHotkey.setHint(I18n.t('Set in TwinDesk on {device}', { device: p.name }));
+      otherHotkey.setHint(I18n.t('Set in BeckScreen on {device}', { device: p.name }));
     };
   },
 });

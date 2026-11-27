@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Pairing as the guest (link.js on every platform): each phase that waits on the other computer has
 // a time limit, so a click never spins forever, and the reasons say what to do. Connecting: nothing
 // answered at that address. Starting: it answered but never sent its half of the code. Waiting: its
@@ -11,9 +11,9 @@ const P = require('./protocol.js');
 const LIMIT_MS = { connecting: 8000, starting: 15000, waiting: 60000 };
 
 function limitMessage(phase, name, address) {
-  if (phase === 'connecting' && /^ble:/.test(String(address || ''))) return `Can’t reach ${name} over Bluetooth. Is TwinDesk open there, and close by?`;
-  if (phase === 'connecting') return `Can’t reach ${name} at ${address}. Is TwinDesk open there, on the same Wi-Fi? Guest networks keep devices apart.`;
-  if (phase === 'starting') return `${name} didn’t start pairing. Try again, and update TwinDesk there if it keeps happening.`;
+  if (phase === 'connecting' && /^ble:/.test(String(address || ''))) return `Can’t reach ${name} over Bluetooth. Is BeckScreen open there, and close by?`;
+  if (phase === 'connecting') return `Can’t reach ${name} at ${address}. Is BeckScreen open there, on the same Wi-Fi? Guest networks keep devices apart.`;
+  if (phase === 'starting') return `${name} didn’t start pairing. Try again, and update BeckScreen there if it keeps happening.`;
   return `${name} didn’t answer.`;
 }
 
@@ -22,8 +22,8 @@ function versionMessage(msg, name) {
   const m = /\bv(\d+)\b/.exec(String((msg && msg.message) || ''));
   if (!m) return null;
   const theirs = Number(m[1]);
-  if (theirs < P.PROTOCOL_VERSION) return `${name} runs an older TwinDesk. Update it there.`;
-  if (theirs > P.PROTOCOL_VERSION) return `This TwinDesk is older than the one on ${name}. Update it here.`;
+  if (theirs < P.PROTOCOL_VERSION) return `${name} runs an older BeckScreen. Update it there.`;
+  if (theirs > P.PROTOCOL_VERSION) return `This BeckScreen is older than the one on ${name}. Update it here.`;
   return null;
 }
 

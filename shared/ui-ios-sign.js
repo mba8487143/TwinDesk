@@ -1,11 +1,11 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk iPhone (Mac, PC and Linux): TwinDesk for iPhone and iPad signed with the person's own
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen iPhone (Mac, PC and Linux): BeckScreen for iPhone and iPad signed with the person's own
 // Apple ID and installed from this computer, in place of AltStore or Sideloadly (shared/iossign.js,
 // ios-signer/). Opt in, and said plainly. Top to bottom:
 //   the switch, and under it (only while off) the warning, with AltStore recommended;
 //   on: a run's progress, step by step, with Apple's questions in it (at the top); the iPhones and
 //   iPads this computer can reach (cable, Wi-Fi sync, Bluetooth), one picked when there are several;
-//   Install TwinDesk when it isn't on the device; TwinDesk on the device and Refresh now; automatic
+//   Install BeckScreen when it isn't on the device; BeckScreen on the device and Refresh now; automatic
 //   refresh and its options; the encrypted copy of Apple's session (on by default); Reinstall;
 //   How this works, as plain paragraphs.
 'use strict';
@@ -29,8 +29,8 @@
 
   // A run's steps, in order (signin or session: one of the two).
   const STEPS = [
-    ['find', 'Locating the device'], ['cached', 'Using the stored TwinDesk IPA'], ['download', 'Downloading TwinDesk'], ['signin', 'Signing in to Apple'],
-    ['session', 'Restoring the Apple session'], ['register', 'Registering the device'], ['revoke', 'Revoking TwinDesk’s certificate'], ['cert', 'Getting the certificate'],
+    ['find', 'Locating the device'], ['cached', 'Using the stored BeckScreen IPA'], ['download', 'Downloading BeckScreen'], ['signin', 'Signing in to Apple'],
+    ['session', 'Restoring the Apple session'], ['register', 'Registering the device'], ['revoke', 'Revoking BeckScreen’s certificate'], ['cert', 'Getting the certificate'],
     ['appid', 'Registering the app ID'], ['profile', 'Getting the provisioning profile'], ['installprofile', 'Installing the provisioning profiles'], ['sign', 'Signing the app'], ['install', 'Installing'],
   ];
   const AHEAD = ['register', 'cert', 'appid', 'profile', 'sign', 'install']; // always still to come until seen
@@ -57,7 +57,7 @@
   const check = () => svg('M5 12.5l4.5 4.5L19 7.5');
   const dot = () => svg('M12 11.9v.2');
 
-  // The page's picture while off: a phone with TwinDesk on it and a refresh arrow going round it.
+  // The page's picture while off: a phone with BeckScreen on it and a refresh arrow going round it.
   const heroArt = () => {
     const s = document.createElementNS(SVG, 'svg');
     s.setAttribute('viewBox', '0 0 160 120');
@@ -84,8 +84,8 @@
     group: 7,
     order: 92,
     icon: 'phone',
-    title: tr('TwinDesk iPhone'),
-    desc: tr('Install TwinDesk on an iPhone or iPad from {computer} and keep it from expiring, signed with your own Apple ID.', { computer: here }),
+    title: tr('BeckScreen iPhone'),
+    desc: tr('Install BeckScreen on an iPhone or iPad from {computer} and keep it from expiring, signed with your own Apple ID.', { computer: here }),
     color: 'linear-gradient(#5e5ce6, #3634a3)',
     hidden: (s) => !(s && s.iosSign),
     badge: (s) => (s && s.iosSign && s.iosSign.run ? 'on' : ''),
@@ -99,9 +99,9 @@
 
       // ---- the switch; the warning under it while it's off ----
       const onSw = UI.switch((v) => { if (v) { onSw.set(false); act({ a: 'enable' }); } else act({ a: 'set', on: false }); },
-        { label: tr('Install TwinDesk on iOS (free Apple ID) and auto-refresh it with {computer}', { computer: here }) });
-      const onCard = UI.card('', [UI.row(tr('Install TwinDesk on iOS (free Apple ID) and auto-refresh it with {computer}', { computer: here }),
-        tr('{Computer} installs TwinDesk on your iPhone or iPad and re-signs it before its 7-day provisioning profile expires, on request from the TwinDesk iOS app. Switching this on or off does the same in the iOS app; turning it off deletes all signing data stored on {computer}.', { Computer: Here, computer: here }),
+        { label: tr('Install BeckScreen on iOS (free Apple ID) and auto-refresh it with {computer}', { computer: here }) });
+      const onCard = UI.card('', [UI.row(tr('Install BeckScreen on iOS (free Apple ID) and auto-refresh it with {computer}', { computer: here }),
+        tr('{Computer} installs BeckScreen on your iPhone or iPad and re-signs it before its 7-day provisioning profile expires, on request from the BeckScreen iOS app. Switching this on or off does the same in the iOS app; turning it off deletes all signing data stored on {computer}.', { Computer: Here, computer: here }),
         [onSw.el], { literal: true })]);
       const warn = el('div', { class: 'ios-warn', attrs: { role: 'note' } }, [
         warnIcon(),
@@ -109,21 +109,21 @@
           el('div', { class: 'title', text: tr('Not recommended') }),
           el('p', { text: tr('This feature signs in to Apple with your Apple ID to request development certificates and provisioning profiles. Apple may reject the sign-in, temporarily lock the account, or prevent it from signing apps. Use a dedicated Apple ID rather than your primary account.') }),
           el('div', { class: 'alt' }, [
-            el('span', { text: tr('We recommend AltStore for installing and refreshing TwinDesk.') }),
+            el('span', { text: tr('We recommend AltStore for installing and refreshing BeckScreen.') }),
             UI.button('altstore.io', () => api().openLink && api().openLink('https://altstore.io'), 'small'),
           ]),
         ]),
       ]);
 
       // While off: what it does, drawn (a phone whose app is signed again, round and round), and for
-      // anyone new to sideloading, TwinDesk Web, which needs nothing installed or signed.
+      // anyone new to sideloading, BeckScreen Web, which needs nothing installed or signed.
       const hero = el('div', { class: 'ios-hero', attrs: { 'aria-hidden': 'true' } }, [heroArt()]);
       const webNote = el('div', { class: 'ios-alt' }, [
         el('div', { class: 'body' }, [
           el('div', { class: 'title', text: tr('New to iOS sideloading?') }),
-          el('p', { text: tr('Use TwinDesk Web instead. It runs in Safari on the iPhone or iPad, with nothing to install, sign or refresh.') }),
+          el('p', { text: tr('Use BeckScreen Web instead. It runs in Safari on the iPhone or iPad, with nothing to install, sign or refresh.') }),
         ]),
-        UI.button(tr('Open TwinDesk Web'), () => UI.go('web'), 'small primary'),
+        UI.button(tr('Open BeckScreen Web'), () => UI.go('web'), 'small primary'),
       ]);
 
       // ---- a run's progress (at the top while one runs), and Apple's questions ----
@@ -145,7 +145,7 @@
       const lookBtn = UI.button(tr('Search again'), () => act({ a: 'look' }), 'small');
       const devCard = UI.card(tr('Devices'), [devList], { actions: [lookBtn] });
 
-      // ---- install (under the devices; before the options while TwinDesk isn't on the device) ----
+      // ---- install (under the devices; before the options while BeckScreen isn't on the device) ----
       const email = el('input', { type: 'email', attrs: { autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Apple ID', placeholder: 'name@example.com' } });
       const pass = el('input', { type: 'password', attrs: { autocomplete: 'off', 'aria-label': tr('Password') } });
       const go = () => {
@@ -156,10 +156,10 @@
       pass.onkeydown = (e) => { if (e.key === 'Enter') go(); };
       const installBtn = UI.button(tr('Install'), go, 'primary');
       const ipaBtn = UI.button(tr('Choose an IPA…'), () => api().iosSignIpa(), 'small');
-      const ipaClear = UI.button(tr('Use TwinDesk'), () => act({ a: 'ipa' }), 'small');
+      const ipaClear = UI.button(tr('Use BeckScreen'), () => act({ a: 'ipa' }), 'small');
       const ipaRow = UI.row(tr('App to install'), '', [ipaBtn, ipaClear], { literalHint: true });
       const installHead = UI.row('', '', [], { literal: true });
-      const installCard = UI.card(tr('Install TwinDesk'), [
+      const installCard = UI.card(tr('Install BeckScreen'), [
         installHead,
         UI.row('Apple ID', tr('Sent only to Apple. Not stored on {computer}.', { computer: here }), [email], { literal: true }),
         UI.row(tr('Password'), tr('Used once to sign in and never stored.'), [pass], { literal: true }),
@@ -167,18 +167,18 @@
         UI.row('', '', [installBtn]),
       ]);
 
-      // ---- TwinDesk on the device ----
+      // ---- BeckScreen on the device ----
       const refreshBtn = UI.button(tr('Refresh now'), () => act({ a: 'refresh' }), 'primary');
-      const refreshRow = UI.row(tr('TwinDesk'), '', [refreshBtn], { literalHint: true });
-      // A newer release than the TwinDesk on the device: signed and installed over it (its data stays).
+      const refreshRow = UI.row(tr('BeckScreen'), '', [refreshBtn], { literalHint: true });
+      // A newer release than the BeckScreen on the device: signed and installed over it (its data stays).
       const updateBtn = UI.button(tr('Update'), () => act({ a: 'update' }), 'primary');
-      const updateRow = UI.row(tr('Update TwinDesk'), '', [updateBtn], { literalHint: true });
+      const updateRow = UI.row(tr('Update BeckScreen'), '', [updateBtn], { literalHint: true });
       const appList = el('div');
       const refreshCard = UI.card(tr('Installed apps'), [refreshRow, updateRow, appList]);
 
       // ---- automatic refresh ----
       const autoSw = UI.switch((v) => act({ a: 'set', auto: v }));
-      const autoRow = UI.row(tr('Refresh automatically'), tr('{computer} sends refresh requests to TwinDesk on the iPhone over Wi-Fi, or over Bluetooth when the app is suspended.', { computer: Here }), [autoSw.el]);
+      const autoRow = UI.row(tr('Refresh automatically'), tr('{computer} sends refresh requests to BeckScreen on the iPhone over Wi-Fi, or over Bluetooth when the app is suspended.', { computer: Here }), [autoSw.el]);
       const daysSel = UI.select([1, 2, 3, 4, 5, 6].map((n) => ({ value: String(n), label: n === 1 ? tr('Less than 1 day') : tr('Less than {count} days', { count: n }) })), (v) => act({ a: 'set', days: Number(v) }));
       const daysRow = UI.row(tr('Refresh when the remaining time is'), '', [daysSel.el]);
       const howSeg = UI.segmented([
@@ -187,21 +187,21 @@
       ], (v) => act({ a: 'set', how: v }));
       const howRow = UI.row(tr('Confirmation on the iPhone'), '', [howSeg]);
       const whichSel = UI.select([
-        { value: 'all', label: tr('TwinDesk and installed IPAs') },
-        { value: 'twindesk', label: tr('TwinDesk only') },
+        { value: 'all', label: tr('BeckScreen and installed IPAs') },
+        { value: 'beckscreen', label: tr('BeckScreen only') },
       ], (v) => act({ a: 'set', which: v }));
       const whichRow = UI.row(tr('Apps'), tr('Other apps get new profiles; their stored IPA is used only if they must be signed again.'), [whichSel.el]);
       const retrySel = UI.select([], (v) => act({ a: 'set', retry: Number(v) }));
       const retryRow = UI.row(tr('Retry after a failed refresh'), '', [retrySel.el]);
       const cacheSw = UI.switch((v) => act({ a: 'set', cache: v }));
-      const cacheRow = UI.row(tr('Store IPAs on {computer}', { computer: here }), tr('Each IPA installed from here is kept, so TwinDesk and other apps are signed again from it instead of being downloaded again. Turning this off deletes the stored IPAs.'), [cacheSw.el], { literal: true });
+      const cacheRow = UI.row(tr('Store IPAs on {computer}', { computer: here }), tr('Each IPA installed from here is kept, so BeckScreen and other apps are signed again from it instead of being downloaded again. Turning this off deletes the stored IPAs.'), [cacheSw.el], { literal: true });
       const updSw = UI.switch((v) => act({ a: 'set', update: v }));
-      const updAutoRow = UI.row(tr('Update TwinDesk automatically'), tr('When a new release is out, {computer} signs and installs it on the device the same way as a refresh. The app and its data stay.', { computer: Here }), [updSw.el]);
+      const updAutoRow = UI.row(tr('Update BeckScreen automatically'), tr('When a new release is out, {computer} signs and installs it on the device the same way as a refresh. The app and its data stay.', { computer: Here }), [updSw.el]);
       const autoCard = UI.card(tr('Automatic refresh'), [autoRow, daysRow, howRow, whichRow, retryRow, updAutoRow, cacheRow]);
 
       // ---- keep a copy (on by default) ----
       const keepSw = UI.switch((v) => act({ a: 'set', keep: v }));
-      // Said as it is: the Keychain limits the item to TwinDesk; DPAPI and the keyring only to the user account.
+      // Said as it is: the Keychain limits the item to BeckScreen; DPAPI and the keyring only to the user account.
       const scope = mac ? tr('Other apps cannot read it without your permission.')
         : tr('Other apps running under your user account can decrypt it.');
       const keepRow = UI.row(tr('Keep a copy of the Apple developer session on {computer} (encrypted)', { computer: here }),
@@ -216,11 +216,11 @@
       const anisette = el('p');
       const how = el('details', { class: 'ios-how' }, [
         el('summary', { text: tr('How this works') }),
-        el('p', { text: tr('Apps installed outside the App Store with a free Apple ID use a provisioning profile that is valid for 7 days, after which they must be signed again. AltStore and Sideloadly automate this; this feature does the same from TwinDesk.') }),
-        el('p', { text: tr('{computer} authenticates with Apple through the same developer services Xcode uses, requests a development certificate named “TwinDesk”, registers the device and the app ID, signs the app and installs it over USB or Wi-Fi sync.', { computer: Here }) }),
+        el('p', { text: tr('Apps installed outside the App Store with a free Apple ID use a provisioning profile that is valid for 7 days, after which they must be signed again. AltStore and Sideloadly automate this; this feature does the same from BeckScreen.') }),
+        el('p', { text: tr('{computer} authenticates with Apple through the same developer services Xcode uses, requests a development certificate named “BeckScreen”, registers the device and the app ID, signs the app and installs it over USB or Wi-Fi sync.', { computer: Here }) }),
         el('p', { text: tr('A refresh, like AltStore’s, only installs Apple’s new provisioning profiles: the app and its data stay as they are. The app is signed and installed again only when its certificate has changed.') }),
         el('p', { text: tr('Your password is used only to sign in and is never stored. Apple returns a developer session valid for about a year, which can manage certificates, app IDs and devices but cannot access iCloud or purchases. The session, the certificate’s private key and a device identity are stored in the iPhone’s Keychain and, with Keep a copy on, encrypted on {computer}.', { computer: here }) }),
-        el('p', { text: tr('When an app approaches expiry, {computer} sends a refresh request to TwinDesk on the iPhone, waking it over Bluetooth if necessary. The iPhone refreshes while it is unlocked; otherwise it shows a notification, and tapping it starts the refresh.', { computer: here }) }),
+        el('p', { text: tr('When an app approaches expiry, {computer} sends a refresh request to BeckScreen on the iPhone, waking it over Bluetooth if necessary. The iPhone refreshes while it is unlocked; otherwise it shows a notification, and tapping it starts the refresh.', { computer: here }) }),
         anisette,
       ]);
 
@@ -234,7 +234,7 @@
         const v = s.iosSign || {};
         const run = v.run;
         const last = v.last || {};
-        missing.set(v.available ? '' : tr('The signing helper is not included in this build of TwinDesk.'));
+        missing.set(v.available ? '' : tr('The signing helper is not included in this build of BeckScreen.'));
         // Off: only the switch, the warning and How this works. The helper isn't even run.
         onCard.hidden = !v.available;
         onSw.set(v.on);
@@ -265,33 +265,33 @@
             if (pick) r.setAttribute('aria-checked', String(mine));
             return r;
           });
-          // TwinDesk on an iPhone this computer can't install to right now.
-          if (sess && !devs.length) rows.push(UI.row(sess.name, tr('Connected to TwinDesk but not available for installation. Connect it to {computer} by cable once and tap Trust; Wi-Fi sync then works without the cable.', { computer: here }), [], { literal: true }));
-          for (const n of near) rows.push(UI.row(n.name, tr('Nearby over Bluetooth — for automatic refresh only. To install TwinDesk for the first time, connect by cable and tap Trust.'), [el('span', { class: 'pill muted', text: 'Bluetooth' })], { literal: true }));
+          // BeckScreen on an iPhone this computer can't install to right now.
+          if (sess && !devs.length) rows.push(UI.row(sess.name, tr('Connected to BeckScreen but not available for installation. Connect it to {computer} by cable once and tap Trust; Wi-Fi sync then works without the cable.', { computer: here }), [], { literal: true }));
+          for (const n of near) rows.push(UI.row(n.name, tr('Nearby over Bluetooth — for automatic refresh only. To install BeckScreen for the first time, connect by cable and tap Trust.'), [el('span', { class: 'pill muted', text: 'Bluetooth' })], { literal: true }));
           if (near.length && !devs.length) rows.push(UI.row(tr('No cable connection'), !mac && !linux ? tr('Connect by cable, unlock it and tap Trust. Install Apple Devices or iTunes from the Microsoft Store if the iPhone or iPad is not detected.') : tr('Connect by cable, unlock it and tap Trust. Wi-Fi sync then works without the cable.'), [], { literal: true }));
           if (!rows.length) rows.push(UI.row(tr('No devices found'), !mac && !linux ? tr('Connect the iPhone or iPad by cable, unlock it and tap Trust. Install Apple Devices or iTunes from the Microsoft Store if it is not detected. Wi-Fi sync then works without the cable.') : tr('Connect the iPhone or iPad by cable, unlock it and tap Trust. It is then also reachable over Wi-Fi if Wi-Fi sync is enabled in Finder, Apple Devices or iTunes.'), [], { literal: true }));
           if (pick && !v.udid) rows.unshift(UI.row(tr('Select a device'), tr('Several devices are available. Select the one to install to.'), [], { literal: true }));
           devList.replaceChildren(...rows);
         }
 
-        // ---- TwinDesk there? ----
+        // ---- BeckScreen there? ----
         const apps = v.apps || [];
-        const td = apps.find((a) => a.twindesk);
+        const td = apps.find((a) => a.beckscreen);
         const devName = ((devs.find((d) => d.udid === v.udid) || {}).name) || tr('the device');
         const missingTd = !td;
         // Not found: Install right under the devices. Found: after the options, for an IPA or a reinstall.
         const before = missingTd ? refreshCard : how;
         if (installCard.nextSibling !== before) body.insertBefore(installCard, before);
-        installCard.querySelector('.card-title span').textContent = missingTd ? tr('Install TwinDesk') : tr('Reinstall');
+        installCard.querySelector('.card-title span').textContent = missingTd ? tr('Install BeckScreen') : tr('Reinstall');
         installHead.label.textContent = !v.udid ? (devs.length ? tr('Select a device above') : tr('No device connected'))
-          : missingTd ? tr('TwinDesk is not installed on {device}', { device: devName }) : tr('Reinstall TwinDesk or install another app');
-        installHead.setHint(!v.udid ? tr('Then sign in with your Apple ID to install TwinDesk.')
-          : missingTd ? tr('Sign in with your Apple ID to install it. The TwinDesk iOS app then requests future refreshes through {computer}.', { computer: here })
-            : tr('Not normally required, as TwinDesk refreshes itself through the iOS app. Use this for a first install with a different Apple ID, or if the app has expired.'));
+          : missingTd ? tr('BeckScreen is not installed on {device}', { device: devName }) : tr('Reinstall BeckScreen or install another app');
+        installHead.setHint(!v.udid ? tr('Then sign in with your Apple ID to install BeckScreen.')
+          : missingTd ? tr('Sign in with your Apple ID to install it. The BeckScreen iOS app then requests future refreshes through {computer}.', { computer: here })
+            : tr('Not normally required, as BeckScreen refreshes itself through the iOS app. Use this for a first install with a different Apple ID, or if the app has expired.'));
         installBtn.disabled = !!run || !v.udid;
-        installBtn.textContent = v.ipa ? tr('Install {name}', { name: v.ipa }) : missingTd ? tr('Install TwinDesk') : tr('Install');
+        installBtn.textContent = v.ipa ? tr('Install {name}', { name: v.ipa }) : missingTd ? tr('Install BeckScreen') : tr('Install');
         ipaRow.hidden = !v.anyIpa;
-        ipaRow.setHint(v.ipa || 'TwinDesk');
+        ipaRow.setHint(v.ipa || 'BeckScreen');
         ipaClear.hidden = !v.ipa;
 
         // ---- progress ----
@@ -315,7 +315,7 @@
           bar.firstChild.style.width = `${pctNow}%`;
           if (run) {
             result.className = 'ios-result';
-            result.textContent = [run.from === 'phone' ? tr('Requested by TwinDesk on the iPhone.') : '', run.note ? tr(run.note) : ''].filter(Boolean).join(' ');
+            result.textContent = [run.from === 'phone' ? tr('Requested by BeckScreen on the iPhone.') : '', run.note ? tr(run.note) : ''].filter(Boolean).join(' ');
             result.hidden = !result.textContent;
           } else {
             result.hidden = false;
@@ -335,10 +335,10 @@
         const ck = JSON.stringify((need && need.certs) || []);
         if (ck !== certKey) {
           certKey = ck;
-          // TwinDesk's own first; another tool's asks for confirmation before it goes (the app's dialog).
+          // BeckScreen's own first; another tool's asks for confirmation before it goes (the app's dialog).
           const certs = ((need && need.certs) || []).slice().sort((p, q) => (q.ours ? 1 : 0) - (p.ours ? 1 : 0));
           certList.replaceChildren(...certs.map((c) => UI.row(c.machine || c.name || c.serial,
-            [c.ours ? tr('Created by TwinDesk') : tr('Created by another tool: the apps it signed stop launching'), c.expires ? tr('Until {date}', { date: new Date(c.expires * 1000).toLocaleDateString() }) : ''].filter(Boolean).join(' · '),
+            [c.ours ? tr('Created by BeckScreen') : tr('Created by another tool: the apps it signed stop launching'), c.expires ? tr('Until {date}', { date: new Date(c.expires * 1000).toLocaleDateString() }) : ''].filter(Boolean).join(' · '),
             [UI.button(tr('Revoke'), () => act({ a: 'answer', revoke: [c.serial] }), c.ours ? 'small' : 'small danger')], { literal: true })));
         }
 
@@ -348,16 +348,16 @@
         const kept = v.keep && v.kept && v.kept.signedIn;
         refreshBtn.disabled = !!run || !(kept || (phone && phone.signedIn) || (!sess && near.length));
         refreshRow.setHint(td ? [leftText(td.expires), phone && phone.signedIn ? tr('Apple ID: {account}', { account: phone.email }) : kept ? tr('Session stored on {computer} for {account}', { computer: here, account: v.kept.email }) : ''].filter(Boolean).join(' · ')
-          : !sess && near.length ? tr('Nearby over Bluetooth. Refresh now wakes TwinDesk on the device.')
-            : sess && !(phone && phone.signedIn) ? tr('Not signed in. Sign in on the iPhone under TwinDesk › App refresh.') : v.udid ? tr('Not installed') : '');
+          : !sess && near.length ? tr('Nearby over Bluetooth. Refresh now wakes BeckScreen on the device.')
+            : sess && !(phone && phone.signedIn) ? tr('Not signed in. Sign in on the iPhone under BeckScreen › App refresh.') : v.udid ? tr('Not installed') : '');
         const up = v.update;
         updateRow.hidden = !up;
         updateBtn.disabled = !!run || !(kept || (phone && phone.signedIn));
         if (up) updateRow.setHint(tr('{latest} is available. {device} has {version}.', { latest: up.latest, version: up.version, device: devName }));
-        const ak = JSON.stringify([apps.filter((a) => !a.twindesk), v.anyIpa, !!(kept || (phone && phone.signedIn))]) + Math.floor(Date.now() / 3600000);
+        const ak = JSON.stringify([apps.filter((a) => !a.beckscreen), v.anyIpa, !!(kept || (phone && phone.signedIn))]) + Math.floor(Date.now() / 3600000);
         if (ak !== appKey) {
           appKey = ak;
-          appList.replaceChildren(...apps.filter((a) => !a.twindesk).map((a) => UI.row(a.name, [a.version, a.teamName].filter(Boolean).join(' · '), [
+          appList.replaceChildren(...apps.filter((a) => !a.beckscreen).map((a) => UI.row(a.name, [a.version, a.teamName].filter(Boolean).join(' · '), [
             // No stored IPA needed: new profiles are enough unless it has to be signed again.
             v.anyIpa && (kept || (phone && phone.signedIn)) ? UI.button(tr('Refresh'), () => act({ a: 'app', bundleId: a.bundleId }), 'small') : null,
             el('span', { class: daysLeft(a.expires) < 2 ? 'pill bad' : 'pill muted', text: leftText(a.expires) }),

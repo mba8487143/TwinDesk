@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Files waiting to go (Files › Send files), for the senders (mac/filesend.js, windows|linux/filedrop.js):
 //   · sent while nothing is connected: they go when that device connects again;
 //   · paused (Pause on a batch on its way): the files that hadn't arrived wait for Resume;

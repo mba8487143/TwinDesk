@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Notifications both ways: this Mac's notifications go to the peer
 // while it accepts them (`notif.policy`); the peer's show here as native notifications from
-// TwinDesk. Reading needs Full Disk Access (the helper reads the Notification Center database).
+// BeckScreen. Reading needs Full Disk Access (the helper reads the Notification Center database).
 //
 // Events: 'change' — this.view changed; 'click' ({app, appName}) — one of the peer's was clicked.
 'use strict';
@@ -20,7 +20,7 @@ class Notifs extends EventEmitter {
   constructor({ server, helper, getSettings, saveSettings }) {
     super();
     this.iconsOut = new IconsOut();
-    this.iconsIn = new IconsIn(nativeImage); // none: macOS shows TwinDesk's icon with every notification
+    this.iconsIn = new IconsIn(nativeImage); // none: macOS shows BeckScreen's icon with every notification
     Object.assign(this, { server, helper, getSettings, saveSettings });
     this.peerAccepts = false;
     this.access = 'unknown'; // 'ok' | 'noAccess' (Full Disk Access) | 'unknown'
@@ -58,7 +58,7 @@ class Notifs extends EventEmitter {
   }
 
   sendPolicy() {
-    this.server.sendToClient({ t: T.NOTIF_POLICY, accept: !!this.cfg.receive, rich: popupOn(this.cfg) }); // rich: pictures and live progress, only for TwinDesk's pop-ups (notifpop.js)
+    this.server.sendToClient({ t: T.NOTIF_POLICY, accept: !!this.cfg.receive, rich: popupOn(this.cfg) }); // rich: pictures and live progress, only for BeckScreen's pop-ups (notifpop.js)
   }
 
   applySettings() {
@@ -89,7 +89,7 @@ class Notifs extends EventEmitter {
     this.emit('change');
   }
 
-  // TwinDesk Web's devices that show this Mac's notifications (shared/web/webhub.js notifSource).
+  // BeckScreen Web's devices that show this Mac's notifications (shared/web/webhub.js notifSource).
   want(on) {
     if (!!on === !!this.webWant) return;
     this.webWant = !!on;
@@ -127,7 +127,7 @@ class Notifs extends EventEmitter {
     this.history = [item, ...(this.history || []).filter((x) => x.id !== item.id)].slice(0, 50);
     // A one-time code: a Copy button on the notification.
     const code = require('../shared/otp.js').otpOf([item.title, item.body].join(' '));
-    // TwinDesk's window (Reply, buttons, picture, progress), the Mac's own, or none (quiet).
+    // BeckScreen's window (Reply, buttons, picture, progress), the Mac's own, or none (quiet).
     const how = present(this, item, m, { from: peer, code, icon: m.icon || this.historyIcons.get(item.app) });
     if (how === 'popup') this.shown++;
     if (how !== 'native' || !Notification.isSupported()) return void this.emit('change');

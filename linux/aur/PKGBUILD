@@ -1,6 +1,6 @@
 # Maintainer: inukaasith <inukaasith@users.noreply.github.com>
-pkgname=twindesk-bin
-_pkgname=twindesk
+pkgname=beckscreen-bin
+_pkgname=beckscreen
 pkgver=2.3.0
 pkgrel=1
 pkgdesc="Share mouse, keyboard, clipboard, files, sound and screens with a Mac, a PC, another Linux computer or a phone"
@@ -16,13 +16,13 @@ optdepends=('bluez: devices not on this network over Bluetooth'
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
-source=("TwinDesk-${pkgver}-amd64.deb::${url}/releases/download/v${pkgver}/TwinDesk-${pkgver}-amd64.deb")
+source=("BeckScreen-${pkgver}-amd64.deb::${url}/releases/download/v${pkgver}/BeckScreen-${pkgver}-amd64.deb")
 sha256sums=('3a90972b447407207cc6f4cc2b10231c912f5ea48ff937d0ac4503d7ebc534ac')
 
 package() {
   bsdtar -xf "$srcdir/data.tar."* -C "$pkgdir"
-  # electron-builder's .deb installs to /opt/TwinDesk; its postinst (not run here) links /usr/bin/twindesk
+  # electron-builder's .deb installs to /opt/BeckScreen; its postinst (not run here) links /usr/bin/beckscreen
   install -d "$pkgdir/usr/bin"
-  ln -sf /opt/TwinDesk/twindesk "$pkgdir/usr/bin/twindesk"
-  install -Dm644 "$pkgdir/opt/TwinDesk/resources/app/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  ln -sf /opt/BeckScreen/beckscreen "$pkgdir/usr/bin/beckscreen"
+  install -Dm644 "$pkgdir/opt/BeckScreen/resources/app/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

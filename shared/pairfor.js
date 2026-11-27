@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // One two-way switch (pairsync.js FEATURES) for one device of the mesh (#245). The settings hold the
 // switches of the SELECTED device's pair: PairSync applies them on the facade's welcome, and the pages
 // show them. Every other device keeps its own pair, the one PairSync remembers for it

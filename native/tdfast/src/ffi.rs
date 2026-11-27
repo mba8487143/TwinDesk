@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The C ABI (tdfast.h), one to one with lane.rs. Strings are NUL-terminated UTF-8; the callback runs
 // on the lane's thread (or the caller's, for td_driven / td_hold / td_done): the helper hops to its
 // own queue.

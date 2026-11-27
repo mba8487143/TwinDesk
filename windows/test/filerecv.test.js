@@ -25,7 +25,7 @@ const until = async (done, ms = 2000) => { for (const end = Date.now() + ms; !do
 const digest = (data) => crypto.createHash('sha256').update(data).digest('hex');
 
 function fixture(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-recv-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-recv-'));
   activeDir = dir;
   const sent = [], batches = [];
   const link = Object.assign(new EventEmitter(), { send: (m) => sent.push(m) });

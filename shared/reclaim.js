@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Reclaim after the phone grace window (#192). A Wi-Fi gap longer than PHONE_GRACE_MS ends the
 // plain-hello retry. A durable return intent permits only hello {rc:1, resume:'0'} to the same Mac:
 //   • A host that advertises beacon rc:1 (the single-session Mac) accepts it when the token is the

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume (Mac, PC and Linux, with a computer or a phone): what is in use on one device, to go on
 // with on the other. A browser tab (its address), a document (its file, sent when it's taken), a
 // phone app (opened here in a phone window, Mirror apps), or, between two computers, the app's own
@@ -9,7 +9,7 @@
 //   time is let through or not as newFiles / newWindows say. windows (off by default) turns window
 //   sharing on both ways; off, nothing is offered or taken and the streams stop. A browser always
 //   sends its tab's link (a video's with the time it is at), never its window.
-//   Documents: a copy by default, kept in a cache folder here that is emptied when TwinDesk quits;
+//   Documents: a copy by default, kept in a cache folder here that is emptied when BeckScreen quits;
 //   with live on (both sides), the file itself, shared for the time of the session (shared/rzlive.js)
 //   and opened there, so what is saved there is saved here. A document whose app's window may go too
 //   asks how to open it (pick(): Preview, a copy; Edit, the file itself; Window).
@@ -74,8 +74,8 @@ const httpUrl = (u) => {
   } catch (_) { return ''; }
 };
 const imgUrl = (v) => (typeof v === 'string' && v.length < ICON_MAX && /^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(v) ? v : '');
-// Phone apps that are never something to go on with: home screens, the system bar, TwinDesk itself, keyboards.
-const NOT_AN_APP = /launcher|\.home$|miui\.home|systemui|com\.twindesk|inputmethod|\.keyboard|permissioncontroller|com\.android\.settings\.intelligence/i;
+// Phone apps that are never something to go on with: home screens, the system bar, BeckScreen itself, keyboards.
+const NOT_AN_APP = /launcher|\.home$|miui\.home|systemui|com\.beckscreen|inputmethod|\.keyboard|permissioncontroller|com\.android\.settings\.intelligence/i;
 
 const when = (v) => (Number.isFinite(v) && v > 0 ? Math.round(v) : 0);
 
@@ -468,7 +468,7 @@ class ReZume extends EventEmitter {
     }
     const o = pp && pp.on ? this._pick(a) : null;
     if (!o) {
-      this.message = !pp ? '{name} has no ReZume yet: update TwinDesk there' : !pp.on ? 'ReZume is off on {name}' : '{name} does not accept this item';
+      this.message = !pp ? '{name} has no ReZume yet: update BeckScreen there' : !pp.on ? 'ReZume is off on {name}' : '{name} does not accept this item';
       this.emit('change');
       return false;
     }
@@ -688,7 +688,7 @@ class ReZume extends EventEmitter {
     return true;
   }
 
-  // Where copies go: a folder of the cache, emptied when TwinDesk quits ('' = the platform's own).
+  // Where copies go: a folder of the cache, emptied when BeckScreen quits ('' = the platform's own).
   _cache() {
     if (!this.cacheDir) return '';
     try { fs.mkdirSync(this.cacheDir, { recursive: true }); } catch (_) { return ''; }

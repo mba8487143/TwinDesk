@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // linux/pointeraccel.js: the desktop's mouse acceleration and touchpad (tap, natural scrolling) read
 // from KDE's, Sway's and niri's settings.
 'use strict';

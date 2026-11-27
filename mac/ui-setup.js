@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// Setup: shown instead of the tabs while something TwinDesk needs
-// isn't allowed yet, once: after everything is allowed or it's skipped, General shows what's missing. "Allow" asks macOS first, which puts TwinDesk in the System Settings list, so
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// Setup: shown instead of the tabs while something BeckScreen needs
+// isn't allowed yet, once: after everything is allowed or it's skipped, General shows what's missing. "Allow" asks macOS first, which puts BeckScreen in the System Settings list, so
 // it's one switch there (no + and file browser). Closes by itself when everything is allowed.
 'use strict';
 
@@ -25,12 +25,12 @@ UI.setup = (() => {
   let missingKey = '';
   const page = el('section', { class: 'setup-page', hidden: true }, [
     el('div', { class: 'app-mark', attrs: { 'aria-hidden': 'true' } }),
-    el('h1', { text: t('Set up TwinDesk') }),
+    el('h1', { text: t('Set up BeckScreen') }),
     el('p', { text: t('macOS needs your OK for a few things.') }),
-    UI.card('', [UI.row(t('Language'), t('Changing the language restarts TwinDesk.'), [language])]),
+    UI.card('', [UI.row(t('Language'), t('Changing the language restarts BeckScreen.'), [language])]),
     UI.card('', rows.map((r) => r.row)),
     el('div', { class: 'setup-foot' }, [
-      UI.button(t('Restart TwinDesk'), () => api.relaunch(), ''),
+      UI.button(t('Restart BeckScreen'), () => api.relaunch(), ''),
       UI.button(t('Skip for now'), () => api.skipSetup(missingKey), ''),
     ]),
   ]);

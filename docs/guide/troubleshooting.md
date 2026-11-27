@@ -10,15 +10,15 @@ isn't in use. For a bug report, attach the log: **Open log folder** in the tray 
   Wi-Fi and some routers ("AP isolation", "client isolation") block devices from seeing each other.
   Bluetooth, a phone's hotspot or a USB cable still work, and so does **Connect by address**
   (Connection) with the other computer's IP.
-- **Windows firewall.** Allow TwinDesk when Windows asks. If you missed it, Setup's firewall check
-  fixes it. Windows marks most new Wi-Fi networks as Public, and TwinDesk's rule covers every profile.
-- **Linux firewall.** Setup's firewall fix opens TwinDesk's ports and mDNS (5353/udp). With
+- **Windows firewall.** Allow BeckScreen when Windows asks. If you missed it, Setup's firewall check
+  fixes it. Windows marks most new Wi-Fi networks as Public, and BeckScreen's rule covers every profile.
+- **Linux firewall.** Setup's firewall fix opens BeckScreen's ports and mDNS (5353/udp). With
   firewalld blocking inbound UDP, discovery and the fast input lane can't get in.
 - **"Port 47800 is in use".** Another program holds the port. On Windows with **WSL2**, a program
   inside WSL can hold it without showing in Windows' `netstat`: run
-  `wsl -e sh -c 'ss -lntup | grep 478'`, or `wsl --shutdown`. TwinDesk tries the port again every
+  `wsl -e sh -c 'ss -lntup | grep 478'`, or `wsl --shutdown`. BeckScreen tries the port again every
   10 seconds (#124).
-- **Away from home.** Put both devices on the same Tailscale tailnet. TwinDesk reaches a paired
+- **Away from home.** Put both devices on the same Tailscale tailnet. BeckScreen reaches a paired
   computer through it when discovery can't see it (#161).
 - **"looks different now".** The other device was reinstalled or reset, so its certificate changed.
   Forget it (Connection › Forget) and pair again.
@@ -34,7 +34,7 @@ isn't in use. For a bug report, attach the log: **Open log folder** in the tray 
 ## Mouse and keyboard
 
 - **Mac: nothing moves.** Grant **Accessibility** and **Input Monitoring** in System Settings ›
-  Privacy & Security, then quit and reopen TwinDesk. After an update that reset them, the Setup
+  Privacy & Security, then quit and reopen BeckScreen. After an update that reset them, the Setup
   screen shows which ones are missing.
 - **Linux on Wayland: nothing moves.** Run Setup's **Fix** for input access, then log out and in.
   General › Input access shows the state. On distros with glibc older than 2.32, update to 2.5.3 or
@@ -50,7 +50,7 @@ isn't in use. For a bug report, attach the log: **Open log folder** in the tray 
   wrong, open an issue with both layouts named (#10).
 - **An Android phone types QWERTY on an AZERTY (or other) keyboard.** Turn on Phone › Settings ›
   **Type as a hardware keyboard** (needs wireless debugging; in Multi-device too). Then on the phone,
-  Settings › System › Keyboard › Physical keyboard › **TwinDesk keyboard**, pick your layout.
+  Settings › System › Keyboard › Physical keyboard › **BeckScreen keyboard**, pick your layout.
   Accents, dead keys and AltGr symbols come out as they do on that keyboard (#123, #188).
 - **Windows: a UAC prompt or the lock screen.** Windows keeps these on a secure desktop that no
   normal app can reach. Use the computer's own mouse for that prompt (#210).
@@ -69,13 +69,13 @@ isn't in use. For a bug report, attach the log: **Open log folder** in the tray 
 
 ## Files and clipboard
 
-- **Slow files.** Engines in use should say **fx2**. Over Bluetooth, TwinDesk moves big transfers to
+- **Slow files.** Engines in use should say **fx2**. Over Bluetooth, BeckScreen moves big transfers to
   Wi-Fi Direct by itself. For the most speed on a network you trust, turn off **Files › Encrypt file
   transfers** on both sides.
-- **Linux on Wayland: the clipboard doesn't sync.** TwinDesk uses `wl-clipboard`. Install it
+- **Linux on Wayland: the clipboard doesn't sync.** BeckScreen uses `wl-clipboard`. Install it
   (`wl-copy`, `wl-paste`) if your distro doesn't have it.
 - **Mac: pasting waits a moment.** That's Universal Clipboard fetching from another Apple device. It
-  no longer delays TwinDesk (#211).
+  no longer delays BeckScreen (#211).
 - **Passwords don't sync.** On purpose: entries a password manager marks as private are skipped.
 
 ## Android phone
@@ -83,20 +83,20 @@ isn't in use. For a bug report, attach the log: **Open log folder** in the tray 
 - **Play Protect blocks the APK.** Tap **More details › Install anyway**. Where there's no such
   button, pause **Scan apps with Play Protect** in the Play Store while you install, then turn it
   back on, or let the computer install it over wireless debugging.
-- **Notification access or Accessibility greyed out.** Settings › Apps › TwinDesk › ⋮ › **Allow
+- **Notification access or Accessibility greyed out.** Settings › Apps › BeckScreen › ⋮ › **Allow
   restricted settings**.
 - **The screen shows but taps do nothing (Xiaomi, Redmi, POCO).** Turn on **Developer options › USB
   debugging (Security settings)**.
-- **Wireless debugging keeps turning off** (MIUI, HyperOS). TwinDesk turns it back on when the phone
-  is unlocked. Keep TwinDesk allowed to run in the background (General on the phone).
+- **Wireless debugging keeps turning off** (MIUI, HyperOS). BeckScreen turns it back on when the phone
+  is unlocked. Keep BeckScreen allowed to run in the background (General on the phone).
 - **The phone doesn't reconnect after Wi-Fi was gone a while.** Update both sides to 3.1 (#192).
 - **Gesture navigation stopped working.** Update to 2.4 or later (#67, #118).
 
 ## Antivirus warnings
 
 Unsigned installers, input hooks and a virtual camera look like malware to some heuristics.
-TwinDesk is built in the open by GitHub Actions from this repository. A detection on
-`TwinDesk-Setup-*.exe` or `twindesk-vcam-*.dll` is a false positive (#12, #111). Allow it, or build
+BeckScreen is built in the open by GitHub Actions from this repository. A detection on
+`BeckScreen-Setup-*.exe` or `beckscreen-vcam-*.dll` is a false positive (#12, #111). Allow it, or build
 it yourself from source.
 
 ## Still stuck

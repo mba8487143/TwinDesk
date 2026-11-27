@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Main window shell: sidebar + one page per registered tab (ui-*.js), pairing banner, accent
 // rendering of the state pushed by main. Same structure and look as the Mac's.
 'use strict';
@@ -176,7 +176,7 @@
       show(devId ? (current && current.def.web ? current.def.id : 'wd-overview') : 'web', true);
     });
     // Tabs that don't apply to the peer (a phone has no terminal or screen to share to it…). A web
-    // device picked: its own pages, then Connection, TwinDesk Web, AirPlay & SMB, General and About.
+    // device picked: its own pages, then Connection, BeckScreen Web, AirPlay & SMB, General and About.
     for (const v of views.values()) {
       const hide = UI.tourPeek === v.def.id ? false : UI.webDev ? !v.def.web && !UI.WEB_KEEP.includes(v.def.id)
         : !!v.def.web || !!(v.def.hidden && v.def.hidden(s));
@@ -314,7 +314,7 @@
       $('pair-code-wrap').hidden = true;
       $('pair-match').hidden = true;
       $('pair-cancel').textContent = t('Cancel');
-      $('pair-hint').textContent = t('TwinDesk on {name} asks to pair with this computer. Press Pair there, then compare the codes.', { name: inv.name });
+      $('pair-hint').textContent = t('BeckScreen on {name} asks to pair with this computer. Press Pair there, then compare the codes.', { name: inv.name });
       return;
     }
     const p = s.pairing;
@@ -373,7 +373,7 @@
     if (selKey === null) { selKey = k; return; }
     if (k !== selKey) {
       selKey = k;
-      window.dispatchEvent(new CustomEvent('twindesk-device', { detail: k }));
+      window.dispatchEvent(new CustomEvent('beckscreen-device', { detail: k }));
     }
     if (goAfter && k === goAfter.id) goAfter.go();
   }

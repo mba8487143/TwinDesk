@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The pairing QR link is single-use: a pairing that went through consumes the nonce, so a link
 // seen twice pairs only once. All three hostpair implementations, driven with a fake server and a
 // stub store (paired.json never touches disk).

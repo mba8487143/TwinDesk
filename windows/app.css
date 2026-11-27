@@ -1,4 +1,4 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
 /* Same look as the Mac app (mac/control.css, System Settings style) so both windows match;
    Windows changes: Segoe UI, a solid sidebar (no vibrancy), no title-bar drag regions. */
 :root {
@@ -22,20 +22,20 @@
 }
 /* Flag emoji in the language picker: Windows has no flag glyphs (it shows "GB"), and not every Linux
    has an emoji font. Only the regional-indicator letters use it. Twemoji art, CC-BY 4.0. */
-@font-face { font-family: "TwinDesk Flags"; src: url("../shared/lang/flags.woff2") format("woff2"); unicode-range: U+1F1E6-1F1FF; }
+@font-face { font-family: "BeckScreen Flags"; src: url("../shared/lang/flags.woff2") format("woff2"); unicode-range: U+1F1E6-1F1FF; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
 body {
   margin: 0; display: flex; overflow: hidden; background: var(--sidebar); color: var(--text);
-  font: 13px/1.4 "TwinDesk Flags", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; user-select: none;
+  font: 13px/1.4 "BeckScreen Flags", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; user-select: none;
 }
 button, input, select { font: inherit; color: inherit; }
 
 /* ---------- sidebar ---------- */
 #sidebar { width: 220px; flex: none; padding: 16px 10px 12px; overflow-y: auto; border-right: 1px solid var(--line); }
 .identity { display: flex; align-items: center; gap: 14px; padding: 6px 8px 20px 4px; }
-.app-mark { /* the TwinDesk icon (shared/icon/teindesk.png; teindesk-dark.png on a dark appearance) */
+.app-mark { /* the BeckScreen icon (shared/icon/teindesk.png; teindesk-dark.png on a dark appearance) */
   width: 60px; height: 60px; flex: none;
   /* the whole icon, rendered from the 1024 px master at the exact size for each display scale */
   background: image-set(url(assets/sidebar-icon-light@1x.png) 1x, url(assets/sidebar-icon-light@2x.png) 2x,
@@ -47,7 +47,7 @@ button, input, select { font: inherit; color: inherit; }
   color: #fff; background: linear-gradient(#5e5ce6, #3634a3); white-space: nowrap; } /* as Multi-device's MESH (mesh/app.css) */
 .app-name .mesh-pill span { font-weight: 500; opacity: 0.85; }
 .app-name .portable-pill .portable-word { font-weight: 700; opacity: 1; }
-.app-name .portable-pill { background: linear-gradient(#30d158, #248a3d); } /* TwinDesk Portable as administrator: PORTABLE · FULL (shared/ui-portable.js) */
+.app-name .portable-pill { background: linear-gradient(#30d158, #248a3d); } /* BeckScreen Portable as administrator: PORTABLE · FULL (shared/ui-portable.js) */
 .app-name .portable-pill.limited { background: linear-gradient(#ff9f0a, #c93400); } /* … without: PORTABLE · LIMITED */
 .app-name .portable-pill[hidden] { display: none; }
 .peer { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -334,7 +334,7 @@ input[type="text"]:focus, input[type="search"]:focus { outline: none; box-shadow
 select option, select optgroup { background-color: #ffffff; color: #1d1d1f; }
 @media (prefers-color-scheme: dark) { select option, select optgroup { background-color: #2c2c2e; color: #f5f5f7; } }
 
-/* ---------- TwinDesk iPhone (shared/ui-ios-sign.js) ---------- */
+/* ---------- BeckScreen iPhone (shared/ui-ios-sign.js) ---------- */
 .ios-warn { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin: 0 0 22px; border-radius: 12px;
   background: color-mix(in srgb, var(--bad) 9%, transparent); border: 1px solid color-mix(in srgb, var(--bad) 35%, transparent); }
 .ios-warn > svg { flex: none; width: 24px; height: 24px; color: var(--bad); }
@@ -371,7 +371,7 @@ select option, select optgroup { background-color: #ffffff; color: #1d1d1f; }
 .ios-how[open] > summary::before { transform: rotate(45deg); }
 .ios-how[open] > summary { margin-bottom: 6px; }
 .ios-how p { margin: 0 0 10px; line-height: 1.55; color: var(--muted); }
-/* TwinDesk iPhone while off: the picture and the TwinDesk Web note */
+/* BeckScreen iPhone while off: the picture and the BeckScreen Web note */
 .ios-hero { display: flex; justify-content: center; margin: 4px 0 2px; }
 .ios-hero svg { width: 150px; height: 112px; }
 .ios-hero .arc { fill: none; stroke: var(--accent, #5e5ce6); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }

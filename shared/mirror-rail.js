@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The phone window's side rail (Mac and Linux; Windows has its side panel and takes Screenshot and
 // Record from here too): a column down the right with Screenshot, Record, the volume keys, Rotate,
 // Auto-rotate (the window turns with the app or the phone), Power and Phone screen off. The title bar's rail button shows or hides it, remembered here.
@@ -24,7 +24,7 @@
     screenOff: '<rect x="6" y="3" width="8" height="14" rx="1.5"/><path d="M3.5 3.5l13 13"/>',
     rail: '<rect x="3" y="4" width="14" height="12" rx="2"/><path d="M12.5 4v12"/>',
   };
-  const KEY = 'twindesk.mirrorRail';
+  const KEY = 'beckscreen.mirrorRail';
   const svg = (k) => `<svg viewBox="0 0 20 20">${ICONS[k]}</svg>`;
 
   // What this Chromium may record, best first: MP4 (H.264 with AAC, else with Opus: Chromium has no
@@ -43,8 +43,8 @@
     const t = (k) => (i18n && i18n.t ? i18n.t(k) : k);
     const phone = kind === 'screen' || kind === 'app';
     const LIST = [
-      { k: 'shot', title: 'Screenshot (copied, and saved in Pictures › TwinDesk)' },
-      { k: 'rec', title: 'Record (saved in Movies › TwinDesk)' },
+      { k: 'shot', title: 'Screenshot (copied, and saved in Pictures › BeckScreen)' },
+      { k: 'rec', title: 'Record (saved in Movies › BeckScreen)' },
       ...(phone ? [
         { k: 'volumeUp', title: 'Volume up' },
         { k: 'volumeDown', title: 'Volume down' },

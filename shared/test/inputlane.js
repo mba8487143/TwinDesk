@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Tests for shared/inputlane.js: packets, the replay window, totals under loss and reordering,
 // event order, two lanes on 127.0.0.1, the kill switch, the golden vectors (for the native lane).
-// Run with: node shared/test/inputlane.js   (TWINDESK_IL_VECTORS=write rewrites the vectors)
+// Run with: node shared/test/inputlane.js   (BECKSCREEN_IL_VECTORS=write rewrites the vectors)
 'use strict';
 
 const assert = require('assert');
@@ -169,13 +169,13 @@ const keepAlive = setInterval(() => {}, 1000); // the lane's own timers don't ho
 
   // ---- the kill switch ----
   {
-    process.env.TWINDESK_NO_IL = '1';
+    process.env.BECKSCREEN_NO_IL = '1';
     const a = new L.InputLane({ role: 'guest' });
     await a.bind();
     assert.strictEqual(a.helloField(), null, 'no il in hello');
     assert.strictEqual(a.offer({ v: 1, port: 1234 }, '127.0.0.1'), null, 'no il in welcome');
     a.close();
-    delete process.env.TWINDESK_NO_IL;
+    delete process.env.BECKSCREEN_NO_IL;
   }
 
   // ---- two lanes on 127.0.0.1 ----
@@ -240,12 +240,12 @@ const keepAlive = setInterval(() => {}, 1000); // the lane's own timers don't ho
     h.close();
   }
 
-  // ---- loss on a real pair: TWINDESK_LANE_LOSS ----
+  // ---- loss on a real pair: BECKSCREEN_LANE_LOSS ----
   {
-    process.env.TWINDESK_LANE_LOSS = '0.3';
+    process.env.BECKSCREEN_LANE_LOSS = '0.3';
     const g = new L.InputLane({ role: 'guest' });
     const h = new L.InputLane({ role: 'host' });
-    delete process.env.TWINDESK_LANE_LOSS;
+    delete process.env.BECKSCREEN_LANE_LOSS;
     await g.bind();
     await h.bind();
     g.accept(h.offer(g.helloField(), '127.0.0.1'), '127.0.0.1');
@@ -287,7 +287,7 @@ const keepAlive = setInterval(() => {}, 1000); // the lane's own timers don't ho
         return { ...p, body: body.toString('hex'), wire: L.seal(sealKey, p.type, p.seq, body).toString('hex') };
       }),
     });
-    if (process.env.TWINDESK_IL_VECTORS === 'write') fs.writeFileSync(file, JSON.stringify(make(), null, 2) + '\n');
+    if (process.env.BECKSCREEN_IL_VECTORS === 'write') fs.writeFileSync(file, JSON.stringify(make(), null, 2) + '\n');
     const v = JSON.parse(fs.readFileSync(file, 'utf8'));
     assert.deepStrictEqual(make(), v, 'the bytes on the wire are the golden ones');
     for (const p of v.packets) {

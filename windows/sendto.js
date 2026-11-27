@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Explorer's right-click › Send to
-// gets "<peer name> (TwinDesk)", a shortcut in shell:sendto to `TwinDesk.exe --send-files`. Explorer
-// appends the chosen paths; that copy of TwinDesk hands them to this one (second-instance) and they
+// gets "<peer name> (BeckScreen)", a shortcut in shell:sendto to `BeckScreen.exe --send-files`. Explorer
+// appends the chosen paths; that copy of BeckScreen hands them to this one (second-instance) and they
 // go with the Send files flow (filedrop.js, drop:'send'). The shortcut follows the paired computer's
 // name and goes when nothing is paired; the uninstaller removes it too (installer.nsh).
 'use strict';
@@ -12,7 +12,7 @@ const path = require('path');
 const { launcher } = require('./storepkg'); // the Store's MSIX starts its alias
 
 const ARG = '--send-files';
-const SUFFIX = ' (TwinDesk).lnk';
+const SUFFIX = ' (BeckScreen).lnk';
 const OLD_SUFFIX = ' (MacShare).lnk'; // the app's old name: replaced by the new one
 
 class SendTo {
@@ -43,7 +43,7 @@ class SendTo {
       const args = (app.isPackaged ? [] : [app.getAppPath()]).map((x) => (/\s/.test(x) ? '"' + x + '"' : x)).concat(ARG).join(' ');
       const file = path.join(this.dir, name + SUFFIX);
       const ok = shell.writeShortcutLink(file, fs.existsSync(file) ? 'replace' : 'create', {
-        target: launcher(), args, description: 'Send to ' + name + ' with TwinDesk', icon: process.execPath, iconIndex: 0,
+        target: launcher(), args, description: 'Send to ' + name + ' with BeckScreen', icon: process.execPath, iconIndex: 0,
       });
       if (!ok) console.warn('[sendto] Windows refused the Send to shortcut');
     } catch (e) {

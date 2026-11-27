@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Phone › Apps › Install Apps (Mac, PC and Linux): .apk files from this computer installed on the
 // phone over ADB (wireless debugging or USB), one after another. The bridge's `appInstall` is what
 // the page shows ({state: 'installing'|'done'|'failed', name, done, total}); a popup says how it

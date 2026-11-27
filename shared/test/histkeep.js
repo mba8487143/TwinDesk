@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/histkeep.js: sealed without the private key, opened only by unlock(), old items dropped,
 // merged once, off forgets everything.
 'use strict';

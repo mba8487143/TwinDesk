@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // The cursor edges (windows/kvm.js, windows/layout-sync.js) on real sockets: node A has a real Kvm with a
 // fake helper (it records what it is told and lets the test emit helper events); B and C are other
 // computers whose hub bus records the kvm messages they get. Real Server, Pairing, LinkManager, Mesh,
@@ -8,7 +8,7 @@
 'use strict';
 
 // These record the k.mm each device's bus gets: input stays on the WSS (the input lane has its own test, kvm-lane.test.js).
-process.env.TWINDESK_NO_IL = '1';
+process.env.BECKSCREEN_NO_IL = '1';
 
 const assert = require('assert');
 const crypto = require('crypto');

@@ -1,16 +1,16 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The virtual camera on Linux (shared/vcam.js's driver): "TwinDesk Camera", a v4l2loopback device
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The virtual camera on Linux (shared/vcam.js's driver): "BeckScreen Camera", a v4l2loopback device
 // every app can pick. Installed once (one password prompt, pkexec): the v4l2loopback module from
 // the distribution's packages when it isn't there (DKMS: it needs the kernel's headers, and with
 // Secure Boot the module has to be signed), loaded with our device now and at every start
-// (modules-load.d, modprobe.d). linux-helper/bin/twindesk-vcam writes the frames to it (YUYV),
+// (modules-load.d, modprobe.d). linux-helper/bin/beckscreen-vcam writes the frames to it (YUYV),
 // all the while the switch is on: with exclusive_caps, apps list it only while something writes.
 const { execFile, spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-const NAME = 'TwinDesk Camera';
-const WRITER = path.join(__dirname, '..', 'linux-helper', 'bin', 'twindesk-vcam');
+const NAME = 'BeckScreen Camera';
+const WRITER = path.join(__dirname, '..', 'linux-helper', 'bin', 'beckscreen-vcam');
 const SYS = '/sys/class/video4linux';
 
 function run(cmd, args, timeout = 600000) {
@@ -45,18 +45,18 @@ if ! modinfo v4l2loopback >/dev/null 2>&1; then
   else echo "Install v4l2loopback first (no package manager found)" >&2; exit 3; fi
 fi
 modinfo v4l2loopback >/dev/null 2>&1 || { echo "v4l2loopback didn't build for this kernel: install its headers (linux-headers-$(uname -r))" >&2; exit 4; }
-OTHERS=$(grep -ls 'options v4l2loopback' /etc/modprobe.d/*.conf 2>/dev/null | grep -v twindesk-vcam.conf || true)
+OTHERS=$(grep -ls 'options v4l2loopback' /etc/modprobe.d/*.conf 2>/dev/null | grep -v beckscreen-vcam.conf || true)
 if [ -z "$OTHERS" ]; then
-  printf 'v4l2loopback\\n' > /etc/modules-load.d/twindesk-vcam.conf
-  printf 'options v4l2loopback devices=1 exclusive_caps=1 card_label="${NAME}"\\n' > /etc/modprobe.d/twindesk-vcam.conf
+  printf 'v4l2loopback\\n' > /etc/modules-load.d/beckscreen-vcam.conf
+  printf 'options v4l2loopback devices=1 exclusive_caps=1 card_label="${NAME}"\\n' > /etc/modprobe.d/beckscreen-vcam.conf
 fi
 if lsmod | grep -q '^v4l2loopback '; then
   if command -v v4l2loopback-ctl >/dev/null 2>&1 && v4l2loopback-ctl add -n "${NAME}" -x 1 >/dev/null 2>&1; then :
   elif modprobe -r v4l2loopback 2>/dev/null; then modprobe v4l2loopback devices=1 exclusive_caps=1 card_label="${NAME}"
   else echo "v4l2loopback is in use by another app: close it (OBS?) and try again" >&2; exit 5; fi
 else
-  modprobe v4l2loopback devices=1 exclusive_caps=1 card_label="${NAME}" 2>/tmp/twindesk-vcam.err || {
-    grep -qi 'key was rejected\\|required key' /tmp/twindesk-vcam.err && echo "Secure Boot doesn't take the unsigned v4l2loopback module: enroll its key (mokutil) or sign it" >&2 || cat /tmp/twindesk-vcam.err >&2
+  modprobe v4l2loopback devices=1 exclusive_caps=1 card_label="${NAME}" 2>/tmp/beckscreen-vcam.err || {
+    grep -qi 'key was rejected\\|required key' /tmp/beckscreen-vcam.err && echo "Secure Boot doesn't take the unsigned v4l2loopback module: enroll its key (mokutil) or sign it" >&2 || cat /tmp/beckscreen-vcam.err >&2
     exit 6
   }
 fi
@@ -67,7 +67,7 @@ const driver = {
   always: true,
 
   async check() {
-    if (!fs.existsSync(WRITER)) return { supported: false, message: 'Not in this build of TwinDesk' };
+    if (!fs.existsSync(WRITER)) return { supported: false, message: 'Not in this build of BeckScreen' };
     return { supported: true, installed: !!device() };
   },
 
@@ -82,7 +82,7 @@ const driver = {
   async remove() {
     const dev = device();
     const r = await run('pkexec', ['sh', '-c', `
-rm -f /etc/modules-load.d/twindesk-vcam.conf /etc/modprobe.d/twindesk-vcam.conf
+rm -f /etc/modules-load.d/beckscreen-vcam.conf /etc/modprobe.d/beckscreen-vcam.conf
 if [ -n "${dev}" ] && command -v v4l2loopback-ctl >/dev/null 2>&1 && v4l2loopback-ctl delete ${dev} >/dev/null 2>&1; then :
 else modprobe -r v4l2loopback; fi
 `]);

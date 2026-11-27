@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A small TURN server (RFC 8656) on 127.0.0.1, TCP only, for a phone on a USB cable. adb can
 // tunnel TCP (adb reverse) but not UDP, and WebRTC sends its media over UDP: with both ends told
 // to use only this relay (iceTransportPolicy 'relay'), each gets a relayed address here, the media
@@ -34,7 +34,7 @@ const A = {
 const SUCCESS = 0x0100;
 const ERROR = 0x0110;
 const LIFETIME = 600;
-const REALM = 'twindesk';
+const REALM = 'beckscreen';
 
 const pad4 = (n) => (n + 3) & ~3;
 

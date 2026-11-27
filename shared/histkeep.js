@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Clipboard and notification history kept on this computer, encrypted, when the person turns it on
 // (settings.history.save, off at first; settings.history.days, how long: 1, 7, 30 or 365).
 //
@@ -69,7 +69,7 @@ class HistKeep {
     if (!pub) throw new Error('no key');
     const eph = crypto.generateKeyPairSync('x25519');
     const shared = crypto.diffieHellman({ privateKey: eph.privateKey, publicKey: pub });
-    const key = crypto.hkdfSync('sha256', shared, Buffer.alloc(0), Buffer.from('twindesk history'), 32);
+    const key = crypto.hkdfSync('sha256', shared, Buffer.alloc(0), Buffer.from('beckscreen history'), 32);
     const iv = crypto.randomBytes(12);
     const c = crypto.createCipheriv('aes-256-gcm', Buffer.from(key), iv);
     const body = Buffer.concat([c.update(JSON.stringify(items), 'utf8'), c.final(), c.getAuthTag()]);
@@ -79,7 +79,7 @@ class HistKeep {
   _open(rec, priv) {
     const eph = crypto.createPublicKey({ key: Buffer.from(rec.k, 'base64'), format: 'der', type: 'spki' });
     const shared = crypto.diffieHellman({ privateKey: priv, publicKey: eph });
-    const key = crypto.hkdfSync('sha256', shared, Buffer.alloc(0), Buffer.from('twindesk history'), 32);
+    const key = crypto.hkdfSync('sha256', shared, Buffer.alloc(0), Buffer.from('beckscreen history'), 32);
     const body = Buffer.from(rec.c, 'base64');
     const d = crypto.createDecipheriv('aes-256-gcm', Buffer.from(key), Buffer.from(rec.n, 'base64'));
     d.setAuthTag(body.subarray(body.length - 16));

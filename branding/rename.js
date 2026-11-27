@@ -26,7 +26,7 @@ function rebrand(s) {
   const held = [];
   const hold = (t) => { held.push(t); return `\u0000${held.length - 1}\u0000`; };
   // copyright headers
-  s = s.replace(/TwinDesk(\s+[—-]\s+Copyright)/g, (_, rest) => 'BeckScreen, based on ' + hold('TwinDesk') + rest);
+  s = s.replace(/(?<!based on )TwinDesk(\s+[—-]\s+Copyright)/g, (_, rest) => 'BeckScreen, based on ' + hold('TwinDesk') + rest);
   for (const k of KEEP) s = s.split(k).join(hold(k));
   // the original website -> tecbeck
   s = s.replace(/https?:\/\/twin-desk\.vercel\.app[^\s"'`)<>\]]*/g, 'https://tecbeck.com');

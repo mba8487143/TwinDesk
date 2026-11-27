@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> TwinDesk has one maintainer, so there is no guarantee a pull request will be merged.
+> BeckScreen has one maintainer, so there is no guarantee a pull request will be merged.
 
 **Fixes:** #
 

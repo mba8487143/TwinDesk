@@ -1,4 +1,4 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
 /* ReZume's chooser (rzpick.html): large buttons side by side, light and dark. */
 :root {
   --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --card: #f2f2f7; --card-hover: #e5e5ea; --line: rgba(0, 0, 0, 0.08);

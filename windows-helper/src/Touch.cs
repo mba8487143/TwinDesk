@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A viewer's fingers (the `touch` command: in.tc, shared/protocol.js P.touchesOf) as a Windows touch
 // screen: a synthetic touch pointer device (InjectSyntheticPointerInput, Windows 10 1809 and later)
 // with up to 10 contacts, so a swipe scrolls, a pinch zooms and a hold right-clicks the way this

@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Drive: one folder kept the same on every device that turns it on (docs/drive.md). Each
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Drive: one folder kept the same on every device that turns it on (docs/drive.md). Each
 // device keeps its own copy, so it works offline; when two devices meet they swap what changed.
 // This file is the engine, one per device: the index, scanning, merging what another device has,
 // and placing what it downloads. shared/drive-link.js carries it over a session.
@@ -13,7 +13,7 @@
 //   date).ext" before taking the winner's, so nothing is lost. A deletion never wins against an edit.
 // A deleted file stays in the index (d) so the deletion reaches devices that were away, and it goes
 // to the Trash or Recycle Bin, never straight away, and only when the file is still what was seen.
-// Downloads go to .twindesk/ inside the folder, are checked against their hash, and are renamed into
+// Downloads go to .beckscreen/ inside the folder, are checked against their hash, and are renamed into
 // place only if the file there didn't change meanwhile.
 //
 // Every change goes through one queue (_run), so a scan, a merge and a download never race.
@@ -30,7 +30,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { EventEmitter } = require('events');
 
-const TMP_DIR = '.twindesk';
+const TMP_DIR = '.beckscreen';
 const MAX_FILES = 100000;
 const MAX_DEPTH = 32;
 const MAX_REL = 1024;
@@ -41,7 +41,7 @@ const SAVE_MS = 1000;
 
 // Never synced: system clutter, office lock files, unfinished downloads, our own temp folder.
 const IGNORE = [
-  /^\.twindesk$/, /^\.DS_Store$/, /^\._/, /^Thumbs\.db$/i, /^desktop\.ini$/i, /^Icon\r$/,
+  /^\.beckscreen$/, /^\.DS_Store$/, /^\._/, /^Thumbs\.db$/i, /^desktop\.ini$/i, /^Icon\r$/,
   /^~\$/, /^\.~lock\..*#$/, /\.(crdownload|part|partial|download)$/i, /^\.Trash/, /^\$RECYCLE\.BIN$/i,
   /^System Volume Information$/i, /^\.fseventsd$/, /^\.Spotlight-V100$/,
 ];

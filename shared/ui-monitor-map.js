@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Multi-device tab's monitor map (#225): every device's monitors drawn where they sit on the desk
 // (state.layout.map, from mesh/layout-sync.js and shared/layout-world.js). Drag a device by any of its
 // monitors and drop it: it goes where it may (touching another one, off the others, edges lined up

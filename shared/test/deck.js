@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Deck: the layout (shared/deck-model.js) and the computer's side (shared/deck.js) with a fake
 // phone session, helper and system layer. Run with: node shared/test/deck.js
 'use strict';

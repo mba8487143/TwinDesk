@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Notifications both ways (copy of windows/notifs.js): this
 // computer's notifications go to the other computer while it accepts them (`notif.policy`); we read
 // them off the session bus (`dbus-monitor` on org.freedesktop.Notifications.Notify, which every
 // desktop's notification daemon serves), only while something would be sent. The other computer's
-// show here as desktop notifications from TwinDesk (libnotify).
+// show here as desktop notifications from BeckScreen (libnotify).
 const { Notification, nativeImage } = require('electron');
 const { EventEmitter } = require('events');
 const path = require('path');
@@ -21,7 +21,7 @@ class Notifs extends EventEmitter {
   // opts: link, helper, settings (shared), save(), selfIds: [AUMID], peerName(), onChange(), onClick({app, appName})? (main.js: a phone's notification clicked)
   constructor(opts) {
     super();
-    this.iconsIn = new IconsIn(nativeImage, path.join(__dirname, 'assets', 'sidebar-icon@2x.png')); // TwinDesk's for apps without one
+    this.iconsIn = new IconsIn(nativeImage, path.join(__dirname, 'assets', 'sidebar-icon@2x.png')); // BeckScreen's for apps without one
     Object.assign(this, opts);
     this.peerAccepts = false; // the other side's notif.policy (assume no until told)
     this.readable = null; // the helper can read the database
@@ -60,7 +60,7 @@ class Notifs extends EventEmitter {
   }
 
   sendPolicy() {
-    if (this.connected) this.link.send({ t: T.NOTIF_POLICY, accept: !!this.cfg.receive, rich: popupOn(this.cfg) }); // rich: pictures and live progress, only for TwinDesk's pop-ups (notifpop.js)
+    if (this.connected) this.link.send({ t: T.NOTIF_POLICY, accept: !!this.cfg.receive, rich: popupOn(this.cfg) }); // rich: pictures and live progress, only for BeckScreen's pop-ups (notifpop.js)
   }
 
   applySettings() {
@@ -89,7 +89,7 @@ class Notifs extends EventEmitter {
     if (this.mon) return;
     let proc;
     try {
-      // Tied to our stdin: if TwinDesk dies without quitting, the pipe closes and dbus-monitor goes
+      // Tied to our stdin: if BeckScreen dies without quitting, the pipe closes and dbus-monitor goes
       // too (it would keep sockets it inherited from Electron open).
       proc = spawn('sh', ['-c', 'command -v dbus-monitor >/dev/null || exit 127; dbus-monitor --session "$1" & p=$!; cat >/dev/null; kill $p',
         'sh', "type='method_call',interface='org.freedesktop.Notifications',member='Notify'"], { stdio: ['pipe', 'pipe', 'pipe'] });
@@ -140,11 +140,11 @@ class Notifs extends EventEmitter {
     }
     const str = (a) => (a && a.startsWith('string "') ? a.slice(8).replace(/"$/, '') : '');
     const appName = str(args[0]);
-    if (!appName || /^(TwinDesk|Electron|macshare)/i.test(appName)) return; // ours (from the other computer)
+    if (!appName || /^(BeckScreen|Electron|macshare)/i.test(appName)) return; // ours (from the other computer)
     this._local({ id: String(Date.now()), app: appName, appName, title: str(args[3]), body: str(args[4]), at: Date.now() });
   }
 
-  // TwinDesk Web's devices that show this computer's notifications (shared/web/webhub.js notifSource).
+  // BeckScreen Web's devices that show this computer's notifications (shared/web/webhub.js notifSource).
   want(on) {
     if (!!on === !!this.webWant) return;
     this.webWant = !!on;
@@ -189,7 +189,7 @@ class Notifs extends EventEmitter {
       if (this.historyIcons.size > 60) this.historyIcons.delete(this.historyIcons.keys().next().value);
     }
     this.history = [item, ...(this.history || []).filter((x) => x.id !== item.id)].slice(0, 50);
-    // TwinDesk's window (Reply, buttons, picture, progress), the system's, or none (quiet).
+    // BeckScreen's window (Reply, buttons, picture, progress), the system's, or none (quiet).
     const how = present(this, item, m, { from: peer, code: otpOf([title, item.body].join(' ')), icon: m.icon || this.historyIcons.get(item.app) });
     if (how === 'popup') this.shown++;
     if (how !== 'native' || !Notification.isSupported()) return void this.onChange();

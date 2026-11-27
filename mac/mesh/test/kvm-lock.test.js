@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Mac's cursor lock (shared/cursorlock.js) with a computer AND a phone connected, set up as
 // kvm-edges.test.js. Locked, the pointer stays where it is: at home no edge crosses, driving the device
 // we drive is told (kvm.lock; the phone bridge keeps the pointer at the phone's edge), driven the edges
@@ -39,7 +39,7 @@ const store = require('../store.js');
 const { runTests } = require('../../../windows/mesh/test/lib/run.js');
 const { node, close, waitFor, pair, linked, memoryStorage, hello } = require('./lib/mesh.js');
 
-store.init(fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-kvm-lock-')));
+store.init(fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-kvm-lock-')));
 
 const T = P.T;
 const NONE = { left: null, right: null, top: null, bottom: null };

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Windows and Linux: a second Android phone takes the session before the first one's socket closed.
 // The first phone's control session, windows and adb address go, and a lookup that was running for
 // it is redone for the new phone (#263). The real PhoneBridge, fake services, no device.
@@ -11,7 +11,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-pb-'));
+const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-pb-'));
 const realLoad = Module._load;
 Module._load = function (request, parent, isMain) {
   if (request === 'electron') return { app: { getPath: () => userData }, BrowserWindow: class {}, screen: {}, clipboard: {} };

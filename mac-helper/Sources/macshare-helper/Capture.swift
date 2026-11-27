@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Event tap for shared cursor/keyboard: edge push at home, Right-Option double-tap,
 // capture (swallow + report as `ev`) per device class, dead-man, return edge while driven.
 // Safety rules from Beamer's design: the callback only does cheap work and enqueues output; our

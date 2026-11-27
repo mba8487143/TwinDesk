@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -7,7 +7,7 @@ const path = require('path');
 const vm = require('vm');
 const { createRequire } = require('module');
 const ROOT = path.resolve(__dirname, '../..');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-i18n-mac-'));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-i18n-mac-'));
 try {
   for (const mode of ['mac', 'mac/mesh']) {
     const local = createRequire(path.join(ROOT, mode, 'ipc.js'));

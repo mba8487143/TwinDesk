@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The input lane's wire, byte for byte as shared/inputlane.js (the reference):
 //   0..2 'T''L' | 2 ver=1 | 3 type | 4..12 seq u64 LE | AES-256-GCM(body) | 16-byte tag
 //   AAD = bytes 0..12, nonce = 00000000 ‖ seq (8 bytes LE).

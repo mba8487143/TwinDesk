@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -8,7 +8,7 @@ const Module = require('node:module');
 const { EventEmitter } = require('node:events');
 const store = require('../../mac/store');
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-crossing-modifier-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-crossing-modifier-'));
 try {
   store.init(dir);
   const settings = store.loadSettings();

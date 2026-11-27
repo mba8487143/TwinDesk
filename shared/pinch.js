@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A touchpad's pinch on an Android phone (#222, #228): the zoom gesture (`k.ge` g 'zoom', v the
 // change of magnification since the last one, phase begin | change | end, from a Mac trackpad or a
 // Linux touchpad, linux-helper/src/wl.c) becomes two fingers on the phone's screen, on each side of

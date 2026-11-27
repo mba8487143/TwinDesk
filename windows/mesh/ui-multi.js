@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Multi-device tab with it on (docs/multi-device.md): what only several devices need, in one place.
-// Turn off (TwinDesk restarts one to one), where the devices sit (the shared layout's grid, docs/mesh.md
+// Turn off (BeckScreen restarts one to one), where the devices sit (the shared layout's grid, docs/mesh.md
 // "Shared layout"), and Join every device automatically (docs/mesh.md "Joining everyone").
 'use strict';
 
@@ -61,7 +61,7 @@ UI.tab({
 
     body.append(
       UI.card(I18n.t('Mesh mode'), [
-        UI.row(I18n.t('Use several devices at once'), I18n.t('On. TwinDesk restarts when you turn it on or off'), [turnOff]),
+        UI.row(I18n.t('Use several devices at once'), I18n.t('On. BeckScreen restarts when you turn it on or off'), [turnOff]),
       ]),
       UI.card(I18n.t('Layout'), [map.el, actions, reachNote, layoutHint, skipRow], { cls: 'keep-on' }),
       UI.card(I18n.t('Joining'), [joinRow]),

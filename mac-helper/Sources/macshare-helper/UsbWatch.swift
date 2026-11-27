@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Is a phone with USB debugging on the cable? IOKit says when one is plugged in or out, so main
 // (shared/usbadb.js) needn't ask ioreg every couple of seconds: an adb USB interface is class 0xff,
 // subclass 0x42, protocol 1, the same three numbers usbadb.js looks for.

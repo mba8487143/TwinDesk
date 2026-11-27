@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume's look at the app in front (mac/activity.js, an osascript a look) only when something there
 // changed: another app in front (NSWorkspace), another window in front, or the front window's title
 // (a browser's tab, a document) (Accessibility). shared/rezume.js looks on each, at most every 1.5 s,

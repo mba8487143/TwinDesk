@@ -1,4 +1,4 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
 /* The Multi-device tab's monitor map (shared/ui-monitor-map.js, #225). */
 .mm { position: relative; width: 100%; height: 260px; border-radius: 10px; overflow: hidden; touch-action: none;
   background: color-mix(in srgb, var(--line, #8884) 18%, transparent); }

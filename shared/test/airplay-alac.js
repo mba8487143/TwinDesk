@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/airplay/alac.js: AirPlay's music stream (ALAC, 16-bit stereo, 352 samples a packet).
 //   - an uncompressed ("escape") frame built here comes back sample for sample
 //   - packets an iPad sent (the quiet start of a song: compressed frames, with a run of zeros and

@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Audio › Microphone (shared/mic.js), the same card on every desktop: this computer's microphone on
 // the other one, and the other's here, each its own switch. Here, the other's plays into the
-// TwinDesk Microphone (Linux) or a virtual audio cable (Windows, macOS), which apps pick as their
+// BeckScreen Microphone (Linux) or a virtual audio cable (Windows, macOS), which apps pick as their
 // microphone. With a phone: only the phone's microphone here (phoneview.js, kind 'mic').
 // UI.micCard() → {el, update(state)}.
 'use strict';
@@ -41,21 +41,21 @@
             : m.sending ? t('In use on {device}', { device }) : t('Connecting…'));
       if (kind === 'ios') { // its app captures it (phone.mic.want)
         const im = ((s.phone || {}).bridge || {}).iosMic || {};
-        const where = m.linux ? t('Apps here pick “TwinDesk Microphone”') : t('Plays into a virtual audio cable (VB-CABLE, BlackHole) when one is installed, else the speakers');
+        const where = m.linux ? t('Apps here pick “BeckScreen Microphone”') : t('Plays into a virtual audio cable (VB-CABLE, BlackHole) when one is installed, else the speakers');
         recvRow.setHint(!a.micReceive ? where
           : im.error ? im.error
-            : im.on ? t('Live: {where}', { where }) : t('Open TwinDesk on {device} to start its microphone', { device }));
+            : im.on ? t('Live: {where}', { where }) : t('Open BeckScreen on {device} to start its microphone', { device }));
         return;
       }
       if (kind === 'android') { // through wireless debugging
         const ready = ((s.phone || {}).bridge || {}).state === 'ready';
         recvRow.setHint(!ready ? t('Needs wireless debugging (Phone page) and Android 11 or later')
-          : m.linux ? t('Apps here pick “TwinDesk Microphone”. Android 11 or later')
+          : m.linux ? t('Apps here pick “BeckScreen Microphone”. Android 11 or later')
             : t('Plays into a virtual audio cable (VB-CABLE, BlackHole) when one is installed, else the speakers. Android 11 or later'));
         return;
       }
-      recvRow.setHint(!a.micReceive ? (m.linux || a.micReceive === undefined ? t('Apps here pick it as “TwinDesk Microphone”') : t('Apps here pick it through a virtual audio cable'))
-        : m.linux ? (m.receiving ? t('Live: apps pick “TwinDesk Microphone”') : t('Apps pick “TwinDesk Microphone”. Waiting for {device}', { device }))
+      recvRow.setHint(!a.micReceive ? (m.linux || a.micReceive === undefined ? t('Apps here pick it as “BeckScreen Microphone”') : t('Apps here pick it through a virtual audio cable'))
+        : m.linux ? (m.receiving ? t('Live: apps pick “BeckScreen Microphone”') : t('Apps pick “BeckScreen Microphone”. Waiting for {device}', { device }))
           : m.into ? (m.receiving ? t('Live into {output}: apps pick its other end as the microphone', { output: m.into }) : t('Into {output}. Waiting for {device}', { output: m.into, device }))
             : t('No virtual audio cable found: it plays on the speakers. Install VB-CABLE (Windows) or BlackHole (macOS) and apps can pick it as a microphone'));
     }

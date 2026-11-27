@@ -1,4 +1,4 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
 /* The phone window's side rail (shared/mirror-rail.js): down the right, under the title bar; the
    picture keeps its shape in what's left. Uses the window's own --bar, --text and --hover. */
 #rail {

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
 // Geometry and validation for explicit, directional cursor portals.
 (function (root) {
 'use strict';

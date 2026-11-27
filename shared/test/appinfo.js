@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// shared/appinfo.js: the other side's TwinDesk version against this one.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// shared/appinfo.js: the other side's BeckScreen version against this one.
 'use strict';
 
 const assert = require('assert');
@@ -27,9 +27,9 @@ assert.deepStrictEqual(A.check('2.6.0', { v: '2.5.0', f: ['lane', 'fastFiles', '
 assert.deepStrictEqual(A.check('2.5.0', { v: '2.4.0', f: null }, { phone: true, features: all }), { version: '2.4.0', older: true, newer: false, missing: [] });
 assert.strictEqual(A.check('2.5.0-beta.1', { v: '2.5.0', f: all }, { features: all }).newer, true);
 
-process.env.TWINDESK_NO_H265 = '1';
+process.env.BECKSCREEN_NO_H265 = '1';
 assert.ok(!A.mine().includes('h265'), 'H.265 off: not listed');
-delete process.env.TWINDESK_NO_H265;
+delete process.env.BECKSCREEN_NO_H265;
 assert.ok(A.mine().includes('h265'));
 
 // DevCtl: sends its app, keeps the other's, tells once when it's older.

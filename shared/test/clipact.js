@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/clipact.js: a link, an email address and a phone number get their button; a sentence, a
 // code, a date, a price or a link with a login in it don't.
 // Run with: node shared/test/clipact.js

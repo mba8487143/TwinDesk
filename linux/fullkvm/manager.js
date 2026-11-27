@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Full KVM on Linux, the app's side (docs/full-kvm.md), the Full KVM build only (main.js attaches
 // it when shared/edition.js says so): the Full KVM tab's state and its Off / Signed in / Always,
 // which install.sh carries out as root through pkexec (one approval per change).
@@ -10,8 +10,8 @@ const path = require('path');
 const { execFile } = require('child_process');
 const { app, ipcMain, session } = require('electron');
 
-const UNIT = '/etc/systemd/system/twindesk-fullkvm.service';
-const CONF = '/etc/twindesk/fullkvm.json';
+const UNIT = '/etc/systemd/system/beckscreen-fullkvm.service';
+const CONF = '/etc/beckscreen/fullkvm.json';
 const SCRIPT = path.join(__dirname, 'install.sh');
 const APP_ROOT = path.join(__dirname, '..', '..');
 const MODES = ['off', 'simple', 'system'];
@@ -31,7 +31,7 @@ let lastError = '';
 
 async function state() {
   const mode = readMode();
-  const active = mode !== 'off' && (await run('systemctl', ['is-active', 'twindesk-fullkvm.service'])).out.trim() === 'active';
+  const active = mode !== 'off' && (await run('systemctl', ['is-active', 'beckscreen-fullkvm.service'])).out.trim() === 'active';
   return { os: 'linux', mode, active, connected: !!(helper && helper.viaService), error: lastError };
 }
 
@@ -62,12 +62,12 @@ async function set(mode) {
 }
 
 // System-wide: while seat0 isn't ours (the login screen, another person), the machine node or their
-// TwinDesk is this computer to the mesh, and we must not hold the network (discovery's port, the links
+// BeckScreen is this computer to the mesh, and we must not hold the network (discovery's port, the links
 // to the same devices with the same id). On X11 an app in a session off screen can't even notice: its
 // main thread waits on the display (seen in the VM: the Mac's link went silent, discovery's queue
 // filled). So a guard outside us does it: plain sh as this user (no AppImage mount, which ends with
-// us), started with the app. With System-wide on and seat0 someone else's for 3 s, it ends TwinDesk;
-// once seat0 is ours again it starts it as it was. TwinDesk quit by the person (seat0 ours) stays quit.
+// us), started with the app. With System-wide on and seat0 someone else's for 3 s, it ends BeckScreen;
+// once seat0 is ours again it starts it as it was. BeckScreen quit by the person (seat0 ours) stays quit.
 function guard() {
   const q = (a) => "'" + String(a).replace(/'/g, "'\\''") + "'";
   const exe = process.env.APPIMAGE || process.execPath;
@@ -91,13 +91,13 @@ ${again}`;
   const { spawn } = require('child_process');
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
-  // Its own unit (systemd-run --user), so it outlives whatever started TwinDesk (a launcher's scope
+  // Its own unit (systemd-run --user), so it outlives whatever started BeckScreen (a launcher's scope
   // is torn down with the app); plain detached where there is no user manager.
   const fs2 = require('fs');
   const bin = ['/usr/bin/systemd-run', '/bin/systemd-run'].find((f) => fs2.existsSync(f));
   const p = bin
-    ? spawn(bin, ['--user', '--collect', '--quiet', '--unit', 'twindesk-fullkvm-guard-' + process.pid,
-      // The unit has the user manager's environment, not ours: what starting TwinDesk again needs.
+    ? spawn(bin, ['--user', '--collect', '--quiet', '--unit', 'beckscreen-fullkvm-guard-' + process.pid,
+      // The unit has the user manager's environment, not ours: what starting BeckScreen again needs.
       ...['DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY', 'XDG_SESSION_TYPE', 'XDG_CURRENT_DESKTOP', 'DBUS_SESSION_BUS_ADDRESS', 'XDG_RUNTIME_DIR', 'APPIMAGE', 'HOME', 'PATH', 'LANG']
         .filter((k) => env[k]).map((k) => '--setenv=' + k + '=' + env[k]),
       '/bin/sh', '-c', sh], { detached: true, stdio: 'ignore', env })
@@ -112,7 +112,7 @@ function attach(ctx) {
   ipcMain.handle('fullkvm', (_e, op, arg) => (op === 'set' ? set(String(arg)) : state()));
   const preload = path.join(__dirname, 'preload.js');
   const ses = session.defaultSession;
-  if (typeof ses.registerPreloadScript === 'function') ses.registerPreloadScript({ type: 'frame', id: 'twindesk-fullkvm', filePath: preload });
+  if (typeof ses.registerPreloadScript === 'function') ses.registerPreloadScript({ type: 'frame', id: 'beckscreen-fullkvm', filePath: preload });
   else ses.setPreloads([...ses.getPreloads(), preload]);
 }
 

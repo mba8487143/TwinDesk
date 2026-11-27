@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Drag files across the edge, this computer → the other one (X11; port of windows-helper's
 // DropEdge.cs). While the left button is held at home with edge crossing on, an invisible strip
 // covers the outer edge facing the other computer: an XDND drop target. A file drag that enters
@@ -36,7 +36,7 @@ static void make(void) {
   if (strip) return;
   A_AWARE = atom("XdndAware"); A_ENTER = atom("XdndEnter"); A_POSITION = atom("XdndPosition"); A_STATUS = atom("XdndStatus");
   A_LEAVE = atom("XdndLeave"); A_DROP = atom("XdndDrop"); A_FINISHED = atom("XdndFinished"); A_SELECTION = atom("XdndSelection");
-  A_TYPELIST = atom("XdndTypeList"); A_COPY = atom("XdndActionCopy"); A_URIS = atom("text/uri-list"); A_PROP = atom("TWINDESK_DROP");
+  A_TYPELIST = atom("XdndTypeList"); A_COPY = atom("XdndActionCopy"); A_URIS = atom("text/uri-list"); A_PROP = atom("BECKSCREEN_DROP");
   XSetWindowAttributes a;
   memset(&a, 0, sizeof a);
   a.override_redirect = True;
@@ -46,7 +46,7 @@ static void make(void) {
   XChangeProperty(dpy_in, strip, A_AWARE, XA_ATOM, 32, PropModeReplace, (unsigned char *)&version, 1);
   Atom type = atom("_NET_WM_WINDOW_TYPE_DND"); // no shadow from compositors
   XChangeProperty(dpy_in, strip, atom("_NET_WM_WINDOW_TYPE"), XA_ATOM, 32, PropModeReplace, (unsigned char *)&type, 1);
-  XStoreName(dpy_in, strip, "TwinDesk drop edge");
+  XStoreName(dpy_in, strip, "BeckScreen drop edge");
 }
 
 static void hide(void) {

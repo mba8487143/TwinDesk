@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // General › Advanced › Engines in use (shared/engines.js): what each part says, and why a fallback.
 // Run with: node shared/test/engines.js
 'use strict';

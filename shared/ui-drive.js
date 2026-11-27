@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The TwinDesk Drive card on the File Sharing page (Mac, Windows, Linux; docs/drive.md): the switch,
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The BeckScreen Drive card on the File Sharing page (Mac, Windows, Linux; docs/drive.md): the switch,
 // the folder and how it's doing. The app's state carries `drive` (shared/drive-host.js view(), or
 // {on: false, folder} while it isn't loaded); a state without it hides it.
 //   const drive = UI.driveCard(api, {tilde, manager: 'Finder'}); body.append(drive.card); drive.update(s);
@@ -10,14 +10,14 @@
   UI.driveCard = (api, { tilde = (p) => p, manager = '' } = {}) => {
     const t = (k, v) => I18n.t(k, v);
     const size = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(0, Math.round(n / 1e3))} KB`);
-    const sw = UI.switch((v) => api.setDrive(v), { label: t('TwinDesk Drive') });
+    const sw = UI.switch((v) => api.setDrive(v), { label: t('BeckScreen Drive') });
     const mainRow = UI.row(t('Keep a folder the same on your devices'), '', [sw], { literalHint: true });
     const openBtn = UI.button(manager ? t('Show in {app}', { app: manager }) : t('Open'), () => api.openDriveFolder(), 'small');
     const chooseBtn = UI.button(t('Choose…'), () => api.pickDriveFolder(), 'small');
     const resetBtn = UI.button(t('Default'), () => api.resetDriveFolder(), 'small');
     const folderRow = UI.row(t('Folder'), '', [resetBtn, chooseBtn, openBtn], { literalHint: true });
     const note = UI.note('info', '', { literal: true });
-    const card = UI.card(t('TwinDesk Drive'), [mainRow, folderRow, note], { cls: 'keep-on' });
+    const card = UI.card(t('BeckScreen Drive'), [mainRow, folderRow, note], { cls: 'keep-on' });
 
     const update = (s) => {
       const d = s.drive;
@@ -25,7 +25,7 @@
       if (!d) return;
       const peer = d.peer || (UI.peer ? UI.peer(s).name : '');
       sw.set(d.on);
-      folderRow.setHint(tilde(d.folder) || t('TwinDesk Drive in your home folder'));
+      folderRow.setHint(tilde(d.folder) || t('BeckScreen Drive in your home folder'));
       resetBtn.hidden = !d.custom;
       openBtn.disabled = !d.on;
       let hint;
@@ -34,7 +34,7 @@
       else if (d.state === 'starting' || d.state === 'scanning') hint = t('Looking for changes…');
       else if (d.connected && d.moving) hint = t(d.moving === 1 ? 'Syncing {count} file with {device}' : 'Syncing {count} files with {device}', { count: d.moving, device: peer });
       else if (d.connected) hint = t('Up to date with {device} · {count} files, {size}', { device: peer, count: d.files, size: size(d.bytes) });
-      else hint = t('{count} files, {size} · syncs when a device with TwinDesk Drive on connects', { count: d.files, size: size(d.bytes) });
+      else hint = t('{count} files, {size} · syncs when a device with BeckScreen Drive on connects', { count: d.files, size: size(d.bytes) });
       mainRow.setHint(hint);
       mainRow.hint.classList.toggle('bad', !!(d.on && d.error));
       const notes = [];

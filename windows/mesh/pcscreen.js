@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Display › PC → Mac: this PC's screen in a window on the Mac.
 // Mirror = one existing monitor; Extend = the virtual monitor (vdd.js). Sharing starts off every
 // time the app starts. We offer an `rtc2` session (kind `screen` / `screen+audio`) while sharing is
@@ -63,7 +63,7 @@ class PcScreen {
       if (!this.stall || this.stall.session !== session) this.stall = Object.assign(new StallWatch(), { session });
       if (this.stall.feed(st) && encoder.fallBack('stalled')) {
         console.warn(`[pcscreen] the hardware encoder (${st.encoder || '?'}) stalled: software encoding (OpenH264) after a restart`);
-        this.status.error = 'The hardware encoder stopped sending. Restart TwinDesk to use the software encoder (General › Advanced)';
+        this.status.error = 'The hardware encoder stopped sending. Restart BeckScreen to use the software encoder (General › Advanced)';
       }
       this.onChange();
     });

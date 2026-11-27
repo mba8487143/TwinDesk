@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // HTTPS + WebSocket server on PORT: many authenticated clients at once (mesh), liveness, routing of
 // authenticated messages. The Mac is the native host here; the certificate comes from identity.js.
 //
@@ -58,7 +58,7 @@ class Server extends EventEmitter {
     this.https.on('request', (req, res) => {
       if (require('../../shared/nativescreen.js').NativeScreen.request(req, res)) return;
       if (this.fxRequest && this.fxRequest(req, res)) return; // fast files of a session (session.js)
-      if (this.driveRequest && this.driveRequest(req, res)) return; // TwinDesk Drive, while it's on (shared/drive-host.js createMesh)
+      if (this.driveRequest && this.driveRequest(req, res)) return; // BeckScreen Drive, while it's on (shared/drive-host.js createMesh)
       res.writeHead(404);
       res.end();
     });

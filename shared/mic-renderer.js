@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Hidden microphone window (shared/mic.js): sends this computer's microphone (offers `mic.offer`),
-// and plays the other computer's into the output apps take as a microphone (the TwinDesk
+// and plays the other computer's into the output apps take as a microphone (the BeckScreen
 // Microphone on Linux, a virtual cable elsewhere, else the speakers). Opus mono, voice settings on.
 'use strict';
 
@@ -29,12 +29,12 @@ async function listDevices() {
   return devices;
 }
 
-// Where the other computer's microphone plays: the output picked, else the TwinDesk Microphone's
+// Where the other computer's microphone plays: the output picked, else the BeckScreen Microphone's
 // sink (Linux), else a virtual cable, else the default output.
 async function routeOutput() {
   const { outputs } = await listDevices();
   let d = want.output && outputs.find((o) => o.id === want.output);
-  if (!d && want.virtual) d = outputs.find((o) => /TwinDesk.Microphone.output/i.test(o.label));
+  if (!d && want.virtual) d = outputs.find((o) => /BeckScreen.Microphone.output/i.test(o.label));
   if (!d) d = outputs.find((o) => CABLE.test(o.label));
   into = d ? d.label : '';
   if (typeof player.setSinkId === 'function') await player.setSinkId(d ? d.id : '').catch((e) => { error = 'Output: ' + e.message; });

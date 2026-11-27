@@ -1,4 +1,4 @@
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 # When the Store MSIX won't pack (makeappx: "The package manifest is not valid"), which part of
 # installer/store-manifest.xml it is: packs electron-builder's staged package again, each time
 # without one part of the manifest, and says which pass. Run by store-windows.yml on failure.

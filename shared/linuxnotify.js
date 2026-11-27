@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Linux, Notifications › Pop-ups: System: a phone's notification as the system's own, with its
 // buttons (Mark as read…, a one-time code's Copy), which Electron's Linux notifications can't have
 // (they only take a click). notify-send --action (libnotify 0.7.9 and later) waits for the click and
 // says which button it was. Without it (older, or not installed): null, and the caller shows
-// Electron's plain notification as before. Sent as "TwinDesk", so notifs.js's own watch skips it
+// Electron's plain notification as before. Sent as "BeckScreen", so notifs.js's own watch skips it
 // (never sent back to the phone).
 //   const h = show({ title, body, icon: NativeImage|path, actions: ['Copy 123456', 'Mark as read'], onAction(i), onClick(), onClose() })
 //   h.close()
@@ -39,7 +39,7 @@ function iconPath(icon) {
     if (!png || !png.length) return '';
     const key = crypto.createHash('sha1').update(png).digest('hex').slice(0, 16);
     if (iconFiles.has(key)) return iconFiles.get(key);
-    const file = path.join(os.tmpdir(), `twindesk-notif-${key}.png`);
+    const file = path.join(os.tmpdir(), `beckscreen-notif-${key}.png`);
     fs.writeFileSync(file, png);
     iconFiles.set(key, file);
     if (iconFiles.size > 100) iconFiles.delete(iconFiles.keys().next().value);
@@ -54,7 +54,7 @@ const clean = (s, n) => String(s || '').replace(/[\r\n]+/g, ' ').slice(0, n);
 function show({ title, body, icon, actions, onAction, onClick, onClose }) {
   const btns = (actions || []).filter(Boolean).slice(0, 4);
   if (!btns.length || !supported()) return null;
-  const args = ['--app-name=TwinDesk', '--wait', `--expire-time=${WAIT_MS}`];
+  const args = ['--app-name=BeckScreen', '--wait', `--expire-time=${WAIT_MS}`];
   const ico = iconPath(icon);
   if (ico) args.push(`--icon=${ico}`);
   btns.forEach((a, i) => args.push(`--action=a${i}=${clean(a, 40)}`));

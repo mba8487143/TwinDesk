@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Full KVM tab (docs/full-kvm.md), Windows and Linux, every build. The Full KVM build's own preload
 // (linux/fullkvm/preload.js, windows/fullkvm/preload.js) gives window.tdFullKvm: then the choice works.
 // Without it (the normal build, which carries no service, agent or helper of Full KVM) the page is the
@@ -40,8 +40,8 @@
 
       // The normal build: what it would do, and where to get it.
       const only = api ? null : UI.card(t('Only available in Full KVM builds'), [
-        UI.row(t('This copy of TwinDesk doesn’t include Full KVM'),
-          t('Full KVM needs a system service that the normal build leaves out. Install the Full KVM build of TwinDesk to use it; your pairings and settings stay as they are.'),
+        UI.row(t('This copy of BeckScreen doesn’t include Full KVM'),
+          t('Full KVM needs a system service that the normal build leaves out. Install the Full KVM build of BeckScreen to use it; your pairings and settings stay as they are.'),
           [UI.button(t('Get the Full KVM build'), () => UI.api && UI.api.openLink && UI.api.openLink('releases'), 'small')]),
       ]);
 
@@ -49,7 +49,7 @@
         ...(only ? [only] : []),
         UI.card(t('Full KVM'), [modeRow, statusRow, err]),
         UI.card(t('What each one does'), [
-          UI.row(t('Off'), t('As in TwinDesk: the pointer stops at the lock screen, admin prompts and windows run as administrator'), []),
+          UI.row(t('Off'), t('As in BeckScreen: the pointer stops at the lock screen, admin prompts and windows run as administrator'), []),
           UI.row(t('Signed in'), t('A system service carries the mouse and keyboard to the lock screen, admin prompts (UAC, polkit), Ctrl+Alt+Del and windows run as administrator, while someone is signed in'), []),
           UI.row(t('Always'), t('Also the login screen, after a restart or sign-out: the service keeps this computer in the mesh with a copy of its pairings, so the others can sign in on it'), []),
         ]),

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The input lane in the helper (native/tdfast, docs/protocol.md), as mac-helper's Lane.swift:
 // Node out of the move path on both ends. Driving: the capture's moves go straight onto the lane
 // (td_move) and nothing is written to stdout; clicks, keys and wheel carry their event number and

@@ -1,20 +1,20 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Remote › Real gamepad on Linux (shared/phone-remote.js's pad driver): the phone's gamepad as a
 // uinput gamepad with an Xbox 360 controller's ids, which games and SDL take as one. The first time
 // it's turned on (one password prompt, pkexec) a udev rule gives the person at the computer
-// /dev/uinput, and the uinput module loads now and at every start. linux-helper/bin/twindesk-pad
+// /dev/uinput, and the uinput module loads now and at every start. linux-helper/bin/beckscreen-pad
 // makes the gamepad and feeds it the pad states on its stdin. Loaded only when Real gamepad is on.
 const { execFile, spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-const WRITER = path.join(__dirname, '..', 'linux-helper', 'bin', 'twindesk-pad');
+const WRITER = path.join(__dirname, '..', 'linux-helper', 'bin', 'beckscreen-pad');
 const DEV = '/dev/uinput';
 
 const INSTALL = `
 set -e
-printf 'KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", TAG+="uaccess", OPTIONS+="static_node=uinput"\\n' > /etc/udev/rules.d/60-twindesk-uinput.rules
-printf 'uinput\\n' > /etc/modules-load.d/twindesk-uinput.conf
+printf 'KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", TAG+="uaccess", OPTIONS+="static_node=uinput"\\n' > /etc/udev/rules.d/60-beckscreen-uinput.rules
+printf 'uinput\\n' > /etc/modules-load.d/beckscreen-uinput.conf
 modprobe uinput || true
 udevadm control --reload-rules
 udevadm trigger --action=change --sysname-match=uinput || true
@@ -26,11 +26,11 @@ function writable() {
 }
 
 const driver = {
-  name: 'TwinDesk Gamepad',
+  name: 'BeckScreen Gamepad',
   kinds: ['xbox', 'ds4'], // or a PlayStation DualShock 4 (#266)
 
   async check() {
-    if (!fs.existsSync(WRITER)) return { supported: false, message: 'Not in this build of TwinDesk' };
+    if (!fs.existsSync(WRITER)) return { supported: false, message: 'Not in this build of BeckScreen' };
     return { supported: true, installed: writable() };
   },
 

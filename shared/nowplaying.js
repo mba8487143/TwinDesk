@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // What plays on the connected phone, for the Phone page's media controls (ui-nowplaying.js): asked of
 // the phone while Audio › Media controls on the Phone page is on (phone.media.want), its answer kept
 // (phone.media, NowPlaying.kt), and Play, Pause, Next, Previous and Seek sent back.
@@ -44,8 +44,8 @@ class NowPlaying extends EventEmitter {
   }
 
   _got(m) {
-    // TwinDesk on the phone playing this computer's sound: not shown again (older phones sent it).
-    if (!m.none && typeof m.app === 'string' && m.app.startsWith('com.twindesk.')) m = { none: true };
+    // BeckScreen on the phone playing this computer's sound: not shown again (older phones sent it).
+    if (!m.none && typeof m.app === 'string' && m.app.startsWith('com.beckscreen.')) m = { none: true };
     if (m.none) {
       this.now = null;
       this.why = str(m.why, 40);

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // BleHost: BlueZ refusing an advertisement is tried again (10 s, 30 s, 90 s, … up to 5 min), not with
 // the radio off or missing, and not once advertising was switched off meanwhile.
 'use strict';

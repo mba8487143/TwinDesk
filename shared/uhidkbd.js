@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The computer's keyboard on a phone as a real USB keyboard (#123): scrcpy's UHID messages make a
 // HID keyboard on the phone (/dev/uhid), and every key goes as a HID report, so Android applies the
 // physical keyboard layout set on the phone (Settings › System › Keyboard › Physical keyboard) to
@@ -40,7 +40,7 @@ const DESCRIPTOR = Buffer.from([
   0xc0,
 ]);
 const ID = 1;
-const NAME = 'TwinDesk keyboard';
+const NAME = 'BeckScreen keyboard';
 
 // ctl: a scrcpy Session (uhidCreate, uhidInput, uhidDestroy).
 class UhidKeyboard {

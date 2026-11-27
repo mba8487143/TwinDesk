@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Mac ↔ Mac apps: the hidden window that streams this Mac's app windows to the other
 // Mac, one `rtc2` session (kind 'window') per window (we offer, the viewer answers recvonly).
 // Adapted from windows/sender-renderer.js; low-latency settings as mac/capture.js.
@@ -23,7 +23,7 @@ function withBitrate(sdp, mbps) {
   let inVideo = false;
   for (const l of lines) {
     if (l.startsWith('m=')) inVideo = l.startsWith('m=video');
-    const m = inVideo && window.TwinDeskScreenCodec.RTPMAP.exec(l);
+    const m = inVideo && window.BeckScreenScreenCodec.RTPMAP.exec(l);
     if (m) pts.add(m[1]);
   }
   return lines.map((l) => {
@@ -70,7 +70,7 @@ async function start(m) {
     if (audio) pc.addTransceiver(audio, { direction: 'sendonly', streams: [stream] });
     // H.265 when both have it (shared/screencodec.js), then H.264 High, Main, Baseline: better quality per
     // bit, in hardware. Everything else stays as a fallback.
-    tr.setCodecPreferences(window.TwinDeskScreenCodec.order(RTCRtpSender.getCapabilities('video').codecs, m.codec)); // the Encoder setting
+    tr.setCodecPreferences(window.BeckScreenScreenCodec.order(RTCRtpSender.getCapabilities('video').codecs, m.codec)); // the Encoder setting
     pc.onicecandidate = (e) => e.candidate && alive(me) && api.send({ t: T.RTC2_ICE, session: me.session, candidate: e.candidate.toJSON() });
     pc.onconnectionstatechange = () => alive(me) && report(me, pc.connectionState === 'connected' ? 'live' : pc.connectionState);
 
@@ -142,7 +142,7 @@ async function onAnswer(m) {
   if (!me || !me.pc || m.session !== me.session) return;
   try {
     await me.pc.setRemoteDescription({ type: 'answer', sdp: withOpus(withBitrate(m.sdp, me.mbps)) });
-    if (window.TwinDeskScreenCodec) console.log(`[sender] sending ${window.TwinDeskScreenCodec.negotiated(m.sdp) || 'no video'} (Encoder: ${me.codec || 'h264'})`);
+    if (window.BeckScreenScreenCodec) console.log(`[sender] sending ${window.BeckScreenScreenCodec.negotiated(m.sdp) || 'no video'} (Encoder: ${me.codec || 'h264'})`);
     for (const c of me.pending.splice(0)) await me.pc.addIceCandidate(c).catch(() => {});
     me.pending = null;
   } catch (e) {

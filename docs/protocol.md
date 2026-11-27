@@ -1,6 +1,6 @@
-# TwinDesk protocols: tdv1 and tdv2, fx and fx2
+# BeckScreen protocols: tdv1 and tdv2, fx and fx2
 
-TwinDesk 2.5 has a new input protocol (**tdv2**) and a new file protocol (**fx2**). Both are
+BeckScreen 2.5 has a new input protocol (**tdv2**) and a new file protocol (**fx2**). Both are
 negotiated per session and fall back to the old ones by themselves. An older app, a Bluetooth link,
 or a network that blocks UDP keeps working exactly as before.
 
@@ -162,7 +162,7 @@ side, tdfast hands the helper the delta to inject, already deduplicated and in o
 Node only starts the lane and handles the events.
 
 Node probes the helper with `lane {op: bind}`. If that fails (an older helper, a build without cargo,
-`TWINDESK_NO_TDFAST`), Node runs the same wire itself in `shared/inputlane.js`, which also allocates
+`BECKSCREEN_NO_TDFAST`), Node runs the same wire itself in `shared/inputlane.js`, which also allocates
 nothing per move. The two implementations work with each other, so a native lane on one side and a
 Node lane on the other is fine. Mesh uses the Node lane, one per device session.
 
@@ -170,8 +170,8 @@ Node lane on the other is fine. Mesh uses the Node lane, one per device session.
 
 - **General › Advanced › Input protocol:** **UDP (tdv2)**, the default, or **TCP (tdv1)**. It's read
   at startup, so a change applies after a restart.
-- **`TWINDESK_NO_IL=1`** keeps input on the session, and **`TWINDESK_NO_TDFAST=1`** keeps the lane in Node.
-- **`TWINDESK_LANE_LOSS=0.05`** drops that share of sent packets, for testing.
+- **`BECKSCREEN_NO_IL=1`** keeps input on the session, and **`BECKSCREEN_NO_TDFAST=1`** keeps the lane in Node.
+- **`BECKSCREEN_LANE_LOSS=0.05`** drops that share of sent packets, for testing.
 
 #### Tests
 
@@ -199,11 +199,11 @@ input for the same event loop. A file was one stream, and verifying it meant rea
 ### fx2: the file engine
 
 - **Its own process.** `shared/fx2.js` starts `shared/fx2-engine.js` in an Electron utility process
-  ("TwinDesk Files"), or in the same process under plain node or with `TWINDESK_FX2_INPROC`. It has
+  ("BeckScreen Files"), or in the same process under plain node or with `BECKSCREEN_FX2_INPROC`. It has
   its own HTTPS server on a free port with the session's identity, and the guest pins it as it pins
   the session.
 - **Negotiation:** hello `fx2: 1`, welcome `fx2: {port}`, and `file.pull {fx2: 1, size}`.
-- **Requests:** `PUT|GET /twindesk/fx2/<id>?i=&off=&len=&total=`, with the fx token in `x-twindesk-fx`.
+- **Requests:** `PUT|GET /beckscreen/fx2/<id>?i=&off=&len=&total=`, with the fx token in `x-beckscreen-fx`.
 - **Ranges.** A file up to 8 MB goes as one range, and a bigger one as 4 parallel ranges. The receiver
   sizes the file up front and writes each range at its offset.
 - **Verified while streaming.** Both sides hash each range with SHA-256 as it streams. `file.end`
@@ -214,7 +214,7 @@ input for the same event loop. A file was one stream, and verifying it meant rea
 - **Hardening.** A file stops at its offered size, a full disk fails cleanly, and a sender can't name
   a temporary file.
 - **Fallback.** Anything wrong before the first byte went sends that file, and the rest of the
-  session's, the fx way, then as `file.chunk`. `TWINDESK_NO_FX2=1` turns fx2 off.
+  session's, the fx way, then as `file.chunk`. `BECKSCREEN_NO_FX2=1` turns fx2 off.
 
 Measured: 10,000 files of 10 KB went from a Windows PC to a Mac in 47.6 s.
 
@@ -246,7 +246,7 @@ from welcome too. Bluetooth keeps `file.chunk`. It used to keep `file.chunk` on 
 Files to an iPhone or iPad whose session is on Bluetooth wait for Wi-Fi (netlink.js `holdOut`): the
 computer sends `net.need {why}`, and the app moves the session onto the network both are on with
 `hello {resume}` (`Link.move`), at once when it's on screen, else once its notification is tapped and
-TwinDesk opens. The held offer then goes on the moved session. Nothing in 5 minutes: it goes through
+BeckScreen opens. The held offer then goes on the moved session. Nothing in 5 minutes: it goes through
 Bluetooth as `file.chunk`. Off screen or out of focus the app moves the session back onto its Bluetooth
 pipe the same way (`hello {resume}` over the pipe), so neither move ends the session.
 
@@ -259,7 +259,7 @@ its bytes (`FastFiles.active`, `Netlink.touch`), as `file.chunk` does.
 ### The files engine on demand
 
 The computers' files engine (`shared/fx2.js`) runs only when something may need it: a session, another
-TwinDesk computer on the network, a socket coming in, a hello going out, or a job. It stops 30 s after
+BeckScreen computer on the network, a socket coming in, a hello going out, or a job. It stops 30 s after
 nothing does, never during a session. Its port goes in welcome, so a host whose engine isn't up yet
 holds the welcome until it listens (a few tens of ms; up to 1.5 s, then without `fx2`).
 
@@ -280,10 +280,10 @@ Files › Encrypt file transfers, on by default. Turned off, file bytes can go o
   plain requests use their own HTTP/1.1 client (`FxHttp.kt`), since the app's network policy refuses
   cleartext everywhere else.
 
-### TwinDesk Drive
+### BeckScreen Drive
 
 A synced folder with its own `drive.*` messages on the session. Its bytes go over HTTPS on the
-host's session port, as fx's do: the guest GETs and PUTs on `/twindesk/drive/`, pinning the host's
+host's session port, as fx's do: the guest GETs and PUTs on `/beckscreen/drive/`, pinning the host's
 certificate and showing the session's fx token. Never over Bluetooth. See [drive.md](drive.md).
 
 ### Waiting to send, Pause and the rest of a batch

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Two phones at once: each gets a stack of its own (Phone, bridge, windows), Kvm's `local` routes by the
 // partner it drives, and what one phone says about itself never lands on the other.
 // Run with: node windows/test/phones.test.js  (NODE_PATH as in CI)

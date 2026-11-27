@@ -1,5 +1,5 @@
 #!/bin/sh
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 # Full KVM on Linux (docs/full-kvm.md): installs, changes or removes the system service. Run as root
 # through pkexec by the Full KVM tab (fullkvm/manager.js); the person approves it once.
 #
@@ -8,19 +8,19 @@
 #   install.sh remove
 #
 #   runtime     the Electron binary that runs service.js as Node (ELECTRON_RUN_AS_NODE=1), or the
-#               AppImage (copied to /usr/local/lib/twindesk: the one in Downloads may move)
+#               AppImage (copied to /usr/local/lib/beckscreen: the one in Downloads may move)
 #   app         the folder with linux/fullkvm/service.js, or @APPDIR (inside the AppImage)
-#   config dir  System-wide: the person's TwinDesk settings folder (~/.config/MacShare), whose
+#   config dir  System-wide: the person's BeckScreen settings folder (~/.config/MacShare), whose
 #               certificate, device id and pairings the machine node takes (the same device to
 #               the others, at the same place on their map)
 set -eu
 umask 022
 
-LIB=/usr/local/lib/twindesk
-UNIT=/etc/systemd/system/twindesk-fullkvm.service
-CONF_DIR=/etc/twindesk
-MACHINE=/var/lib/twindesk
-ACCOUNT=twindesk
+LIB=/usr/local/lib/beckscreen
+UNIT=/etc/systemd/system/beckscreen-fullkvm.service
+CONF_DIR=/etc/beckscreen
+MACHINE=/var/lib/beckscreen
+ACCOUNT=beckscreen
 
 die() { echo "fullkvm: $*" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || die "run as root (pkexec)"
@@ -63,7 +63,7 @@ wipe_state() {
 }
 
 reload_service() {
-  systemctl kill -s HUP twindesk-fullkvm.service 2>/dev/null || systemctl restart twindesk-fullkvm.service
+  systemctl kill -s HUP beckscreen-fullkvm.service 2>/dev/null || systemctl restart beckscreen-fullkvm.service
 }
 
 case "${1:-}" in
@@ -75,9 +75,9 @@ case "${1:-}" in
     extra=""
     case "$runtime" in
       *.AppImage|*.appimage)
-        cp -f "$runtime" "$LIB/TwinDesk-FullKVM.AppImage"
-        chmod 755 "$LIB/TwinDesk-FullKVM.AppImage"
-        runtime="$LIB/TwinDesk-FullKVM.AppImage"
+        cp -f "$runtime" "$LIB/BeckScreen-FullKVM.AppImage"
+        chmod 755 "$LIB/BeckScreen-FullKVM.AppImage"
+        runtime="$LIB/BeckScreen-FullKVM.AppImage"
         extra="Environment=APPIMAGE_EXTRACT_AND_RUN=1"
         app=@APPDIR ;;
     esac
@@ -89,14 +89,14 @@ case "${1:-}" in
       root="\"$root\""
     fi
     cat > "$LIB/fullkvm-boot.js" <<EOF
-// Written by install.sh: starts the Full KVM service from the TwinDesk app.
+// Written by install.sh: starts the Full KVM service from the BeckScreen app.
 require(${root} + '/linux/fullkvm/service.js').main();
 EOF
     write_conf "$mode"
     if [ "$mode" = system ]; then copy_state "$cfg"; fi
     cat > "$UNIT" <<EOF
 [Unit]
-Description=TwinDesk Full KVM: the mesh's mouse and keyboard on the lock and login screens
+Description=BeckScreen Full KVM: the mesh's mouse and keyboard on the lock and login screens
 After=systemd-logind.service
 
 [Service]
@@ -111,8 +111,8 @@ RestartSec=2
 WantedBy=graphical.target
 EOF
     systemctl daemon-reload
-    systemctl enable twindesk-fullkvm.service >/dev/null 2>&1
-    systemctl restart twindesk-fullkvm.service
+    systemctl enable beckscreen-fullkvm.service >/dev/null 2>&1
+    systemctl restart beckscreen-fullkvm.service
     echo "installed ($mode)"
     ;;
   mode)
@@ -125,13 +125,13 @@ EOF
     echo "mode $mode"
     ;;
   remove)
-    systemctl disable --now twindesk-fullkvm.service >/dev/null 2>&1 || true
-    rm -f "$UNIT" "$LIB/fullkvm-boot.js" "$LIB/TwinDesk-FullKVM.AppImage" "$CONF_DIR/fullkvm.json"
+    systemctl disable --now beckscreen-fullkvm.service >/dev/null 2>&1 || true
+    rm -f "$UNIT" "$LIB/fullkvm-boot.js" "$LIB/BeckScreen-FullKVM.AppImage" "$CONF_DIR/fullkvm.json"
     rmdir "$LIB" "$CONF_DIR" 2>/dev/null || true
     systemctl daemon-reload
     rm -rf "${MACHINE:?}"
     id "$ACCOUNT" >/dev/null 2>&1 && userdel "$ACCOUNT" 2>/dev/null || true
-    rm -rf /run/twindesk
+    rm -rf /run/beckscreen
     echo removed
     ;;
   *) die "install | mode | remove" ;;

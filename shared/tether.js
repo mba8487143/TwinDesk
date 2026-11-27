@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Internet over USB (#277): the phone on the cable uses this computer's internet, as gnirehtet
 // does, with nothing else to install. Tether.kt on the phone starts a VPN whose packets go
 // through `adb reverse` to a relay here (shared/tetherrelay.js), which makes the connections from

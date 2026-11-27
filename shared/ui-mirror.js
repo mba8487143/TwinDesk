@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Mirroring and Apps (Mac, PC and Linux), the phone's two pages that were on the Phone page:
 //   Mirroring: the phone's screen in a window, what's open here, and how phone windows look and
 //   behave (sound, picture, controls, keys).
@@ -97,7 +97,7 @@
         mode.set(br.mirrorMode || (native ? 'native' : 'adb'));
         const ready = br.state === 'ready';
         const name = (ph.connected && ph.connected.name) || tr('the phone');
-        modeRow.setHint(br.mirrorMode === 'native' && !br.nativeMirror ? tr('Update TwinDesk on {phone} to share its screen without wireless debugging', { phone: name })
+        modeRow.setHint(br.mirrorMode === 'native' && !br.nativeMirror ? tr('Update BeckScreen on {phone} to share its screen without wireless debugging', { phone: name })
           : br.mirrorMode === 'auto' ? (native ? tr('Auto: Limited until wireless debugging is set up') : tr('Auto: Full (ADB), wireless debugging is ready'))
             : native ? tr('Limited: {phone} shares its screen itself. Tap Start there each time. Touch and typing need the full app’s Accessibility; no dragging in steps, hover or pinch', { phone: name })
               : tr('Full (ADB): through wireless debugging, with full touch, keys and sound') + (ready ? '' : tr(' (not set up yet)')));

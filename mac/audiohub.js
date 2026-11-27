@@ -1,20 +1,20 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // One system-audio capture (mac-helper ScreenCaptureKit -> fd 3), shared by whoever needs it:
 // the screen session ("Share sound with the screen") and the standalone audio session (Audio tab).
 // Forwards whole stereo float32 frames to each consumer window, mutes this Mac while capturing if
 // asked (the capture taps app audio, so the system mute doesn't affect what is sent).
 // The screen's sound on macOS 14.2+ is Chromium's own capture instead (loopback(): no PCM through
-// Node, TwinDesk's own playback left out); this hub then only mutes, and feeds it if Chromium can't.
+// Node, BeckScreen's own playback left out); this hub then only mutes, and feeds it if Chromium can't.
 'use strict';
 
 const { execFile, execFileSync } = require('child_process');
 
 // Chromium captures the system sound itself (getDisplayMedia's loopback, ScreenCaptureKit): macOS
-// 14.2+, only with TWINDESK_LOOPBACK_AUDIO=1. Off by default: it captures after the system mute (so
+// 14.2+, only with BECKSCREEN_LOOPBACK_AUDIO=1. Off by default: it captures after the system mute (so
 // "Mute this Mac" sent silence) and keeps the other computer's sound in (Electron plays it from
 // another process), which loops when both share sound. Its features go in main.js's enable-features.
 const LOOPBACK_FEATURES = ['MacLoopbackAudioForScreenShare', 'MacSckSystemAudioLoopbackOverride'];
-// Audio › Capture engine ('helper' | 'system'), as it was when TwinDesk started: Chromium's capture
+// Audio › Capture engine ('helper' | 'system'), as it was when BeckScreen started: Chromium's capture
 // needs its features switched on at launch, so a change applies after a restart.
 let startEngine = null;
 function engineAtStart() {
@@ -33,7 +33,7 @@ function loopbackAvailable() {
   return major > 14 || (major === 14 && minor >= 2);
 }
 function loopback() {
-  return loopbackAvailable() && (!!process.env.TWINDESK_LOOPBACK_AUDIO || engineAtStart() === 'system');
+  return loopbackAvailable() && (!!process.env.BECKSCREEN_LOOPBACK_AUDIO || engineAtStart() === 'system');
 }
 
 class AudioHub {

@@ -1,8 +1,8 @@
 {
   "name": "macshare-mac",
-  "productName": "TwinDesk",
+  "productName": "BeckScreen",
   "version": "3.2.1",
-  "description": "TwinDesk — the Mac side: pairing, secure link, screen sharing and shared mouse/keyboard with a Windows PC.",
+  "description": "BeckScreen — the Mac side: pairing, secure link, screen sharing and shared mouse/keyboard with a Windows PC.",
   "license": "GPL-3.0",
   "main": "main.js",
   "private": true,

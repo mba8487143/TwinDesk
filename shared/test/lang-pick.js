@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A window loads English and its own language only; the main process reads a catalog when it's used.
 'use strict';
 const assert = require('assert');
@@ -8,13 +8,13 @@ const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..', '..');
 const pick = fs.readFileSync(path.join(ROOT, 'shared/lang/pick.js'), 'utf8');
-function written(search, src = 'file:///Applications/TwinDesk.app/Contents/Resources/app/shared/lang/pick.js') {
+function written(search, src = 'file:///Applications/BeckScreen.app/Contents/Resources/app/shared/lang/pick.js') {
   const out = [];
   vm.runInNewContext(pick, { URLSearchParams, location: { search }, document: { currentScript: { src }, write: (s) => out.push(s) } });
   return out;
 }
-assert.deepStrictEqual(written('?language=ru&look=glass'), ['<script src="file:///Applications/TwinDesk.app/Contents/Resources/app/shared/lang/ru.js"></script>']);
-assert.deepStrictEqual(written('?kind=mic&language=pt-BR', 'file:///C:/TwinDesk/resources/app/shared/lang/pick.js?v=1'), ['<script src="file:///C:/TwinDesk/resources/app/shared/lang/pt-BR.js"></script>']);
+assert.deepStrictEqual(written('?language=ru&look=glass'), ['<script src="file:///Applications/BeckScreen.app/Contents/Resources/app/shared/lang/ru.js"></script>']);
+assert.deepStrictEqual(written('?kind=mic&language=pt-BR', 'file:///C:/BeckScreen/resources/app/shared/lang/pick.js?v=1'), ['<script src="file:///C:/BeckScreen/resources/app/shared/lang/pt-BR.js"></script>']);
 for (const s of ['', '?language=en', '?language=xx', '?language=../../evil', '?language=%22%3E%3Cscript%3E']) assert.deepStrictEqual(written(s), [], s);
 
 // Every page that reads English also reads pick.js (and no other catalog by name), right after it.

@@ -24,16 +24,16 @@ test('cancel during Wi-Fi profile setup prevents all connection retries and rele
   const f = fixture(), wait = deferred();
   f.wifi._current = async () => 'Home';
   f.profile(() => wait.promise);
-  const joining = f.wifi.join('TwinDesk-test', 'password'); const rejected = assert.rejects(joining, /cancelled/); await tick();
+  const joining = f.wifi.join('BeckScreen-test', 'password'); const rejected = assert.rejects(joining, /cancelled/); await tick();
   const leaving = f.wifi.leave(); wait.resolve(''); await rejected; await leaving;
-  assert.equal(f.calls.some(a => a.includes('ssid=TwinDesk-test')), false);
+  assert.equal(f.calls.some(a => a.includes('ssid=BeckScreen-test')), false);
   assert.equal(f.wifi.holds.size, 0); assert.equal(f.wifi.joined, ''); assert.equal(f.files.size, 0);
   assert.ok(f.calls.some(a => a.includes('name=Home')));
 });
 test('failed Wi-Fi profile setup cleans up profile and restores radio', async () => {
   const f = fixture(); f.wifi._current = async () => 'Home';
   f.profile(async () => { throw new Error('failed profile'); });
-  await assert.rejects(f.wifi.join('TwinDesk-test', 'password'));
+  await assert.rejects(f.wifi.join('BeckScreen-test', 'password'));
   assert.equal(f.wifi.holds.size, 0); assert.equal(f.files.size, 0);
   assert.ok(f.calls.some(a => a.includes('delete')));
   assert.ok(f.requests.some(r => r.name === 'wfdRadio' && r.args.on === false));
@@ -48,22 +48,22 @@ test('superseded Wi-Fi join never touches the old profile', async () => {
 test('Wi-Fi host stop waits for an in-progress start', async () => {
   const f = fixture(), wait = deferred();
   f.helper.request = async (name) => { f.requests.push({ name }); if (name === 'wfdHost') await wait.promise; return {}; };
-  const hosting = f.wifi.host('TwinDesk-test', 'password'); await tick(); const stopping = f.wifi.unhost(); await tick();
+  const hosting = f.wifi.host('BeckScreen-test', 'password'); await tick(); const stopping = f.wifi.unhost(); await tick();
   assert.equal(f.requests.some(r => r.name === 'wfdStop'), false);
   wait.resolve(); await hosting; await stopping;
   assert.equal(f.requests.at(-1).name, 'wfdStop'); assert.equal(f.wifi.holds.size, 0);
 });
 test('failed Wi-Fi host setup stops partial hosting and releases its radio hold', async () => {
   const f = fixture(); f.helper.request = async name => { f.requests.push({ name }); if (name === 'wfdHost') throw new Error('host failed'); return { was: 'off' }; };
-  await assert.rejects(f.wifi.host('TwinDesk-test', 'password'), /host failed/);
+  await assert.rejects(f.wifi.host('BeckScreen-test', 'password'), /host failed/);
   assert.ok(f.requests.some(r => r.name === 'wfdStop')); assert.equal(f.wifi.holds.size, 0);
 });
 test('successful Wi-Fi join stays held until leave and restores the previous network', async () => {
   const f = fixture(); let reads = 0;
-  f.wifi._current = async () => reads++ === 0 ? 'Home' : 'TwinDesk-test';
+  f.wifi._current = async () => reads++ === 0 ? 'Home' : 'BeckScreen-test';
   f.wifi._hasAddress = () => true;
-  await f.wifi.join('TwinDesk-test', 'password');
-  assert.equal(f.wifi.joined, 'TwinDesk-test'); assert.equal(f.wifi.holds.has('join'), true);
+  await f.wifi.join('BeckScreen-test', 'password');
+  assert.equal(f.wifi.joined, 'BeckScreen-test'); assert.equal(f.wifi.holds.has('join'), true);
   await f.wifi.leave(); assert.equal(f.wifi.joined, ''); assert.equal(f.wifi.holds.size, 0);
   assert.ok(f.calls.some(a => a.includes('name=Home')));
 });

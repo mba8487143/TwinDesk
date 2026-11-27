@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 'use strict';
 
 const assert = require('assert');
@@ -66,7 +66,7 @@ for (const name of [...I18n.LANGUAGES.map((l) => `lang/${l}.js`), 'i18n.js']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', name), 'utf8'), browser);
 }
 for (const locale of I18n.LANGUAGES.filter((l) => l !== 'en')) {
-  assert.strictEqual(browser.TwinDeskI18n.create(locale).t('General'), I18n.create(locale).t('General'), `${locale} loads in a browser`);
+  assert.strictEqual(browser.BeckScreenI18n.create(locale).t('General'), I18n.create(locale).t('General'), `${locale} loads in a browser`);
   assert.notStrictEqual(I18n.create(locale).t('General'), 'General', `${locale} translates General`);
 }
 assert.strictEqual(I18n.create('pt-BR').t('Connected to {name}', { name: 'PC {me} $&' }), 'Conectado a PC {me} $&');

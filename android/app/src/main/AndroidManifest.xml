@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. -->
+<!-- BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -18,7 +18,7 @@
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Android 17 (target 37): finding and reaching computers on this network (Discovery.kt, Link.kt) -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
-    <!-- General › Linked with Android (CompanionLink.kt): while a computer is linked, Android lets TwinDesk run, use data and start its service in the background; and tells it when that computer is near -->
+    <!-- General › Linked with Android (CompanionLink.kt): while a computer is linked, Android lets BeckScreen run, use data and start its service in the background; and tells it when that computer is near -->
     <uses-permission android:name="android.permission.REQUEST_COMPANION_RUN_IN_BACKGROUND" />
     <uses-permission android:name="android.permission.REQUEST_COMPANION_USE_DATA_IN_BACKGROUND" />
     <uses-permission android:name="android.permission.REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
@@ -44,7 +44,7 @@
     <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" tools:targetApi="33" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <!-- Calls, Messages and Photos on the computer (Hub.kt): each asked for only when it's switched
-         on, never in Setup. The SMS ones are in TwinDesk with notifications (src/full). -->
+         on, never in Setup. The SMS ones are in BeckScreen with notifications (src/full). -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
@@ -72,10 +72,10 @@
     </queries>
 
     <application
-        android:label="TwinDesk"
+        android:label="BeckScreen"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
-        android:theme="@style/Theme.TwinDesk"
+        android:theme="@style/Theme.BeckScreen"
         android:allowBackup="false"
         android:supportsRtl="true">
 
@@ -94,7 +94,7 @@
             android:name=".ViewerActivity"
             android:exported="false"
             android:label="@string/label_screen"
-            android:theme="@style/Theme.TwinDesk"
+            android:theme="@style/Theme.BeckScreen"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation"
             android:screenOrientation="sensorLandscape"
             android:windowSoftInputMode="adjustNothing"
@@ -105,7 +105,7 @@
             android:name=".RemoteActivity"
             android:exported="false"
             android:label="@string/label_remote"
-            android:theme="@style/Theme.TwinDesk"
+            android:theme="@style/Theme.BeckScreen"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTask" />
@@ -115,7 +115,7 @@
             android:name=".DeckActivity"
             android:exported="false"
             android:label="@string/label_deck"
-            android:theme="@style/Theme.TwinDesk"
+            android:theme="@style/Theme.BeckScreen"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
             android:screenOrientation="sensorLandscape"
             android:windowSoftInputMode="adjustResize"
@@ -126,7 +126,7 @@
             android:exported="true"
             android:label="@string/label_send"
             android:icon="@mipmap/ic_launcher"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true">
             <intent-filter>
@@ -177,16 +177,16 @@
         <activity
             android:name=".RezumeActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="" />
 
-        <!-- Pairing by the computer's QR code: the camera app opens twindesk://pair links here -->
+        <!-- Pairing by the computer's QR code: the camera app opens beckscreen://pair links here -->
         <activity
             android:name=".QrActivity"
             android:exported="true"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="">
@@ -194,7 +194,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="twindesk" android:host="pair" />
+                <data android:scheme="beckscreen" android:host="pair" />
             </intent-filter>
         </activity>
 
@@ -202,7 +202,7 @@
         <activity
             android:name=".CaptureActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
@@ -210,7 +210,7 @@
         <activity
             android:name=".PickActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
@@ -218,14 +218,14 @@
         <activity
             android:name=".VoiceNoteActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
         <activity
             android:name=".ClipActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="" />
@@ -243,19 +243,19 @@
         <activity
             android:name=".PeerGrantActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
         <activity
             android:name=".PeerViewActivity"
             android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-            android:theme="@style/Theme.TwinDesk" />
+            android:theme="@style/Theme.BeckScreen" />
         <activity
             android:name=".PeerActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.TwinDesk" />
+            android:theme="@style/Theme.BeckScreen" />
 
         <!-- Internet over USB (Tether.kt): the computer's internet through the cable, a VPN to its relay -->
         <service
@@ -269,7 +269,7 @@
         <activity
             android:name=".TetherActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
@@ -302,7 +302,7 @@
         <activity
             android:name=".SoundActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 
@@ -330,12 +330,12 @@
         </service>
 
         <!-- Home screen shortcut: wireless debugging on, then gone (no window). Not exported: the
-             shortcut and the notification start it as TwinDesk itself, and no other app may (it
+             shortcut and the notification start it as BeckScreen itself, and no other app may (it
              switches wireless debugging on). -->
         <activity
             android:name=".AdbActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="" />
@@ -344,7 +344,7 @@
         <activity
             android:name=".WakeActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:showWhenLocked="true"
             android:turnScreenOn="true"
@@ -354,7 +354,7 @@
         <activity
             android:name=".PermActivity"
             android:exported="false"
-            android:theme="@style/Theme.TwinDesk.Invisible"
+            android:theme="@style/Theme.BeckScreen.Invisible"
             android:excludeFromRecents="true"
             android:taskAffinity="" />
 

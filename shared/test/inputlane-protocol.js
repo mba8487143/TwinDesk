@@ -1,11 +1,11 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // General › Advanced › Input protocol: TCP (tdv1) turns the input lane off for this run, so the hello
 // asks for none and an offer from the other side is answered with none (it stays on the session);
 // UDP (tdv2) is the default. Run with: node shared/test/inputlane-protocol.js
 'use strict';
 
 const assert = require('assert');
-delete process.env.TWINDESK_NO_IL;
+delete process.env.BECKSCREEN_NO_IL;
 const IL = require('../inputlane.js');
 
 (async () => {

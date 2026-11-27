@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Screen share codec: which encoder this computer sends its screen with.
 // The setting (Share screen › Picture › Encoder, sharing.codec / pcScreen.codec):
 //   'h264' (default): H.264 only, High before Main before Baseline (better quality per bit).
@@ -7,7 +7,7 @@
 // Chromium's WebRTC lists H.265 only with WebRtcAllowH265Send / WebRtcAllowH265Receive, so every app
 // switches them on at start (one enable-features switch, merged with its others): the setting then
 // works on the next share, without a restart. With an older app the SDP negotiation picks H.264 by
-// itself. Env TWINDESK_SCREEN_CODEC overrides the setting; TWINDESK_NO_H265=1 leaves the features off.
+// itself. Env BECKSCREEN_SCREEN_CODEC overrides the setting; BECKSCREEN_NO_H265=1 leaves the features off.
 // A plain <script> in the pages too: everything in its own scope, so nothing collides with the
 // page's own top-level names (`api`, `RTPMAP`…).
 (function () {
@@ -21,14 +21,14 @@ const env = (k) => (typeof process !== 'undefined' && process.env ? process.env[
 
 // The mode to send with: the env, else the setting, else the default.
 function mode(setting) {
-  const e = env('TWINDESK_SCREEN_CODEC');
+  const e = env('BECKSCREEN_SCREEN_CODEC');
   if (MODES.includes(e)) return e;
   return MODES.includes(setting) ? setting : DEFAULT;
 }
 
-// The app's single enable-features switch: `others` plus H.265 (unless TWINDESK_NO_H265).
+// The app's single enable-features switch: `others` plus H.265 (unless BECKSCREEN_NO_H265).
 function features(others = []) {
-  return [...others, ...(env('TWINDESK_NO_H265') ? [] : H265_FEATURES)].join(',');
+  return [...others, ...(env('BECKSCREEN_NO_H265') ? [] : H265_FEATURES)].join(',');
 }
 
 const isH265 = (c) => /h265|hevc/i.test(String((c && c.mimeType) || ''));
@@ -82,5 +82,5 @@ function fps(hz, cap) {
 
 const api = { mode, features, negotiated, rank, order, steady, fps, FPS_CAPS, RTPMAP, H265_FEATURES, MODES, DEFAULT };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
-if (typeof window !== 'undefined') window.TwinDeskScreenCodec = api;
+if (typeof window !== 'undefined') window.BeckScreenScreenCodec = api;
 })();

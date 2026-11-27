@@ -1,4 +1,4 @@
-// TwinDesk — a Mac and a Windows PC that work as one.
+// BeckScreen — a Mac and a Windows PC that work as one.
 // Copyright (C) 2026 inukaasith. Licensed under the GNU GPL v3 (see LICENSE).
 //
 // Protocol v1 — single source of truth for both apps.
@@ -163,12 +163,12 @@
       FILE_END: 'file.end', // W->M {id, sha256}
       FILE_DONE: 'file.done', // M->W {id, ok, path?, error?}
       FILE_CANCEL: 'file.cancel', // either {id, pause?} (pause: the sender paused its batch; it ends quietly)
-      // TwinDesk Drive (docs/drive.md, shared/drive-link.js): one folder kept the same on every device
+      // BeckScreen Drive (docs/drive.md, shared/drive-link.js): one folder kept the same on every device
       // that turns it on. An app without it never answers drive.hello, so it never starts.
       DRIVE_HELLO: 'drive.hello', // either {v: 1, again?}: Drive is on here (again: send me everything once more)
       DRIVE_INDEX: 'drive.index', // either {entries: [{p, s, m, h, d, v, by}], last}: everything this side has, in parts
       DRIVE_UPDATE: 'drive.update', // either {entries}: what changed here since
-      DRIVE_WANT: 'drive.want', // host->guest {id, p, h}: PUT this file to /twindesk/drive/u?id=
+      DRIVE_WANT: 'drive.want', // host->guest {id, p, h}: PUT this file to /beckscreen/drive/u?id=
       DRIVE_GONE: 'drive.gone', // guest->host {id}: that version isn't here any more
       // Fast files (shared/fastfile.js), only between two apps that both said so (hello {fx: 1},
       // welcome {fx: token}) on Wi-Fi or a cable: the bytes go over HTTPS on PORT instead of file.chunk.
@@ -261,7 +261,7 @@
       PHONE_MIC_STATE: 'phone.mic.state', // phone->computer {on, error}
       // The phone's screen without wireless debugging (shared/nativescreen.js, Mirror.kt): the phone
       // captures it itself (one Start on the phone for the screen and its sound) and sends H.264 over
-      // HTTPS to the session's port (POST /twindesk/mirror, header x-twindesk-mirror: key), in
+      // HTTPS to the session's port (POST /beckscreen/mirror, header x-beckscreen-mirror: key), in
       // scrcpy's 12-byte packets. Only to a phone whose phone.info caps has 'mirror.native'.
       PHONE_MIRROR_WANT: 'phone.mirror.want', // computer->phone {on, key (a secret for the stream), maxSize, bitrate (b/s), fps} | {on, sync: true} (a keyframe now)
       PHONE_MIRROR_STATE: 'phone.mirror.state', // phone->computer {on, waiting (for Start on the phone), error, w, h (the picture), sw, sh (the screen, for phone.in)}
@@ -287,7 +287,7 @@
       // The Deck (shared/deck.js): a phone's or web device's buttons that this computer runs.
       DECK_OFFER: 'deck.offer', // computer->phone {v}: this computer has the Deck on (none: no Deck page anywhere)
       DECK_HELLO: 'deck.hello', // device->computer {}: it has a Deck
-      DECK_LAYOUT: 'deck.layout', // computer->device {layout (no paths), can: [action kinds], caps, mac} | {off: true} (TwinDesk Web, module off)
+      DECK_LAYOUT: 'deck.layout', // computer->device {layout (no paths), can: [action kinds], caps, mac} | {off: true} (BeckScreen Web, module off)
       DECK_RUN: 'deck.run', // device->computer {id}: a tile
       DECK_DONE: 'deck.done', // computer->device {id, ok, why?}
       DECK_SAVE: 'deck.save', // device->computer {layout}: edited there
@@ -358,7 +358,7 @@
       MEDIA_VIEW: 'media.view', // computer->phone {id} | phone->computer {id, data}: a big preview
       MEDIA_SAVE: 'media.save', // computer->phone {ids}: send these files here (they come as file.offer, drop 'send')
       MEDIA_DELETE: 'media.delete', // computer->phone {ids}: remove them (phones that say media.remove) | phone->computer {ids: gone, failed, confirm: waiting for Delete tapped on the phone}
-      // Files: the phone's storage, through TwinDesk on it with All files access (no ADB). Paths are
+      // Files: the phone's storage, through BeckScreen on it with All files access (no ADB). Paths are
       // relative to the phone's shared storage ('' its top, 'DCIM/Camera'), never '..'.
       FS_LIST: 'fs.list', // computer->phone {path, hidden?} | phone->computer {path, items: [{name, dir, size, at, n? (a folder's items)}], free, total, error?}
       FS_DO: 'fs.do', // computer->phone {a: 'mkdir'|'rename'|'delete', path, name? (mkdir, rename: the new name), paths? (delete), ref}
@@ -374,18 +374,18 @@
       TETHER: 'tether', // computer->phone {on: true, port, token} (its 127.0.0.1:<port> is the computer's relay) | {on: false}
       TETHER_STATE: 'tether.state', // phone->computer {can, state: 'off'|'ask'|'starting'|'on'|'error', why?}: as its session starts and on each change
       TETHER_SET: 'tether.set', // phone->computer {on}: switched off on the phone (its notification's Stop, or the VPN permission refused)
-      // Signing TwinDesk for iPhone with the person's own Apple ID (shared/iossign.js, ios-signer/,
+      // Signing BeckScreen for iPhone with the person's own Apple ID (shared/iossign.js, ios-signer/,
       // Signer.swift): the iPhone keeps the signing state, the computer's helper does the work.
       SIGN_STATE: 'sign.state', // iPhone->computer {signedIn, email, until (ms: its session's end), auto}
-      SIGN_INFO: 'sign.info', // computer->iPhone {available, anyIpa, anisette, keep, days, busy, apps: [{bundleId, name, version, team, teamName, expires (s), twindesk, cached (its IPA is kept on the computer)}]}
+      SIGN_INFO: 'sign.info', // computer->iPhone {available, anyIpa, anisette, keep, days, busy, apps: [{bundleId, name, version, team, teamName, expires (s), beckscreen, cached (its IPA is kept on the computer)}]}
       SIGN_START: 'sign.start', // iPhone->computer {ipa?: {path (as file.done gave it), size} | app?: bundleId (its IPA is kept on the computer)}: a sealed run
       SIGN_KEY: 'sign.key', // computer->iPhone {pub}: the helper's key for this run
       SIGN_BOX: 'sign.box', // iPhone->computer {pub?, box}: its key and sealed request, then its sealed answers
       SIGN_EV: 'sign.ev', // computer->iPhone {ev: 'step'|'progress'|'need2fa'|'needcert'|'state'|'done'|'error', …}; state's box is sealed for it
-      SIGN_WANT: 'sign.want', // computer->iPhone {now?, app?: bundleId}: TwinDesk there runs out soon (now: Refresh was clicked here)
+      SIGN_WANT: 'sign.want', // computer->iPhone {now?, app?: bundleId}: BeckScreen there runs out soon (now: Refresh was clicked here)
       SIGN_KEEP: 'sign.keep', // either way {state}: the signing state, for the other side to keep (the computer only with Keep a copy on)
       SIGN_STOP: 'sign.stop', // iPhone->computer: stop the run
-      SIGN_SET: 'sign.set', // iPhone->computer {on}: App refresh switched there; the computer's TwinDesk iPhone follows (and sign.info {on, switched} the other way)
+      SIGN_SET: 'sign.set', // iPhone->computer {on}: App refresh switched there; the computer's BeckScreen iPhone follows (and sign.info {on, switched} the other way)
       // Resume: `welcome` carries {resume: key}; the guest opens a second socket (another path to the
       // host, e.g. the network once both are on one) with hello {..., resume: key} and gets welcome
       // {resumed: true}: from then on both sides send on it, and the first socket stays as the
@@ -587,14 +587,14 @@
       typeof text === 'string' && Buffer.byteLength(text, 'utf8') <= P.CLIP_MAX_BYTES;
   }
 
-  // Dev: TWINDESK_PING_MS pings the session more often, for finer RTT numbers
+  // Dev: BECKSCREEN_PING_MS pings the session more often, for finer RTT numbers
   // in the log's [link] line. Only the ping interval changes; the silence limits stay.
-  if (typeof process !== 'undefined' && process.env && Number(process.env.TWINDESK_PING_MS) >= 50) P.PING_MS = Math.min(P.PING_MS, Number(process.env.TWINDESK_PING_MS));
+  if (typeof process !== 'undefined' && process.env && Number(process.env.BECKSCREEN_PING_MS) >= 50) P.PING_MS = Math.min(P.PING_MS, Number(process.env.BECKSCREEN_PING_MS));
 
   // A phone holds the session the same way whichever it is (it connects when asked, takes over from a
   // computer, gets the grace to resume). Android's extras (adb, scrcpy, its hub) check OS.ANDROID itself.
   // Voice typing refused: the Keyboard switch is off here (remote.state voiceWhy).
-  P.KEYBOARD_OFF = 'Keyboard is off on this computer: turn it on in TwinDesk’s Keyboard page there';
+  P.KEYBOARD_OFF = 'Keyboard is off on this computer: turn it on in BeckScreen’s Keyboard page there';
   P.isPhoneOs = (os) => os === P.OS.ANDROID || os === P.OS.IOS;
 
   if (typeof module !== 'undefined' && module.exports) module.exports = P;

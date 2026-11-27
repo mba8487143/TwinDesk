@@ -5,7 +5,7 @@
     </marker>
   </defs>
   <rect width="1200" height="560" rx="24" fill="#16181d"/>
-  <text x="600" y="54" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">How TwinDesk works</text>
+  <text x="600" y="54" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">How BeckScreen works</text>
 
   <!-- left computer -->
   <g transform="translate(50,90)">

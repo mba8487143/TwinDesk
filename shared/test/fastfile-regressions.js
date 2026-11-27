@@ -106,7 +106,7 @@ test('duplicate outgoing ID does not replace active sender', async t => {
 });
 test('malformed unicode token is refused without throwing', t => {
   const f = fixture(t), req = stream(), res = stream(); let status;
-  Object.assign(req, { url: '/twindesk/fx/id', method: 'GET', headers: { 'x-twindesk-fx': 'é'.repeat(32) } });
+  Object.assign(req, { url: '/beckscreen/fx/id', method: 'GET', headers: { 'x-beckscreen-fx': 'é'.repeat(32) } });
   res.writeHead = code => { status = code; };
   assert.doesNotThrow(() => f.fx.request(req, res)); assert.equal(status, 403);
 });

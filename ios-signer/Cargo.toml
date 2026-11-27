@@ -1,15 +1,15 @@
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-# The iOS signing helper: signs TwinDesk for iPhone and iPad with the user's own Apple ID and
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# The iOS signing helper: signs BeckScreen for iPhone and iPad with the user's own Apple ID and
 # installs it on a cabled, trusted device. See README.md here for exactly what it does and sends.
 [package]
-name = "twindesk-ios-signer"
+name = "beckscreen-ios-signer"
 version = "3.0.0"
 edition = "2024"
 license = "GPL-3.0"
 publish = false
 
 [features]
-# Off: the only thing this can sign is TwinDesk's own IPA, which it downloads itself from the
+# Off: the only thing this can sign is BeckScreen's own IPA, which it downloads itself from the
 # project's GitHub releases. On: it also signs an IPA at a path the app gives it.
 any-ipa = []
 

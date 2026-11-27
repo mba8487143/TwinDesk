@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Fast files (one-to-one): the bytes of an accepted file go over HTTPS on the session's port, as a
 // plain stream, instead of base64 file.chunk messages on the control socket. Nothing else changes:
 // file.offer / accept / end / done / cancel go as before, and the receiving side gets the bytes as
@@ -39,8 +39,8 @@ const P = require('./protocol.js');
 const awake = require('./awake.js');
 
 const T = P.T;
-const PATH = '/twindesk/fx/';
-const HEADER = 'x-twindesk-fx';
+const PATH = '/beckscreen/fx/';
+const HEADER = 'x-beckscreen-fx';
 const PARALLEL = 4; // files in flight at once
 const PARALLEL_SMALL = 16; // … while the next one is small (a folder of small files: round trips, not bytes)
 const SMALL_BYTES = 1024 * 1024;

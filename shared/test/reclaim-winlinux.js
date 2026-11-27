@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A paired Android coming back by itself after a long drop (shared/reclaim.js) on the Windows and
 // Linux hosts (#266), as on the Mac (shared/test/reclaim.js): the return is remembered, refused when
 // the computer is busy (never a takeover), and gone after Disconnect.

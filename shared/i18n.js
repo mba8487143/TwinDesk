@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // English source messages are keys; untranslated pages and platforms keep their English text.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -8,7 +8,7 @@
     module.exports = factory((locale) => cache[locale] || (FILES[locale] ? (cache[locale] = require(FILES[locale])) : null));
   } else {
     // A window loads English and the chosen language only (shared/lang/pick.js).
-    root.TwinDeskI18n = factory((locale) => (root.TwinDeskLanguages || {})[locale] || null);
+    root.BeckScreenI18n = factory((locale) => (root.BeckScreenLanguages || {})[locale] || null);
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (load) {
   'use strict';

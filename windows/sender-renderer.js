@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Hidden sender window: each `rtc2` session captures one monitor of this PC (phase
 // 11, optionally with its sound) or one app window and sends it to the Mac (we offer, the
 // Mac answers recvonly). Low-latency settings as mac/capture.js.
@@ -40,7 +40,7 @@ function withBitrate(sdp, mbps) {
   let inVideo = false;
   for (const l of lines) {
     if (l.startsWith('m=')) inVideo = l.startsWith('m=video');
-    const m = inVideo && window.TwinDeskScreenCodec.RTPMAP.exec(l);
+    const m = inVideo && window.BeckScreenScreenCodec.RTPMAP.exec(l);
     if (m) pts.add(m[1]);
   }
   return lines.map((l) => {
@@ -131,7 +131,7 @@ async function start(m) {
     if (audio) pc.addTransceiver(audio, { direction: 'sendonly', streams: [stream] });
     // H.265 when both have it (shared/screencodec.js), then H.264 High, Main, Baseline: better quality per
     // bit, in hardware. Everything else stays as a fallback.
-    tr.setCodecPreferences(window.TwinDeskScreenCodec.order(RTCRtpSender.getCapabilities('video').codecs, m.codec)); // the Encoder setting
+    tr.setCodecPreferences(window.BeckScreenScreenCodec.order(RTCRtpSender.getCapabilities('video').codecs, m.codec)); // the Encoder setting
     pc.onicecandidate = (e) => e.candidate && alive(me) && keep(me, e.candidate, 'our') && api.send({ t: T.RTC2_ICE, session: me.session, candidate: e.candidate.toJSON() });
     pc.onconnectionstatechange = () => alive(me) && report(me, pc.connectionState === 'connected' ? 'live' : pc.connectionState);
     pc.onicecandidateerror = (e) => alive(me) && api.log('ice candidate error ' + (e.address || '') + ':' + (e.port || '') + ' ' + e.errorCode + ' ' + (e.errorText || ''));
@@ -157,7 +157,7 @@ async function start(m) {
     if (!alive(me)) return;
     const kind = m.offer.kind === 'screen' && audio ? 'screen+audio' : m.offer.kind;
     // Playback › Steady: no "show it now" on the frames (shared/screencodec.js steady()).
-    const sdp = m.steady ? window.TwinDeskScreenCodec.steady(pc.localDescription.sdp) : pc.localDescription.sdp;
+    const sdp = m.steady ? window.BeckScreenScreenCodec.steady(pc.localDescription.sdp) : pc.localDescription.sdp;
     api.send({ ...m.offer, t: T.RTC2_OFFER, session: me.session, sdp, kind });
     report(me, 'connecting');
     me.statsTimer = setInterval(() => stats(me).catch(() => {}), 1000);
@@ -226,7 +226,7 @@ async function onAnswer(m) {
   if (!me || !me.pc || m.session !== me.session) return;
   try {
     await me.pc.setRemoteDescription({ type: 'answer', sdp: withOpus(withBitrate(m.sdp, me.mbps)) });
-    if (window.TwinDeskScreenCodec) console.log(`[sender] sending ${window.TwinDeskScreenCodec.negotiated(m.sdp) || 'no video'} (Encoder: ${me.codec || 'h264'})`);
+    if (window.BeckScreenScreenCodec) console.log(`[sender] sending ${window.BeckScreenScreenCodec.negotiated(m.sdp) || 'no video'} (Encoder: ${me.codec || 'h264'})`);
     if (!alive(me) || !me.pending) return;
     const pending = me.pending;
     me.pending = null;

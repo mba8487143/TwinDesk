@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume's chooser (shared/rezume.js pick): a document that may open more than one way asks how,
 // in a window in the middle of the screen with one large button per way: Preview (a copy, kept in
-// the cache until TwinDesk quits), Edit (the file itself, saved on the other device) and Window
+// the cache until BeckScreen quits), Edit (the file itself, saved on the other device) and Window
 // (the app's own window from there). Escape, the close button or clicking away answers null.
 'use strict';
 

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/phonephoto.js: Take a photo asks the phone's camera, the first picture that arrives is
 // copied and the camera closed; files before or after, not pictures, or after the wait, are left
 // alone; Back on the phone ends the wait; no phone, nothing asked.

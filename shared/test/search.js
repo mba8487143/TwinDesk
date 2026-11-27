@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Search (shared/search-index.js): finds features by what they do, the way the query goes counts,
 // every page it names is a page of that app, and the phones' generated copies are up to date.
 // Run with: node shared/test/search.js   (to fix those: node android/tools/gen-search.js; node ios/tools/gen-search.js)
@@ -38,10 +38,10 @@ for (const os of ['mac', 'windows', 'linux']) {
   const ids = deskIds(os);
   for (const e of S.forApp(os)) assert.ok(ids.has(e.id), `${os}: no page ${e.id} (${e.t})`);
 }
-const kt = fs.readFileSync(path.join(ROOT, 'android/app/src/main/java/com/twindesk/android/MainActivity.kt'), 'utf8');
+const kt = fs.readFileSync(path.join(ROOT, 'android/app/src/main/java/com/beckscreen/android/MainActivity.kt'), 'utf8');
 const tabs = new Set([...kt.matchAll(/^ {4}([A-Z][A-Za-z]+)\("/gm)].map((m) => m[1]));
 for (const e of S.forApp('android')) assert.ok(tabs.has(e.id), `android: no Tab ${e.id}`);
-const sw = fs.readFileSync(path.join(ROOT, 'ios/TwinDesk/UI/RootView.swift'), 'utf8');
+const sw = fs.readFileSync(path.join(ROOT, 'ios/BeckScreen/UI/RootView.swift'), 'utf8');
 const cases = new Set(sw.match(/enum Page[^{]*\{\s*case ([^\n]+)/)[1].split(',').map((x) => x.trim()));
 for (const e of S.forApp('ios')) assert.ok(cases.has(e.id), `ios: no Page .${e.id}`);
 

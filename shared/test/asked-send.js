@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Photos › Save / Files › Save with Accept files off (#239). The phone answers with an ordinary
 // file.offer drop:'send'. There is no id tying that offer to the save, so the first Send on the
 // authenticated socket that asked is the one allowed — not a check that the bytes are those
@@ -376,7 +376,7 @@ function sockHolder() {
 // The Mac mesh path the Save uses: a Hub, its Session, and the phone route. source is whatever
 // the link callback or the server message passed, not the route's current outbound socket.
 async function meshOverlap() {
-  process.env.TWINDESK_NO_FX2 = '1';
+  process.env.BECKSCREEN_NO_FX2 = '1';
   const { Hub } = require('../../mac/mesh/hub.js');
   const links = new EventEmitter();
   links.list = () => [];

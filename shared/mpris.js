@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Linux's media players (MPRIS) over the session D-Bus through gdbus (glib's, on every desktop), so
 // nothing needs playerctl, which many systems don't have (#242: the phone's Media page showed
 // "Nothing playing" on Ubuntu 26.04). playerctl is still used when gdbus isn't there.

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // PC-screen viewer: answers the PC's rtc2 offer (recvonly) and plays it at the lowest
 // latency (jitter buffer target 0, H.264 decoded by VideoToolbox); sends mouse input over the drawn
 // picture as in.* (normalized 0–1, semantics). Keys are sent by main.
@@ -168,7 +168,7 @@ async function onOffer(m) {
       tr.direction = 'recvonly';
       if (tr.receiver.track.kind !== 'video' || !RTCRtpReceiver.getCapabilities) continue;
       const codecs = RTCRtpReceiver.getCapabilities('video').codecs;
-      tr.setCodecPreferences(window.TwinDeskScreenCodec.order(codecs)); // H.265 when listed, then H.264 (shared/screencodec.js)
+      tr.setCodecPreferences(window.BeckScreenScreenCodec.order(codecs)); // H.265 when listed, then H.264 (shared/screencodec.js)
     }
     await my.setLocalDescription(await my.createAnswer());
     if (my !== pc) return;

@@ -4,13 +4,13 @@
 
 - **Nothing goes through a server.** Devices talk to each other directly: the local network,
   Bluetooth LE, Wi-Fi Direct or a phone's hotspot, a USB cable, or your own Tailscale tailnet. There
-  are no TwinDesk accounts, servers or relays, and no telemetry.
+  are no BeckScreen accounts, servers or relays, and no telemetry.
 - **The update check** asks GitHub's public releases for a newer version. Turn it off in General ›
   Updates.
-- **TwinDesk Web's notifications** are Web Push sent by your computer itself.
+- **BeckScreen Web's notifications** are Web Push sent by your computer itself.
 - **Voice typing** in Remote uses the phone's own speech recognizer, which may use its maker's
   servers.
-- **TwinDesk iPhone** (opt in) signs in to Apple with your Apple ID, and uses one "anisette" server
+- **BeckScreen iPhone** (opt in) signs in to Apple with your Apple ID, and uses one "anisette" server
   that Apple's sign-in needs. That server never gets your Apple ID or password.
 
 Your calls, texts, photos, camera and screen go from one of your devices to another and nowhere else.
@@ -34,7 +34,7 @@ Your calls, texts, photos, camera and screen go from one of your devices to anot
 - **The input lane** (UDP) uses AES-256-GCM with per-session keys and a replay window.
 - **Files** are encrypted by default. Files › Encrypt file transfers off sends file bytes without
   encryption on the local network, for speed, still checked and still behind a per-session token.
-- **Linux input access** goes to TwinDesk's helper alone, never to your account's `input` group.
+- **Linux input access** goes to BeckScreen's helper alone, never to your account's `input` group.
 
 The full model, its limits and how to report a vulnerability are in [SECURITY.md](../../SECURITY.md).
 The privacy policy is [PRIVACY.md](../../PRIVACY.md).

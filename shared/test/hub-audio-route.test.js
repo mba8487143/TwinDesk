@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // hub.audioRoute + setAudioSticky: three-device selection must not close an active sound target.
 // Run: node shared/test/hub-audio-route.test.js
 'use strict';

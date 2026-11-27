@@ -1,5 +1,5 @@
 #!/bin/sh
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 # Builds mac-helper with swiftc directly (SwiftPM's manifest API is broken in the installed
 # Command Line Tools). Pass x64 or arm64 to cross-build; without an argument, use the host.
 # Output: .build/release/macshare-helper, macshare-dockstub and macshare-calls
@@ -17,7 +17,7 @@ TARGET="$SWIFT_ARCH-apple-macos13.0"
 # The input lane (native/tdfast, docs/protocol.md), when cargo is there: libtdfast.a for this arch,
 # and the helpers built with -D TDFAST. Without cargo they build as before and Node keeps its own lane.
 TDFAST=""
-if [ -z "$TWINDESK_NO_TDFAST" ] && command -v cargo >/dev/null 2>&1; then
+if [ -z "$BECKSCREEN_NO_TDFAST" ] && command -v cargo >/dev/null 2>&1; then
   RUST_TARGET="$SWIFT_ARCH-apple-darwin"
   [ "$SWIFT_ARCH" = arm64 ] && RUST_TARGET=aarch64-apple-darwin
   rustup target add "$RUST_TARGET" >/dev/null 2>&1 || true
@@ -59,20 +59,20 @@ echo "built .build/release/macshare-iosusb"
 # What plays on this Mac, any app, with its artwork (shared/web/pcmedia.js): a library run inside
 # /usr/bin/perl, as macOS's MediaRemote answers only Apple's own processes.
 clang -O2 -fobjc-arc -dynamiclib -target "$TARGET" -framework Foundation -framework AppKit -framework ImageIO \
-  Sources/twindesk-nowplaying/nowplaying.m -o .build/release/libtwindesk-nowplaying.dylib
-echo "built .build/release/libtwindesk-nowplaying.dylib"
+  Sources/beckscreen-nowplaying/nowplaying.m -o .build/release/libbeckscreen-nowplaying.dylib
+echo "built .build/release/libbeckscreen-nowplaying.dylib"
 # The calls' sound over Bluetooth (mac/callaudio.js), its own process: only it loads IOBluetooth.
 swiftc -O -swift-version 5 -target "$TARGET" -framework IOBluetooth \
   -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker Sources/macshare-calls/Info.plist \
   Sources/macshare-calls/main.swift -o .build/release/macshare-calls
 echo "built .build/release/macshare-calls"
 # Camera › Virtual camera (mac/vcam.js): the Camera Extension and the tool that installs and feeds
-# it (packed into TwinDesk.app by mac/build-app.sh when it's signed for system extensions).
-swiftc -O -swift-version 5 -target "$TARGET" -framework CoreMediaIO -framework CoreMedia -framework CoreVideo -framework IOKit   Sources/twindesk-camera/main.swift -o .build/release/twindesk-camera
-echo "built .build/release/twindesk-camera"
-swiftc -O -swift-version 5 -target "$TARGET" -framework CoreMediaIO -framework CoreMedia -framework CoreVideo -framework SystemExtensions -framework VideoToolbox   Sources/twindesk-vcam/main.swift -o .build/release/twindesk-vcam
-echo "built .build/release/twindesk-vcam"
-# Share menu extension (packed into TwinDesk.app/Contents/PlugIns by mac/build-app.sh).
+# it (packed into BeckScreen.app by mac/build-app.sh when it's signed for system extensions).
+swiftc -O -swift-version 5 -target "$TARGET" -framework CoreMediaIO -framework CoreMedia -framework CoreVideo -framework IOKit   Sources/beckscreen-camera/main.swift -o .build/release/beckscreen-camera
+echo "built .build/release/beckscreen-camera"
+swiftc -O -swift-version 5 -target "$TARGET" -framework CoreMediaIO -framework CoreMedia -framework CoreVideo -framework SystemExtensions -framework VideoToolbox   Sources/beckscreen-vcam/main.swift -o .build/release/beckscreen-vcam
+echo "built .build/release/beckscreen-vcam"
+# Share menu extension (packed into BeckScreen.app/Contents/PlugIns by mac/build-app.sh).
 swiftc -O -swift-version 5 -target "$TARGET" -application-extension -parse-as-library \
   -module-name MacShareShare -framework AppKit -Xlinker -e -Xlinker _NSExtensionMain \
   Sources/macshare-share/ShareViewController.swift -o .build/release/macshare-share

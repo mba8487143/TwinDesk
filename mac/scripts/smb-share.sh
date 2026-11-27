@@ -1,9 +1,9 @@
 #!/bin/sh
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-# Share one folder with the paired PC over SMB. Run as root (TwinDesk starts it through
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# Share one folder with the paired PC over SMB. Run as root (BeckScreen starts it through
 # the macOS administrator prompt). Usage: smb-share.sh <folder> <password-file>
 # Creates a hidden, login-less account "macshare" with SMB (NT) password hashes, gives it
-# read/write on the folder with an ACL, shares the folder as "TwinDesk" over SMB only (no guest),
+# read/write on the folder with an ACL, shares the folder as "BeckScreen" over SMB only (no guest),
 # and turns the SMB server on. The password file is read and deleted.
 # A step that fails (chmod +a on a privacy-protected folder such as ~/Documents, for one) undoes
 # what this run added, and only that: an account or ACL entry that was already there stays (#34).

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Quiet links (docs/protocol.md "Quiet links", #143): a session that nothing uses stops pinging every
 // second, so a phone's radio and CPU (and a laptop's) can sleep. Each end says `idle {on}` for its own
 // side whenever that changes; a socket goes quiet only while BOTH ends say idle, so an older app (that

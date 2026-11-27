@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Overview of an Android phone (Mac, PC and Linux), in Overview's place while one is connected; its
 // tile at the top of the sidebar opens it too.
 //   Its picture, battery and link; Show screen, Ring, Lock, Wi-Fi Direct, hotspot, Disconnect; its
@@ -84,7 +84,7 @@
         if (!on) return;
         const p = UI.peer(s);
         const info = ph.info || {};
-        const ctl = ph.ctl || null; // what the phone can do (deviceDo), null: an older TwinDesk
+        const ctl = ph.ctl || null; // what the phone can do (deviceDo), null: an older BeckScreen
         const can = (k) => !!(ctl && ctl.can && ctl.can[k]);
         const ov = (s.ui && s.ui.overview) || {}; // General › Overview: what's left out
 
@@ -116,7 +116,7 @@
           [t('Control'), control],
           [t('Signal'), pi.signal],
           [t('Link'), via],
-          ['TwinDesk', D.version(ctl)],
+          ['BeckScreen', D.version(ctl)],
         ]);
 
         media.update(s, ov);

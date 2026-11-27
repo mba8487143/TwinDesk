@@ -1,11 +1,11 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// Which TwinDesk the other device runs. Each side puts {v: its version, f: [feature ids]} in its
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// Which BeckScreen the other device runs. Each side puts {v: its version, f: [feature ids]} in its
 // dev.state (shared/devctl.js) as `app`; one that says nothing is older than this (2.5). Overview
 // shows the other side's version (red when it's older), and the app tells once per session when the
 // other side lacks something this one has.
 'use strict';
 
-// Features that need TwinDesk on both sides, by the id each side lists. Labels are shown as is
+// Features that need BeckScreen on both sides, by the id each side lists. Labels are shown as is
 // (translated by the window or the notification).
 const FEATURES = {
   lane: 'Faster mouse and keyboard',
@@ -16,7 +16,7 @@ const FEATURES = {
 
 // What this app has (the computers: all of them, H.265 unless switched off).
 function mine() {
-  return Object.keys(FEATURES).filter((k) => k !== 'h265' || !process.env.TWINDESK_NO_H265);
+  return Object.keys(FEATURES).filter((k) => k !== 'h265' || !process.env.BECKSCREEN_NO_H265);
 }
 
 // 2.5.0-beta.1 < 2.5.0 < 2.5.1. Anything unparsable sorts first.

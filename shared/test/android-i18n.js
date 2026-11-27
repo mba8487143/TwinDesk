@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Android app's translations (android/app/src/main/java/.../I18n.kt): every English text the app
 // passes to tr() — in Kotlin, in the WebView pages' t() and their data-i18n/aria-label — has its
 // translation in every assets/i18n/<language>.json (zh-CN, ru, tr, pt-BR), with the same {placeholders},
@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const APP = path.join(__dirname, '../../android/app/src/main');
-const KT = path.join(APP, 'java/com/twindesk/android');
+const KT = path.join(APP, 'java/com/beckscreen/android');
 const WEB = path.join(APP, 'assets/web');
 
 // Texts tr() gets from a variable: the pages' titles (MainActivity's Tab), the link's name
@@ -40,7 +40,7 @@ function kotlinString(src, i) {
 function keys() {
   const found = new Set(DYNAMIC);
   // The main code and each flavor's own (src/shizuku: the full build's Shizuku).
-  const dirs = [KT, ...fs.readdirSync(path.join(APP, '..')).filter((d) => d !== 'main').map((d) => path.join(APP, '..', d, 'java/com/twindesk/android'))].filter((d) => fs.existsSync(d));
+  const dirs = [KT, ...fs.readdirSync(path.join(APP, '..')).filter((d) => d !== 'main').map((d) => path.join(APP, '..', d, 'java/com/beckscreen/android'))].filter((d) => fs.existsSync(d));
   for (const [dir, f] of dirs.flatMap((d) => fs.readdirSync(d).filter((n) => n.endsWith('.kt')).map((n) => [d, n]))) {
     const src = fs.readFileSync(path.join(dir, f), 'utf8');
     for (const m of src.matchAll(/\btr\(\s*"/g)) {

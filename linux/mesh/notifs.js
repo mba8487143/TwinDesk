@@ -1,10 +1,10 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Notifications across every connected device (docs/mesh.md, one pool; windows/mesh/notifs.js with
 // ../notifs.js's way of reading them): this computer's notifications go to every device that accepts
 // them (`notif.policy`); we read them off the session bus (`dbus-monitor` on
 // org.freedesktop.Notifications.Notify, which every desktop's notification daemon serves), only while
 // something would be sent. Notifications from the other devices show here as desktop notifications
-// from TwinDesk (libnotify).
+// from BeckScreen (libnotify).
 const electron = require('electron');
 const path = require('path');
 const { EventEmitter } = require('events');
@@ -55,7 +55,7 @@ class Notifs extends EventEmitter {
     this.selfName = opts.selfName;
     this.Notification = opts.Notification || electronNotification;
     this.spawn = opts.spawn || spawn;
-    this.iconsIn = electron.nativeImage ? new IconsIn(electron.nativeImage, path.join(__dirname, '..', 'assets', 'sidebar-icon@2x.png')) : null; // TwinDesk's for apps without one
+    this.iconsIn = electron.nativeImage ? new IconsIn(electron.nativeImage, path.join(__dirname, '..', 'assets', 'sidebar-icon@2x.png')) : null; // BeckScreen's for apps without one
     this.pool = new Pool({ name: 'notif', selfId: this.mesh.selfId, peers: () => notifPeers(this.mesh) });
     this.readable = null; // dbus-monitor could start
     this.apps = new Map(); // app → {app, appName, at} seen here
@@ -115,7 +115,7 @@ class Notifs extends EventEmitter {
   }
 
   _sendPolicy(id) {
-    this.bus.send(id, { t: T.NOTIF_POLICY, accept: !!this.cfg.receive, rich: require('../../shared/notifpop.js').popupOn(this.cfg) }); // rich: pictures and live progress, only for TwinDesk's pop-ups
+    this.bus.send(id, { t: T.NOTIF_POLICY, accept: !!this.cfg.receive, rich: require('../../shared/notifpop.js').popupOn(this.cfg) }); // rich: pictures and live progress, only for BeckScreen's pop-ups
   }
 
   applySettings() {
@@ -156,7 +156,7 @@ class Notifs extends EventEmitter {
     if (this.mon) return;
     let proc;
     try {
-      // Tied to our stdin: if TwinDesk dies without quitting, the pipe closes and dbus-monitor goes
+      // Tied to our stdin: if BeckScreen dies without quitting, the pipe closes and dbus-monitor goes
       // too (it would keep sockets it inherited from Electron open).
       proc = this.spawn('sh', ['-c', 'command -v dbus-monitor >/dev/null || exit 127; dbus-monitor --session "$1" & p=$!; cat >/dev/null; kill $p',
         'sh', "type='method_call',interface='org.freedesktop.Notifications',member='Notify'"], { stdio: ['pipe', 'pipe', 'pipe'] });
@@ -207,11 +207,11 @@ class Notifs extends EventEmitter {
     }
     const arg = (a) => (a && a.startsWith('string "') ? a.slice(8).replace(/"$/, '') : '');
     const appName = arg(args[0]);
-    if (!appName || /^(TwinDesk|Electron|macshare)/i.test(appName)) return; // ours (from another device)
+    if (!appName || /^(BeckScreen|Electron|macshare)/i.test(appName)) return; // ours (from another device)
     this._local({ id: String(Date.now()), app: appName, appName, title: arg(args[3]), body: arg(args[4]), at: Date.now() });
   }
 
-  // TwinDesk Web's devices that show this computer's notifications (shared/web/webhub.js notifSource).
+  // BeckScreen Web's devices that show this computer's notifications (shared/web/webhub.js notifSource).
   want(on) {
     if (!!on === !!this.webWant) return;
     this.webWant = !!on;
@@ -226,7 +226,7 @@ class Notifs extends EventEmitter {
     const now = Date.now();
     this.echoes = this.echoes.filter((e) => e.until > now);
     if (this.echoes.some((e) => e.title === str(ev.title, 200) && str(ev.body).includes(e.body))) return;
-    if (isOwn(app, ev.appName)) return; // TwinDesk's own notifications are never forwarded
+    if (isOwn(app, ev.appName)) return; // BeckScreen's own notifications are never forwarded
     if (this.guard.repeat('out', app, ev.title, ev.body)) return;
     this.apps.set(app, { app, appName: str(ev.appName, 100) || app, at: Date.now() });
     if (this.apps.size > 60) this.apps.delete(this.apps.keys().next().value);
@@ -256,7 +256,7 @@ class Notifs extends EventEmitter {
     const item = this.remember(m, { from, origin: r.msg.o || from, on: origin, direct: !r.msg.o || r.msg.o === from });
     const title = item.title;
     const body = str(m.body);
-    // TwinDesk's window (Reply, buttons, picture, progress), the system's, or none (quiet).
+    // BeckScreen's window (Reply, buttons, picture, progress), the system's, or none (quiet).
     const how = present(this, item, m, { from: origin, code: require('../../shared/otp.js').otpOf([title, body].join(' ')), icon: m.icon || (this.historyIcons && this.historyIcons.get(item.app)) });
     if (how !== 'native') {
       if (how === 'popup') this.shown++;

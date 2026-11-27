@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Fast files in Multi-device (session.js, server.js, link.js, peer.js): each session its own token
 // (hello fx: 1, welcome fx), the bytes over HTTPS both ways on real loopback nodes, and a request with
 // another session's token or none goes nowhere.
 'use strict';
-process.env.TWINDESK_NO_FX2 = '1'; // the fx way (v1) here; fastfiles2.test.js has the files engine
+process.env.BECKSCREEN_NO_FX2 = '1'; // the fx way (v1) here; fastfiles2.test.js has the files engine
 
 const assert = require('assert');
 const fs = require('fs');
@@ -81,13 +81,13 @@ test('a request with a wrong token, or none, is not served', async () => {
     await pair(B, A);
     await waitFor(() => linked(A, B), 'A and B linked');
     const status = (headers, method = 'GET') => new Promise((resolve, reject) => {
-      const req = https.request({ host: '127.0.0.1', port: A.port, path: '/twindesk/fx/x', method, headers, rejectUnauthorized: false }, (res) => { res.resume(); resolve(res.statusCode); });
+      const req = https.request({ host: '127.0.0.1', port: A.port, path: '/beckscreen/fx/x', method, headers, rejectUnauthorized: false }, (res) => { res.resume(); resolve(res.statusCode); });
       req.on('error', reject);
       req.end();
     });
     assert.strictEqual(await status({}), 404);
-    assert.strictEqual(await status({ 'x-twindesk-fx': P.randomHex(16) }), 404);
-    assert.strictEqual(await status({ 'x-twindesk-fx': A.hub.sessions.get(B.id).ctx.fx }, 'POST'), 405); // the session's: it answers itself
+    assert.strictEqual(await status({ 'x-beckscreen-fx': P.randomHex(16) }), 404);
+    assert.strictEqual(await status({ 'x-beckscreen-fx': A.hub.sessions.get(B.id).ctx.fx }, 'POST'), 405); // the session's: it answers itself
   } finally {
     close(A, B);
   }

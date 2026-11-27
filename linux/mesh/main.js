@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Main process (Linux) with Multi-device on (docs/multi-device.md): ../main.js starts this file instead
 // of its own code when multi.json says so. ../main.js over the mesh (hub.js) instead of one peer, as
 // windows/mesh/main.js is to windows/main.js; computers connect over the network only (no Bluetooth
@@ -85,8 +85,8 @@ if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   Menu.setApplicationMenu(null); // its accelerators would steal keys meant for the other computer
-  // Starting TwinDesk again shows the window (no tray on some desktops); a Mac app's launcher starts
-  // "twindesk --mac-app=<id>": open that app instead; the file managers' Send to, --send-files.
+  // Starting BeckScreen again shows the window (no tray on some desktops); a Mac app's launcher starts
+  // "beckscreen --mac-app=<id>": open that app instead; the file managers' Send to, --send-files.
   app.on('second-instance', (_e, argv) => {
     if (sendTo && sendTo.handle(argv)) return;
     if (!openMacAppArg(argv)) showMain();
@@ -111,8 +111,8 @@ let chats = null; // Messages' chat apps from a phone, kept per phone (shared/ch
 let settings = null;
 let awake = null; // shared/keepawake.js
 let device = null;
-let drive = null; // File Sharing › TwinDesk Drive (shared/drive-host.js createMesh), only once it's on
-let web = null; // TwinDesk Web (../web.js), beside the mesh as in the one-to-one app
+let drive = null; // File Sharing › BeckScreen Drive (shared/drive-host.js createMesh), only once it's on
+let web = null; // BeckScreen Web (../web.js), beside the mesh as in the one-to-one app
 let screen = null;
 let clip = null;
 let helper = null;
@@ -148,7 +148,7 @@ let wired = null; // wired.js, with the phone
 let hostServer = null; // server.js, once the certificate exists
 let phoneRemote = null; // each phone's Remote page: touchpad, keyboard and gamepad here (shared/perphone.js phoneRemote)
 let deck = null; // the Deck (shared/deck.js): each phone's (and web device's) buttons run here
-let iosSign = null; // shared/iossign.js: TwinDesk iPhone, one iPhone at a time, as in the one-to-one app (shared/perphone.js anyPhone)
+let iosSign = null; // shared/iossign.js: BeckScreen iPhone, one iPhone at a time, as in the one-to-one app (shared/perphone.js anyPhone)
 let modulesAtStart = []; // General › Modules: the ones off at start aren't loaded (fixed for this run)
 let nowPlaying = null; // what plays on each phone, for the Overview's media controls (shared/perphone.js)
 let btAudio = null; // the phone's sound here over Bluetooth (shared/btaudio.js), for the first phone
@@ -228,11 +228,11 @@ function start() {
   } });
   devctl.on('change', pushState);
   app.on('browser-window-focus', () => devctl && devctl.look()); // back on screen: a fresh state of the other side now
-  // The selected device runs an older TwinDesk (shared/appinfo.js): say so once.
+  // The selected device runs an older BeckScreen (shared/appinfo.js): say so once.
   devctl.on('outdated', (o) => {
     const { FEATURES } = require('../../shared/appinfo.js');
-    const title = o.version ? t('{name} has an older TwinDesk ({version})', { name: o.name || t('The other device'), version: o.version })
-      : t('{name} has an older TwinDesk', { name: o.name || t('The other device') });
+    const title = o.version ? t('{name} has an older BeckScreen ({version})', { name: o.name || t('The other device'), version: o.version })
+      : t('{name} has an older BeckScreen', { name: o.name || t('The other device') });
     const body = o.missing.length ? t('Update it there for: {features}', { features: o.missing.map((k) => t(FEATURES[k])).join(', ') })
       : t('Update it there: some features need the same version on both');
     try { new Notification({ title, body }).show(); } catch {}
@@ -417,7 +417,7 @@ function start() {
     },
   });
   updates.start();
-  // TwinDesk Web (../web.js): the same server and pairings as the one-to-one app (one userData).
+  // BeckScreen Web (../web.js): the same server and pairings as the one-to-one app (one userData).
   web = require('../web').setupWeb({ deck: (bus) => (loadDeck() ? deck.web(bus) : null), settings: () => settings, save: saveSettings, pushState, t, device: () => device, helper, smb, notifs, fileClip,
     kvm: () => kvm, devctl: () => devctl });
   historyKeeper = new (require('../../shared/histkeeper.js').HistoryKeeper)({ dir: app.getPath('userData'), clip, notifs, changed: pushState });
@@ -550,9 +550,9 @@ function startPhone(server, pairing) {
     wanted: () => !!(settings.remote.allow || settings.kvm.keyboard),
     phones: () => phone,
   });
-  // TwinDesk iPhone (shared/iossign.js): TwinDesk for iPhone signed with the person's Apple ID, for
+  // BeckScreen iPhone (shared/iossign.js): BeckScreen for iPhone signed with the person's Apple ID, for
   // whichever iPhone connected or spoke last. Off in General › Modules: not loaded.
-  const anyPhone = require('../../shared/perphone.js').anyPhone({ want: (c) => c.os === P.OS.IOS }); // TwinDesk iPhone: one iPhone at a time
+  const anyPhone = require('../../shared/perphone.js').anyPhone({ want: (c) => c.os === P.OS.IOS }); // BeckScreen iPhone: one iPhone at a time
   if (!modulesAtStart.includes('iossign')) iosSign = require('../../shared/iossign-host.js').create({
     app, safeStorage: require('electron').safeStorage, link: anyPhone.link,
     near: { list: () => (bleHost ? bleHost.list() : []), invite: (devId) => bleHost && bleHost.invite(devId) }, // iPhones linked over Bluetooth
@@ -834,7 +834,7 @@ const iosSessions = () => (hub ? hub.sessions.list().filter((s) => s.connected &
 const iosNow = () => iosSessions().length > 0;
 
 // An iPhone or iPad linked over Bluetooth but not in a session (it links only to computers it's
-// paired with): invited now and then, which wakes TwinDesk there to come back (its Ble.swift).
+// paired with): invited now and then, which wakes BeckScreen there to come back (its Ble.swift).
 let iosInvitedAt = 0;
 function inviteIos() {
   if (!bleHost || bleOff || Date.now() - iosInvitedAt < 20000) return;
@@ -1011,7 +1011,7 @@ function fillNames(t) {
 const fillAll = (o) => (typeof o === 'string' ? fillNames(o) : Array.isArray(o) ? o.map(fillAll)
   : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, fillAll(v)])) : o);
 
-// File Sharing › TwinDesk Drive (docs/drive.md): one engine, synced with every connected computer.
+// File Sharing › BeckScreen Drive (docs/drive.md): one engine, synced with every connected computer.
 // Nothing of it loads until it's on.
 function loadDrive() {
   if (drive) return drive;
@@ -1094,7 +1094,7 @@ function qrPairView() {
   const addrs = ownAddresses().filter((a) => isIPv4(a)).slice(0, 4);
   if (!port || !addrs.length) return { url: '', why: !addrs.length ? 'No network' : 'Starting…' };
   const q = new URLSearchParams({ id: device.id, n: device.name, a: addrs.join(','), p: String(port), k: qrPair.nonce });
-  return { url: 'twindesk://pair?' + q.toString(), until: qrPair.until };
+  return { url: 'beckscreen://pair?' + q.toString(), until: qrPair.until };
 }
 const qrKnows = (nonce) => !!qrPair && typeof nonce === 'string' && nonce === qrPair.nonce && Date.now() < qrPair.until;
 // Connection › Wireless debugging › Pair with a QR code (shared/adbqr.js), for the active phone: on while shown.
@@ -1152,7 +1152,7 @@ function buildState() {
     keys: settings.keys,
     monitor: settings.monitor,
     clipboard: { ...settings.clipboard, ...clip.view },
-    web: web ? web.view() : { cfg: { ...settings.web }, devices: [] }, // TwinDesk Web
+    web: web ? web.view() : { cfg: { ...settings.web }, devices: [] }, // BeckScreen Web
     ui: settings.ui,
     look: Look.view(settings.ui, null), // Linux has no system accent colour to read
     app: settings.app,
@@ -1175,7 +1175,7 @@ function buildState() {
     adbQr: adbQrState, // wireless debugging's pairing QR code (shared/ui-adbqr.js)
     history: historyKeeper ? historyKeeper.view() : null,
     modules: require('../../shared/modules.js').view(settings.modules, modulesAtStart), // General › Modules
-    iosSign: iosSign ? iosSign.view : null, // TwinDesk iPhone
+    iosSign: iosSign ? iosSign.view : null, // BeckScreen iPhone
     deck: deck ? deck.view() : null, // the Deck page: shown while a device has a Deck
     remote: (phoneRemote && phoneRemote.view) || REMOTE_OFF, // Remote tab: the active phone's
     rezume: { ...(rezume ? rezume.view : { ...settings.rezume, connected: false }), mesh: rzSolo ? rzSolo.blocked() : '', meshWith: rzSolo ? rzSolo.view() : null }, // ReZume tab; mesh: why not (pick a device), and the picker
@@ -1187,7 +1187,7 @@ function buildState() {
     phone: phone ? { ...phone.view, settings: settings.phone, ...meshPhoneCtl() } : null,
     peerCtl: devctl && !selectedIsPhone() ? devctl.view : null, // a computer's controls on Overview
     mount: { ...(phoneDrive ? phoneDrive.view : {}), on: settings.mount.on },
-    drive: drive ? drive.view() : { on: false, folder: settings.drive.folder || path.join(os.homedir(), 'TwinDesk Drive'), custom: !!settings.drive.folder }, // File Sharing › TwinDesk Drive
+    drive: drive ? drive.view() : { on: false, folder: settings.drive.folder || path.join(os.homedir(), 'BeckScreen Drive'), custom: !!settings.drive.folder }, // File Sharing › BeckScreen Drive
     // Calls, Messages and Photos: the settings alone until the hub is loaded (setupHub).
     hub: phoneHub ? phoneHub.view : { ...settings.hub, connected: false },
     net: { ...(net ? net.view : {}), ...hotspotView(), side: wifi ? wifi.side : null, location: false, ble: settings.net.ble, blePc: false, bleWifiOff: settings.net.bleWifiOff, bleOff, radio: bleHost ? bleHost.radio : bleGuest ? bleGuest.state : 'off', transport: link.current ? link.current.transport : '', lan: lanType(link.current && link.current.address), tailscale: settings.net.tailscale !== false, tailnet: require('../../shared/tailnet.js').mine(), bleInput: settings.net.bleInput === true },
@@ -1237,7 +1237,7 @@ async function fixFirewall() {
 async function fixInput() {
   try {
     await system.fixInput();
-    inputNote = 'Done. Only the TwinDesk helper can read and control the mouse and keyboard.';
+    inputNote = 'Done. Only the BeckScreen helper can read and control the mouse and keyboard.';
   } catch (e) {
     inputNote = 'Not fixed: ' + e.message;
   }
@@ -1298,7 +1298,7 @@ function createMainWindow() {
     y: b.y,
     minWidth: 720,
     minHeight: 480,
-    title: 'TwinDesk',
+    title: 'BeckScreen',
     icon: path.join(__dirname, '..', 'assets', 'icon.png'),
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#2b2b2e' : '#e9e9ee',
     show: false,
@@ -1331,7 +1331,7 @@ function createMainWindow() {
   });
 }
 
-// A new language restarts TwinDesk: every window then loads English and that language only
+// A new language restarts BeckScreen: every window then loads English and that language only
 // (shared/lang/pick.js), not every catalog. Settings are already saved (synchronously).
 function changeLanguage() {
   app.relaunch({ args: process.argv.slice(1).filter((a) => a !== '--hidden') }); // the window shows
@@ -1369,10 +1369,10 @@ function createTray() {
     img.addRepresentation({ scaleFactor: 2, buffer: nativeImage.createFromPath(path.join(__dirname, '..', 'assets', 'tray@2x.png')).toPNG() });
     tray = new Tray(img);
   } catch (e) {
-    console.error('[tray]', e.message); // no tray on this desktop: start TwinDesk again to show the window
+    console.error('[tray]', e.message); // no tray on this desktop: start BeckScreen again to show the window
     return;
   }
-  tray.setToolTip('TwinDesk');
+  tray.setToolTip('BeckScreen');
   tray.on('click', showMain);
   updateTray(buildState());
 }
@@ -1385,7 +1385,7 @@ let trayKey = '';
 let trayTip = '';
 function updateTray(s) {
   if (!tray) return;
-  const tip = 'TwinDesk: ' + statusLine(s);
+  const tip = 'BeckScreen: ' + statusLine(s);
   if (tip !== trayTip) { trayTip = tip; tray.setToolTip(tip); }
   const connected = s.link.state === 'connected';
   const name = connected && s.peer ? s.peer.name : '';
@@ -1441,7 +1441,7 @@ function updateTray(s) {
     } })),
     byAddress: () => goTab('connection'),
     lookAgain: () => discovery.probe(),
-    update: s.updates && s.updates.available ? { label: t('Download TwinDesk {version}…', { version: s.updates.latest }), click: showUpdateWindow } : null,
+    update: s.updates && s.updates.available ? { label: t('Download BeckScreen {version}…', { version: s.updates.latest }), click: showUpdateWindow } : null,
     open: showMain,
     log: () => require('../../shared/applog.js').open(),
     quit: () => app.quit(),
@@ -1520,7 +1520,7 @@ function loadReZumeNow() {
     detect: () => act.detect(),
     appIcon: (a) => act.appIcon(a),
     open: { url: (u) => shell.openExternal(u), file: (f) => shell.openPath(f), phoneApp: (pkg, n) => { const u = solo(); if (u) u.views.openApp(pkg, n || (u.phone.apps.find((a) => a.id === pkg) || {}).name); } },
-    cacheDir: path.join(app.getPath('temp'), 'TwinDesk ReZume'),
+    cacheDir: path.join(app.getPath('temp'), 'BeckScreen ReZume'),
     pick: (o, ways) => require('../../shared/rzpick.js').pick(o, ways, { peer: name(), language: i18n.locale }),
     adb: () => { const u = solo(); return phoneAdb(u && u.bridge); },
     phoneApps: () => { const u = solo(); return (u && u.phone.apps) || []; },

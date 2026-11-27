@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // About tab (same cards on all three apps): the app icon and version, update checks, the
 // maker, this computer, the app's build and the licence. Facts come from shared/about.js.
 'use strict';
@@ -30,23 +30,23 @@ UI.tab({
       });
       return card;
     };
-    const nameEl = el('div', { class: 'about-name', text: 'TwinDesk', attrs: { 'data-literal': '' } });
+    const nameEl = el('div', { class: 'about-name', text: 'BeckScreen', attrs: { 'data-literal': '' } });
     const verEl = el('div', { class: 'about-ver', attrs: { 'data-literal': '' } });
     const hero = el('div', { class: 'card about-hero keep-on' }, [
-      el('div', { class: 'about-icon', attrs: { role: 'img', 'aria-label': t('TwinDesk icon') } }),
+      el('div', { class: 'about-icon', attrs: { role: 'img', 'aria-label': t('BeckScreen icon') } }),
       nameEl,
       verEl,
       el('div', { class: 'about-tag', text: t('All your computers and phones as one desk') }),
     ]);
 
-    // Updates: new releases of TwinDesk on GitHub.
+    // Updates: new releases of BeckScreen on GitHub.
     const updStatus = el('span', { class: 'value', attrs: { 'data-literal': '' } });
     const updCheck = UI.button(t('Check now'), () => api.checkUpdates(), 'small');
     const updNotes = UI.button(t('What’s New'), () => window.UpdaterModal && window.UpdaterModal.show(), 'small');
     const updUnskip = UI.button(t('Don’t skip'), () => api.unskipUpdate && api.unskipUpdate(), 'small');
     const updGet = UI.button(t('Download'), () => api.openUpdate(), 'small primary'); // Install now where this copy updates in place
     const updWeb = UI.button(t('Download'), () => api.openLink('releases'), 'small'); // the release on GitHub, beside Install now
-    const updRow = UI.row('TwinDesk', '', [updStatus, updNotes, updUnskip, updGet, updWeb, updCheck], { literal: true });
+    const updRow = UI.row('BeckScreen', '', [updStatus, updNotes, updUnskip, updGet, updWeb, updCheck], { literal: true });
     const updAuto = UI.switch((v) => api.setUpdates({ auto: v }), { label: t('Check for updates automatically') });
     // Install updates by themselves (shared/selfupdate.js), where this copy can update in place.
     const updInstall = UI.switch((v) => api.setUpdates({ install: v }), { label: t('Install updates automatically') });
@@ -63,7 +63,7 @@ UI.tab({
         UI.row('Inuka Asith', 'inukaasith.vercel.app', [link(t('Portfolio'), 'portfolio')]),
         UI.row(t('Source code'), 'github.com/InukaAsith/TwinDesk', [link('GitHub', 'github')]),
         UI.row(t('All releases'), t('Downloads for macOS, Windows and Linux'), [link(t('Releases'), 'releases')]),
-        UI.row(t('Log files'), t('What TwinDesk did and any crash, to attach to a bug report'), [link(t('Open log folder'), 'logs')]),
+        UI.row(t('Log files'), t('What BeckScreen did and any crash, to attach to a bug report'), [link(t('Open log folder'), 'logs')]),
       ], { cls: 'keep-on' }),
       pc,
       build,
@@ -76,7 +76,7 @@ UI.tab({
 
     return (s) => {
       const a = s.about || { app: {}, pc: {} };
-      nameEl.textContent = a.app.name || 'TwinDesk';
+      nameEl.textContent = a.app.name || 'BeckScreen';
       verEl.textContent = t('Version {version}', { version: a.app.version || s.version || '' });
       thanksRow.setHint(a.app.thanks || '');
       thanksRow.hidden = !a.app.thanks;

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The files engine starts on demand (shared/fx2.js), and its port goes in the host's welcome: each
 // server.js (Mac, Windows, Linux) waits for it when it isn't up yet, sends no wait at all when it
 // is, gives up on a socket that went meanwhile, and still welcomes (the fx way) when it can't start.

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume's chooser (rzpick.js): "How would you like to open …?" with one large button per way,
 // side by side. Keys: 1, 2, 3 pick; arrows move; Enter picks; Escape cancels.
 'use strict';

@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Portable (installer/build.js portable): one .exe, run without installing. electron-builder's
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Portable (installer/build.js portable): one .exe, run without installing. electron-builder's
 // portable launcher unpacks the app to a temporary folder each run and says where it came from
 // (PORTABLE_EXECUTABLE_FILE). What differs from the installed app:
 //
@@ -9,18 +9,18 @@
 //             administrator instead (ps.js). Full does those too, without a prompt.
 //   never     what would install something on this PC: the virtual display, virtual camera and
 //             gamepad drivers, OpenSSH Server, the calls' sound package and Full KVM (not in this
-//             build). Even as administrator, these need the installed TwinDesk.
+//             build). Even as administrator, these need the installed BeckScreen.
 //   launcher  the login item and shortcuts start the portable .exe, not the unpacked copy.
 //   updates   a new version is shown and downloaded by the browser; nothing installs itself.
 // Settings stay in %APPDATA%\MacShare, as the installed app's (the same PC, the same pairings).
-// TWINDESK_PORTABLE=1 makes a dev checkout behave as the portable build.
+// BECKSCREEN_PORTABLE=1 makes a dev checkout behave as the portable build.
 'use strict';
 
 const path = require('path');
 const { spawnSync } = require('child_process');
 
 const EXE = process.env.PORTABLE_EXECUTABLE_FILE || '';
-const ON = !!EXE || process.env.TWINDESK_PORTABLE === '1';
+const ON = !!EXE || process.env.BECKSCREEN_PORTABLE === '1';
 
 // Scripts that install something: never in the portable build.
 const INSTALLS = new Set(['vdd-install', 'vcam-install', 'vigem-install', 'sshd-setup']);
@@ -44,8 +44,8 @@ const level = () => (isAdmin() ? 'full' : 'limited');
 // An elevated script (ps.js scriptElevated): null when it may run, else why not.
 function refuse(name) {
   if (!ON) return null;
-  if (INSTALLS.has(name)) return 'Not in TwinDesk Portable: this installs a part of TwinDesk on the PC. Use the installed TwinDesk for it.';
-  if (!isAdmin()) return 'TwinDesk Portable is running without administrator rights. Run it as administrator for this.';
+  if (INSTALLS.has(name)) return 'Not in BeckScreen Portable: this installs a part of BeckScreen on the PC. Use the installed BeckScreen for it.';
+  if (!isAdmin()) return 'BeckScreen Portable is running without administrator rights. Run it as administrator for this.';
   return null;
 }
 

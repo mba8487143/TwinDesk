@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Driven (armReturn on): the first input from this computer's own mouse or touchpad takes it back
 // (`local`): main sends the input home, so the driver gets its own pointer again where it left and
 // the two pointers stay apart. Both backends (capture.c on X11, wl.c on Wayland) feed it their

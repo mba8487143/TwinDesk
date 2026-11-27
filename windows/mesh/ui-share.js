@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Display › PC → Mac: this PC's screen in a window on the Mac, controlled from there.
 // Mirror shows an existing monitor; Extend adds an extra (virtual) screen (vdd.js).
 'use strict';
@@ -71,7 +71,7 @@ UI.tab({
 
     const installBtn = UI.button(t('Install'), () => api.installVdd(), 'small primary');
     const removeBtn = UI.button(t('Remove'), () => api.removeVdd(), 'small');
-    const driver = UI.row(t('TwinDesk virtual display'), '', [installBtn, removeBtn]); // Extend's screen, from the Virtual Display Driver (vdd.js)
+    const driver = UI.row(t('BeckScreen virtual display'), '', [installBtn, removeBtn]); // Extend's screen, from the Virtual Display Driver (vdd.js)
     const note = UI.note('bad', '', { literal: true });
     // No driver: Extend is greyed out; say why, with Install right there.
     const missingBtn = UI.button(t('Install'), () => api.installVdd(), 'small primary');
@@ -163,7 +163,7 @@ UI.tab({
       details.set({
         Status: (!on ? t('Off') : p.busy ? t('Starting the extra screen…') : p.status === 'live' ? t('On {device}', { device: who })
           : !connected ? t('Waiting for {device}', { device: who }) : !p.mac.accept ? t('Ready, starts when {device} opens it', { device: who }) : t('Connecting…')) + (p.error ? ': ' + t(p.error) : ''),
-        Display: !on ? '' : p.mode === 'extend' ? t('TwinDesk virtual display, {width} × {height}', { width: p.extendPx[0], height: p.extendPx[1] }) : mon ? UI.monitorLabel(mon.label) : '',
+        Display: !on ? '' : p.mode === 'extend' ? t('BeckScreen virtual display, {width} × {height}', { width: p.extendPx[0], height: p.extendPx[1] }) : mon ? UI.monitorLabel(mon.label) : '',
         Picture: st ? `${st.width} × ${st.height}, ${st.fps} fps` : '',
         Speed: st ? (st.targetMbps ? t('{mbps} Mbps sent, network allows {targetMbps}', { mbps: st.mbps, targetMbps: st.targetMbps }) : t('{mbps} Mbps sent', { mbps: st.mbps })) : '',
         'Round trip': st && st.rttMs != null ? st.rttMs + ' ms' : '',

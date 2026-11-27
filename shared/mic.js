@@ -1,10 +1,10 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Audio › Microphone (#125): a computer's microphone on the other one, each way on its own switch.
 // The sender captures its microphone (getUserMedia, the device picked) and offers it (`mic.offer`)
 // once the other side's `mic.policy` accepts; the receiver plays it into an output device, so apps
 // there can take it as a microphone:
-//   Linux    TwinDesk makes the microphone itself: a null sink ("TwinDesk Microphone output") and a
-//            source remapped from its monitor ("TwinDesk Microphone"), through pactl (PulseAudio or
+//   Linux    BeckScreen makes the microphone itself: a null sink ("BeckScreen Microphone output") and a
+//            source remapped from its monitor ("BeckScreen Microphone"), through pactl (PulseAudio or
 //            PipeWire's pulse server); unloaded when it stops.
 //   Windows, macOS  a virtual audio cable (VB-CABLE, BlackHole, Loopback…) when one is installed,
 //            found by name, or the output picked; without one it plays on the speakers.
@@ -22,7 +22,7 @@ const P = require('./protocol.js');
 
 const T = P.T;
 const CABLE = /CABLE Input|VB-Audio|BlackHole|Loopback Audio|Soundflower|Virtual Cable/i;
-const LINUX_SINK = 'twindesk_mic';
+const LINUX_SINK = 'beckscreen_mic';
 
 function transportOf(opts) {
   if (opts.link) {
@@ -104,12 +104,12 @@ class Mic {
     if (c.micReceive && this.platform === 'linux') await this._linuxMic(true);
     if (!c.micReceive && this.modules.length) await this._linuxMic(false);
     if ((c.micSend || c.micReceive) && (!this.win || this.win.isDestroyed())) this._create(); // on: the pickers list the devices
-    else this._toWin({ t: 'devices', input: c.micDevice || '', output: c.micOut || '', virtual: this.platform === 'linux' ? 'TwinDesk Microphone' : '' });
+    else this._toWin({ t: 'devices', input: c.micDevice || '', output: c.micOut || '', virtual: this.platform === 'linux' ? 'BeckScreen Microphone' : '' });
     const want = this.tx.connected() && c.micSend && this.peerAccepts;
     if (want && this.sending && this.sending.device !== (c.micDevice || '')) this._stopSend(true); // a new microphone: start again
     if (want && !this.sending) {
       if (this.askMic && !(await this.askMic())) {
-        this.status.error = 'Allow TwinDesk to use the microphone (System Settings › Privacy & Security › Microphone)';
+        this.status.error = 'Allow BeckScreen to use the microphone (System Settings › Privacy & Security › Microphone)';
       } else if (!this.sending && this.tx.connected() && this.cfg().micSend && this.peerAccepts) {
         this.sending = { session: ++this.counter, device: c.micDevice || '' };
         this._toWin({ t: 'start-send', session: this.sending.session, device: c.micDevice || '', ice: this.tx.ice() });
@@ -147,17 +147,17 @@ class Mic {
     this._syncMicSticky();
   }
 
-  // Linux: the "TwinDesk Microphone" apps pick (on), or gone (off).
+  // Linux: the "BeckScreen Microphone" apps pick (on), or gone (off).
   async _linuxMic(on) {
     if (on) {
       if (this.modules.length) return;
       const have = await pactl(['list', 'short', 'sinks']);
-      if (have === null) { this.status.error = 'pactl isn’t there: install pulseaudio-utils (PipeWire: pipewire-pulse) for the TwinDesk microphone'; return; }
+      if (have === null) { this.status.error = 'pactl isn’t there: install pulseaudio-utils (PipeWire: pipewire-pulse) for the BeckScreen microphone'; return; }
       if (have.split('\n').some((l) => l.split('\t')[1] === LINUX_SINK)) return; // left by an earlier run: use it
-      const sink = await pactl(['load-module', 'module-null-sink', `sink_name=${LINUX_SINK}`, 'sink_properties=device.description=TwinDesk-Microphone-output']);
-      const src = sink && await pactl(['load-module', 'module-remap-source', `master=${LINUX_SINK}.monitor`, 'source_name=twindesk_mic_source', 'source_properties=device.description=TwinDesk-Microphone']);
+      const sink = await pactl(['load-module', 'module-null-sink', `sink_name=${LINUX_SINK}`, 'sink_properties=device.description=BeckScreen-Microphone-output']);
+      const src = sink && await pactl(['load-module', 'module-remap-source', `master=${LINUX_SINK}.monitor`, 'source_name=beckscreen_mic_source', 'source_properties=device.description=BeckScreen-Microphone']);
       this.modules = [sink, src].filter(Boolean);
-      if (!src) this.status.error = 'Couldn’t make the TwinDesk microphone (pactl load-module)';
+      if (!src) this.status.error = 'Couldn’t make the BeckScreen microphone (pactl load-module)';
     } else {
       for (const id of this.modules.reverse()) await pactl(['unload-module', id]);
       this.modules = [];
@@ -181,7 +181,7 @@ class Mic {
     this.ready = false;
     this.queue = [];
     const c = this.cfg();
-    this.queue.push({ t: 'devices', input: c.micDevice || '', output: c.micOut || '', virtual: this.platform === 'linux' ? 'TwinDesk Microphone' : '' });
+    this.queue.push({ t: 'devices', input: c.micDevice || '', output: c.micOut || '', virtual: this.platform === 'linux' ? 'BeckScreen Microphone' : '' });
     this.win = new BrowserWindow({
       show: false,
       webPreferences: {

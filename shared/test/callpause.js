@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Calls › Pause what plays here (shared/callpause.js): pauses only what plays, plays again only what it paused.
 'use strict';
 const assert = require('assert');

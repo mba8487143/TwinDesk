@@ -1,6 +1,6 @@
 #!/bin/sh
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-# Rebuilds and signs TwinDesk's iOS shortcuts into web/shortcuts (needs a Mac signed in to iCloud).
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# Rebuilds and signs BeckScreen's iOS shortcuts into web/shortcuts (needs a Mac signed in to iCloud).
 set -e
 cd "$(dirname "$0")"
 tmp=$(mktemp -d)

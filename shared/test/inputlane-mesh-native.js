@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Multi-device lanes on the helper's native lane (#273), with native/tdfast's example peer standing
 // in for the helper: each device's lane gets a helper lane of its own; the swap waits until the
 // lane's port is next handed out (never under a hello in flight); an older helper (no `lane` in its
@@ -14,7 +14,7 @@ const { EventEmitter } = require('events');
 
 const BIN = path.join(__dirname, '..', '..', 'native', 'tdfast', 'target', 'release', 'examples', process.platform === 'win32' ? 'peer.exe' : 'peer');
 if (!fs.existsSync(BIN)) { console.log('inputlane-mesh-native: skipped (build native/tdfast\'s example peer first)'); process.exit(0); }
-process.env.TWINDESK_LANE_LOSS = '0';
+process.env.BECKSCREEN_LANE_LOSS = '0';
 const L = require('../inputlane.js');
 
 const until = async (cond, what, ms = 8000) => {

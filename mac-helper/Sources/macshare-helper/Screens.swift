@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Desktop geometry for KVM: outer edges, offsets along the crossing side,
 // where to land the pointer, and clamping moves to the desktop. Global CG coordinates
 // (top-left origin, points).

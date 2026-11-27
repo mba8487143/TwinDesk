@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/iossign.js with a stand-in for the signing helper: a sealed run asked by the iPhone (this
 // side only passes boxes), a run typed here (the code asked for, the state handed to the iPhone),
 // the kept copy (only when switched on, gone when switched off), and what never leaves: the password.
@@ -27,14 +27,14 @@ const next = () => new Promise((r) => (lines.length ? r(lines.shift()) : (wait =
   const req = await next();
   if (req.op === 'info') out({ ev: 'info', anyIpa: false, anisette: 'https://a.example', version: '1' });
   else if (req.op === 'devices') out({ ev: 'devices', devices: [{ udid: '${UDID}', name: 'An iPhone', usb: false, ip: '' }] });
-  else if (req.op === 'apps') out({ ev: 'apps', apps: [{ bundleId: 'com.twindesk.ios.ABCDEF1234', name: 'TwinDesk', version: '3.0.0', team: 'ABCDEF1234', teamName: 'T', expires: ${Math.floor(Date.now() / 1000) + 5 * 86400} }] });
+  else if (req.op === 'apps') out({ ev: 'apps', apps: [{ bundleId: 'com.beckscreen.ios.ABCDEF1234', name: 'BeckScreen', version: '3.0.0', team: 'ABCDEF1234', teamName: 'T', expires: ${Math.floor(Date.now() / 1000) + 5 * 86400} }] });
   else if (req.sealed) {
     out({ ev: 'key', pub: 'aGVscGVy' });
     const first = await next();
     if (!first.pub || !first.box) return out({ ev: 'error', kind: 'other', message: 'no box' });
     out({ ev: 'step', step: 'sign' });
     out({ ev: 'state', box: 'c2VhbGVk' });
-    out({ ev: 'done', expires: 99, bundleId: 'com.twindesk.ios.ABCDEF1234', device: 'An iPhone' });
+    out({ ev: 'done', expires: 99, bundleId: 'com.beckscreen.ios.ABCDEF1234', device: 'An iPhone' });
   } else if (req.state && req.state.xcode_token && !req.password) {
     out({ ev: 'state', state: req.state });
     out({ ev: 'done', expires: 77 });
@@ -76,7 +76,7 @@ const until = async (what, fn) => {
   let r = rig();
   await until('the device and its apps', () => r.sign.view.apps.length === 1);
   assert.strictEqual(r.sign.view.udid, UDID);
-  assert.strictEqual(r.sign.view.apps[0].twindesk, true);
+  assert.strictEqual(r.sign.view.apps[0].beckscreen, true);
   assert.strictEqual(r.sign.view.available, true);
 
   // A sealed run: boxes pass through, the state stays a box
@@ -203,7 +203,7 @@ const until = async (what, fn) => {
   assert.strictEqual(r.of(T.WANT)[0].now, true);
   r.sign.close();
 
-  // TwinDesk's IPA: downloaded once and kept (save_ipa), then refreshed from the kept copy
+  // BeckScreen's IPA: downloaded once and kept (save_ipa), then refreshed from the kept copy
   const cacheDir = path.join(dir, 'ipas');
   r = rig({ keep: true }, { cacheDir });
   await until('the device', () => r.sign.view.udid === UDID && r.sign.view.available);
@@ -211,32 +211,32 @@ const until = async (what, fn) => {
   r.sign._start = (run, req) => reqs.push(req);
   r.sign.kept[UDID] = { email: 'a@b.c', xcode_token: 't', xcode_token_expiry: String(FUTURE) };
   r.sign.refreshKept();
-  assert.strictEqual(reqs[0].save_ipa, path.join(cacheDir, 'TwinDesk.ipa'));
-  assert.ok(!reqs[0].twindesk_ipa && !reqs[0].ipa);
+  assert.strictEqual(reqs[0].save_ipa, path.join(cacheDir, 'BeckScreen.ipa'));
+  assert.ok(!reqs[0].beckscreen_ipa && !reqs[0].ipa);
   fs.mkdirSync(cacheDir, { recursive: true });
-  fs.writeFileSync(path.join(cacheDir, 'TwinDesk.ipa'), 'x');
+  fs.writeFileSync(path.join(cacheDir, 'BeckScreen.ipa'), 'x');
   r.sign.refreshKept();
-  assert.strictEqual(reqs[1].twindesk_ipa, path.join(cacheDir, 'TwinDesk.ipa'), 'refreshed from the kept IPA, not downloaded');
+  assert.strictEqual(reqs[1].beckscreen_ipa, path.join(cacheDir, 'BeckScreen.ipa'), 'refreshed from the kept IPA, not downloaded');
   assert.ok(!reqs[1].save_ipa && !reqs[1].ipa);
   r.sign.set({ cache: false });
   r.sign.refreshKept();
-  assert.ok(!reqs[2].twindesk_ipa && !reqs[2].save_ipa, 'Store IPAs off: nothing kept');
+  assert.ok(!reqs[2].beckscreen_ipa && !reqs[2].save_ipa, 'Store IPAs off: nothing kept');
   r.sign.close();
 
-  // Refresh of an installed TwinDesk: profiles only (the helper reinstalls when it can't)
+  // Refresh of an installed BeckScreen: profiles only (the helper reinstalls when it can't)
   r = rig({ keep: true }, { cacheDir });
   await until('the apps', () => r.sign.view.apps.length === 1);
   const reqs2 = [];
   r.sign._start = (run, req) => reqs2.push(req);
   r.sign.kept[UDID] = { email: 'a@b.c', xcode_token: 't', xcode_token_expiry: String(FUTURE) };
   r.sign.refreshKept();
-  assert.strictEqual(reqs2[0].profile_only, 'com.twindesk.ios.ABCDEF1234');
-  // Another app without its IPA: refreshed with new profiles only, no download, no TwinDesk
+  assert.strictEqual(reqs2[0].profile_only, 'com.beckscreen.ios.ABCDEF1234');
+  // Another app without its IPA: refreshed with new profiles only, no download, no BeckScreen
   r.sign.info.anyIpa = true;
-  r.sign.apps[UDID].push({ bundleId: 'com.example.App', name: 'App', expires: 1, twindesk: false });
+  r.sign.apps[UDID].push({ bundleId: 'com.example.App', name: 'App', expires: 1, beckscreen: false });
   r.sign.refreshApp('com.example.App');
   assert.strictEqual(reqs2[1].profile_only, 'com.example.App');
-  assert.ok(reqs2[1].no_ipa === true && !reqs2[1].ipa && !reqs2[1].twindesk_ipa && !reqs2[1].save_ipa);
+  assert.ok(reqs2[1].no_ipa === true && !reqs2[1].ipa && !reqs2[1].beckscreen_ipa && !reqs2[1].save_ipa);
   r.sign.refreshApp('com.not.there');
   assert.strictEqual(reqs2.length, 2, 'only an app that is on the device');
   r.sign.close();

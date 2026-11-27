@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Selection and cursor sharing (#245): real Kvm instances with fake helpers on real sockets, and the real
 // PairSync on A's facade (the selected device), as mesh/main.js wires it. In the row C - A - B, C doesn't
 // share its mouse and keyboard: selecting C (a crossing, a reconnect, the Overview) must not stop A from

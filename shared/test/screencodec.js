@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/screencodec.js: the codec order, the Encoder setting, the one switch.
 'use strict';
 
@@ -30,24 +30,24 @@ assert.strictEqual(C.order(caps, 'h264')[0].sdpFmtpLine, 'profile-level-id=640c1
 assert.deepStrictEqual(names(C.order(caps, 'h265')), ['video/H265', 'video/rtx'], 'h265: H.265 only');
 assert.strictEqual(C.order(noHevc, 'h265')[0].sdpFmtpLine, 'profile-level-id=640c1f', 'h265 without an H.265 encoder: H.264');
 
-delete process.env.TWINDESK_SCREEN_CODEC;
+delete process.env.BECKSCREEN_SCREEN_CODEC;
 assert.strictEqual(C.mode(undefined), 'h264', 'default: H.264 until P5 is measured');
 assert.strictEqual(C.mode('auto'), 'h264', 'Automatic is gone: a saved one is H.264');
 assert.strictEqual(C.mode('h265'), 'h265');
 assert.strictEqual(C.mode('vp9'), 'h264', 'an unknown value: the default');
-process.env.TWINDESK_SCREEN_CODEC = 'h265';
+process.env.BECKSCREEN_SCREEN_CODEC = 'h265';
 assert.strictEqual(C.mode('h264'), 'h265', 'the env wins');
-process.env.TWINDESK_SCREEN_CODEC = 'auto';
+process.env.BECKSCREEN_SCREEN_CODEC = 'auto';
 assert.strictEqual(C.mode('h265'), 'h265', 'an env auto is ignored');
-delete process.env.TWINDESK_SCREEN_CODEC;
+delete process.env.BECKSCREEN_SCREEN_CODEC;
 
-delete process.env.TWINDESK_NO_H265;
+delete process.env.BECKSCREEN_NO_H265;
 assert.strictEqual(C.features(), 'WebRtcAllowH265Send,WebRtcAllowH265Receive', 'always on: the setting works without a restart');
 assert.strictEqual(C.features(['WebRTCPipeWireCapturer']), 'WebRTCPipeWireCapturer,WebRtcAllowH265Send,WebRtcAllowH265Receive', 'merged into one switch');
-process.env.TWINDESK_NO_H265 = '1';
+process.env.BECKSCREEN_NO_H265 = '1';
 assert.strictEqual(C.features(), '', 'the kill switch');
 assert.strictEqual(C.features(['WebRTCPipeWireCapturer']), 'WebRTCPipeWireCapturer');
-delete process.env.TWINDESK_NO_H265;
+delete process.env.BECKSCREEN_NO_H265;
 
 const answer = 'v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\na=rtpmap:111 opus/48000/2\r\nm=video 9 UDP/TLS/RTP/SAVPF 49 102 97\r\na=rtpmap:49 H265/90000\r\na=rtpmap:102 H264/90000\r\n';
 assert.strictEqual(C.negotiated(answer), 'H265', 'the first video payload type of the answer');
@@ -71,7 +71,7 @@ for (const f of ['mac/capture.js', 'mac/appsend-renderer.js', 'mac/pcview-render
   const ctx = vm.createContext({});
   ctx.window = ctx;
   vm.runInContext(codecSrc, ctx);
-  assert.strictEqual(typeof ctx.TwinDeskScreenCodec.order, 'function');
+  assert.strictEqual(typeof ctx.BeckScreenScreenCodec.order, 'function');
   // The renderer's top-level declarations only: compile it in the same global scope (no run).
   const decls = (fs.readFileSync(path.join(ROOT, f), 'utf8').match(/^(?:const|let|class) [A-Za-z_$][\w$]*/gm) || [])
     .map((d) => `${d.replace(/^class /, 'let ')} = 0;`).join('\n');

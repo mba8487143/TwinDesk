@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Main-window actions (preload-app.js → here). Every value is validated by settings.apply().
 const { ipcMain, dialog, shell, BrowserWindow, clipboard, Menu, app } = require('electron');
 const path = require('path');
@@ -51,7 +51,7 @@ function setupIpc(ctx) {
     link.startPairing({ address: m[1], port, macName: m[1] });
   });
   // Connect by address: ask who is there (unicast probe works where broadcast is blocked); no
-  // answer in PROBE_REPLY_MS → try WSS on that address directly ("No TwinDesk at …" if nothing).
+  // answer in PROBE_REPLY_MS → try WSS on that address directly ("No BeckScreen at …" if nothing).
   handle('connectAddress', async (text) => {
     const m = typeof text === 'string' && /^\s*([^\s:]+)(?::(\d{1,5}))?\s*$/.exec(text);
     if (!m) return;
@@ -168,7 +168,7 @@ function setupIpc(ctx) {
   handle('setTab', (tab) => change('ui', { tab }));
   handle('setChats', (on) => { change('ui', { chats: on === true }); if (ctx.chats && ctx.chats()) ctx.chats().sync(); }); // Messages: WhatsApp, Telegram and Instagram there too
   handle('setOverview', (o) => o && typeof o === 'object' && change('ui', { overview: { ...settings.ui.overview, ...o } })); // General › Overview // invalid names fall back in normalize()
-  handle('setMulti', (on) => require('../multi').set(on === true)); // Multi-device off: TwinDesk restarts one to one
+  handle('setMulti', (on) => require('../multi').set(on === true)); // Multi-device off: BeckScreen restarts one to one
   handle('setEncoder', (hw) => { require('../encoder').write(hw !== false); ctx.push(); }); // General › Advanced › Hardware encoder (#133): applies after a restart
   handle('relaunch', () => { app.relaunch({ args: process.argv.slice(1).filter((a) => a !== '--hidden') }); app.quit(); }); // General › Advanced: a setting read at startup
   handle('setAudio', (partial) => change('audio', partial, () => {
@@ -196,7 +196,7 @@ function setupIpc(ctx) {
     Object.keys(p).forEach((k) => p[k] === undefined && delete p[k]);
     change('files', p, () => { smb.applyMount(); kvm.applyConfig(); fileClip.apply(); });
   });
-  // File Sharing › TwinDesk Drive (shared/drive-host.js createMesh): loaded when turned on, and only then.
+  // File Sharing › BeckScreen Drive (shared/drive-host.js createMesh): loaded when turned on, and only then.
   handle('setDrive', async (on) => {
     const d = on === true ? ctx.loadDrive() : ctx.getDrive();
     if (d) await d.setOn(on === true);
@@ -311,7 +311,7 @@ function setupIpc(ctx) {
     ctx.save();
     ctx.push();
   });
-  // TwinDesk iPhone (shared/iossign.js): one action, and Choose an IPA….
+  // BeckScreen iPhone (shared/iossign.js): one action, and Choose an IPA….
   handle('iosSign', (o) => require('../../shared/iossign-host.js').act(ctx.iosSign && ctx.iosSign(), require('electron').dialog, o));
   handle('iosSignIpa', () => require('../../shared/iossign-host.js').pickIpa(ctx.iosSign && ctx.iosSign(), require('electron').dialog));
   // The Deck page (shared/ui-deck.js): the layout, Try (runs a button here), the app picker.

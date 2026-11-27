@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Deck's actions as people choose them (the action picker on the computer's Deck page and on
 // the phone): each entry's group, name, one line on what it does, the action it makes
 // (shared/deck-model.js) and what this computer needs for it (deck.js caps, platform).
@@ -53,7 +53,7 @@
     e('sound', 'Audio output', 'Makes a chosen speaker or headset the default output, or cycles through them.', { k: 'output', id: '', name: '' }, { needs: 'outputs' }),
     e('sound', 'Audio input', 'Makes a chosen microphone the default input.', { k: 'input', id: '', name: '' }, { needs: 'outputs' }),
 
-    e('spotify', 'Play a playlist, album or song', 'Opens it in the Spotify app: paste its link (Share › Copy link). Spotify’s own link, nothing goes over the internet from TwinDesk.', { k: 'spotify', what: 'play', uri: '', name: '' }, { needs: 'spotify' }),
+    e('spotify', 'Play a playlist, album or song', 'Opens it in the Spotify app: paste its link (Share › Copy link). Spotify’s own link, nothing goes over the internet from BeckScreen.', { k: 'spotify', what: 'play', uri: '', name: '' }, { needs: 'spotify' }),
     e('spotify', 'Play or pause', 'Plays or pauses Spotify, or what is playing.', { k: 'media', what: 'playpause' }),
     e('spotify', 'Next song', 'Skips to the next song.', { k: 'media', what: 'next' }),
     e('spotify', 'Previous song', 'Goes back to the previous song.', { k: 'media', what: 'prev' }),

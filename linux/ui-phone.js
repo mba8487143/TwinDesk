@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Phone page (opened from the phone tile above Overview): the connected phone, its screen in a
 // window, its apps in windows of their own, wireless debugging setup, and Disconnect. Copy of
 // windows/ui-phone.js.
@@ -32,7 +32,7 @@ UI.tab({
     // How the mouse and keyboard reach the phone (settings.phone.input; the phone's own toggle too).
     const via = UI.segmented([
       { value: 'adb', label: 'ADB', title: I18n.t('Wireless debugging: full control') },
-      { value: 'phone', label: I18n.t('Accessibility'), title: I18n.t('TwinDesk on the phone taps and types itself, over Wi-Fi, Wi-Fi Direct or Bluetooth. No developer options') },
+      { value: 'phone', label: I18n.t('Accessibility'), title: I18n.t('BeckScreen on the phone taps and types itself, over Wi-Fi, Wi-Fi Direct or Bluetooth. No developer options') },
     ], (v) => api.setPhone({ input: v, inputPicked: true })); // picked: no longer automatic
     // What plays on the phone, on the card's right, while it plays (shared/ui-nowplaying.js).
     const media = UI.nowPlaying();
@@ -53,7 +53,7 @@ UI.tab({
     const where = el('input', { type: 'text', placeholder: I18n.t('Address:port (optional)'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': I18n.t('Pairing address') } });
     const pairBtn = UI.button(I18n.t('Pair'), () => api.phonePair({ code: code.value, where: where.value }), 'small primary');
     code.onkeydown = where.onkeydown = (e) => { if (e.key === 'Enter') pairBtn.click(); };
-    const pairRow = UI.row(I18n.t('Pairing code'), I18n.t('Or type it on the phone, in TwinDesk’s notification'), [code, where, pairBtn]);
+    const pairRow = UI.row(I18n.t('Pairing code'), I18n.t('Or type it on the phone, in BeckScreen’s notification'), [code, where, pairBtn]);
     const steps = UI.note('info', '');
     // Wireless debugging off: one line, the steps behind Show me how.
     let howOpen = false;
@@ -63,8 +63,8 @@ UI.tab({
       I18n.t('On the phone: Settings › About phone › Software information › tap Build number 7 times. Developer options appear.'),
       I18n.t('Settings › Developer options: turn on USB debugging.'),
       I18n.t('On the same page, turn on Wireless debugging. The phone has to be on a Wi-Fi network (a direct Wi-Fi link alone isn’t enough).'),
-      I18n.t('Tap Wireless debugging › Pair device with pairing code, and type the code here, or in TwinDesk’s notification on the phone.'),
-      I18n.t('That’s all: after pairing once, TwinDesk turns wireless debugging on by itself.'),
+      I18n.t('Tap Wireless debugging › Pair device with pairing code, and type the code here, or in BeckScreen’s notification on the phone.'),
+      I18n.t('That’s all: after pairing once, BeckScreen turns wireless debugging on by itself.'),
     ].map((t) => el('li', { text: t })));
     // The phone runs the standard build (no notification access): install the full one over it.
     const fullBtn = UI.button(I18n.t('Install'), () => api.phoneInstallFull(), 'small primary');
@@ -99,7 +99,7 @@ UI.tab({
       UI.row(I18n.t('Enter sends messages'), I18n.t('In WhatsApp, Instagram and Telegram, in a phone window or with this keyboard on the phone. Shift+Enter: a new line'), [enterSends]),
       UI.row(I18n.t('Arrow keys swipe'), I18n.t('In a phone window: up and down through feeds, Reels and Shorts, left and right through pages. Off: they move the cursor'), [arrowSwipe]),
       UI.row(I18n.t('Type as a hardware keyboard'), I18n.t('Keys reach the phone as from a USB keyboard, in the layout set on the phone (Settings › System › Keyboard › Physical keyboard), so every symbol and accented letter comes out as it does there. Needs wireless debugging. Off: keys go as Android key codes in the US layout'), [uhid]),
-      UI.row(I18n.t('Show the phone’s wallpaper here'), I18n.t('Lets TwinDesk on the phone read it (set up over wireless debugging)'), [wall]),
+      UI.row(I18n.t('Show the phone’s wallpaper here'), I18n.t('Lets BeckScreen on the phone read it (set up over wireless debugging)'), [wall]),
       UI.row(I18n.t('Mouse and keyboard'), I18n.t('Push the pointer off the edge of the screen to use the phone. Double-tap the hotkey to come back.'), [UI.button(I18n.t('Cursor Settings'), () => UI.go('cursor'), 'small')]),
     ]);
 
@@ -129,7 +129,7 @@ UI.tab({
       const ios = !!(c && c.os === 'ios');
       if (ios) for (const x of [viaCard, adbCard, appsCard, winCard, optsCard, rezume.el, wifiBtn, hotspotBtn]) x.hidden = true;
       if (ios) showBtn.disabled = false; // it asks the phone to share (Share Screen there)
-      notConnected.set(c ? '' : ph.nearby && ph.nearby.length ? I18n.t('Click the phone above Overview to connect it.') : I18n.t('No phone connected. Open TwinDesk on the phone and pair it from Overview › Nearby.'));
+      notConnected.set(c ? '' : ph.nearby && ph.nearby.length ? I18n.t('Click the phone above Overview to connect it.') : I18n.t('No phone connected. Open BeckScreen on the phone and pair it from Overview › Nearby.'));
       if (!c) return;
 
       h1.textContent = c.name;
@@ -158,7 +158,7 @@ UI.tab({
       adbRow.setHint(off ? (/direct Wi-Fi/.test(br.message) ? I18n.t(br.message) : I18n.t('Wireless debugging is off on the phone. The screen and ADB control need it; Accessibility doesn’t.')) : ready && br.inputBlocked ? I18n.t('The screen works, but Xiaomi refuses touch, mouse and keyboard from here. On the phone: Settings › Developer options › USB debugging (Security settings): on (it asks for a Mi account).')
         : ready ? I18n.t('The phone’s screen, touch, mouse and keyboard, and its clipboard in the background') : I18n.t(br.message || ''));
       pairRow.hidden = br.state !== 'needsPair' && !br.canPair;
-      steps.set(br.state === 'needsPair' ? I18n.t('TwinDesk pairs with the phone’s wireless debugging once. After that the phone’s screen, apps, mouse and keyboard work without this step.') : '');
+      steps.set(br.state === 'needsPair' ? I18n.t('BeckScreen pairs with the phone’s wireless debugging once. After that the phone’s screen, apps, mouse and keyboard work without this step.') : '');
       if (UI.adbBle(s, adbCard, adbRow, adbPill)) { pairRow.hidden = how.hidden = howBtn.hidden = true; steps.set(''); }
 
       // The standard build can't read notifications (Play Protect blocks downloaded apps that do).
@@ -168,8 +168,8 @@ UI.tab({
       fullBtn.hidden = full;
       fullBtn.disabled = !ready || !br.fullApk || (inst && inst.state === 'installing');
       fullRow.setHint(inst && inst.state !== 'failed' && inst.message ? I18n.t(inst.message)
-        : !br.fullApk ? I18n.t('This build of TwinDesk doesn’t carry the Android app.')
-          : [inst && inst.state === 'failed' ? I18n.t(inst.message) : '', I18n.t('The TwinDesk you downloaded can’t read the phone’s notifications (Play Protect blocks downloaded apps that can). Install the full app over it: its settings and pairing stay.'), ready ? '' : I18n.t('Needs wireless debugging.')].filter(Boolean).join(' '));
+        : !br.fullApk ? I18n.t('This build of BeckScreen doesn’t carry the Android app.')
+          : [inst && inst.state === 'failed' ? I18n.t(inst.message) : '', I18n.t('The BeckScreen you downloaded can’t read the phone’s notifications (Play Protect blocks downloaded apps that can). Install the full app over it: its settings and pairing stay.'), ready ? '' : I18n.t('Needs wireless debugging.')].filter(Boolean).join(' '));
 
       const settings = ph.settings || {};
       sound.set(!!settings.sound);
@@ -180,7 +180,7 @@ UI.tab({
       arrowSwipe.set(settings.arrowSwipe === true);
       via.set(br.input || (settings.input === 'phone' ? 'phone' : 'adb'));
       viaRow.setHint(br.inputMode === 'auto' ? (br.state === 'ready' ? I18n.t('Automatic: ADB, wireless debugging is ready') : I18n.t('Automatic: Accessibility until wireless debugging is ready'))
-        : br.input === 'phone' ? I18n.t('TwinDesk on the phone taps and types itself. The phone asks once to allow it in Accessibility') : I18n.t('Wireless debugging: full control'));
+        : br.input === 'phone' ? I18n.t('BeckScreen on the phone taps and types itself. The phone asks once to allow it in Accessibility') : I18n.t('Wireless debugging: full control'));
 
       // apps (icons come with UI.phoneAssets)
       const apps = (UI.phoneAssets && UI.phoneAssets.apps) || [];

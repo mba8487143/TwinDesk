@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // One name on the local network for this computer, the same whatever address the router gives it
-// (TwinDesk Web): `twindesk-xxxxxx.local`, answered over multicast DNS (RFC 6762) with this
+// (BeckScreen Web): `beckscreen-xxxxxx.local`, answered over multicast DNS (RFC 6762) with this
 // computer's IPv4 addresses. A phone that saved the page (an installed web app) keeps its origin,
 // its pairing and its storage when the computer's address changes.
 //
@@ -8,7 +8,7 @@
 // starts and when the addresses change, and says goodbye when it stops. It shares port 5353 with the
 // system's own responder (mDNSResponder, Bonjour for Windows, Avahi) through SO_REUSEADDR/PORT.
 //
-// An alias (twindesk.local: the short name to type) is answered only while no other computer does:
+// An alias (beckscreen.local: the short name to type) is answered only while no other computer does:
 // asked for first (probing, RFC 6762 8.1), and given up when another answers for it; tried again
 // a while later.
 //
@@ -21,9 +21,9 @@ const os = require('os');
 const GROUP = '224.0.0.251';
 const PORT = 5353;
 const TTL = 120;
-// Every TwinDesk Web computer on the network answers for this (a PTR to its own name): each one
-// lists the others, so a page (twindesk.local's, or any of them) can offer a choice.
-const SERVICE = '_twindesk-web._tcp.local';
+// Every BeckScreen Web computer on the network answers for this (a PTR to its own name): each one
+// lists the others, so a page (beckscreen.local's, or any of them) can offer a choice.
+const SERVICE = '_beckscreen-web._tcp.local';
 const BROWSE_MS = 30000;
 
 function ipv4s() {
@@ -188,7 +188,7 @@ class MdnsHost {
     this.peers = new Map(); // name -> {name, ips, txt, seen, ttl}
   }
 
-  // The other TwinDesk Web computers heard from: [{host, ips, id, name, os, port}].
+  // The other BeckScreen Web computers heard from: [{host, ips, id, name, os, port}].
   others() {
     const now = Date.now();
     const out = [];

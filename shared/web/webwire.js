@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Web on a computer (Mac, Windows, Linux): makes the hub (shared/web/webhub.js) with this
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Web on a computer (Mac, Windows, Linux): makes the hub (shared/web/webhub.js) with this
 // computer's pieces, starts and stops it with settings.web.on, and gives the window its actions
-// (the TwinDesk Web tab, AirPlay & SMB, and each web device's own pages in the sidebar).
+// (the BeckScreen Web tab, AirPlay & SMB, and each web device's own pages in the sidebar).
 //
 // startWeb(o): o.dir (userData), o.root (the app's folder: web/, shared/, android assets), o.settings(),
 //   o.save(), o.pushState(), o.self() → {id, name, os, version}, o.receivedDir(), o.say(title, body, onClick),
@@ -169,7 +169,7 @@ function startWeb(o) {
       const r = await dialog.showOpenDialog({ properties: ['openFile', 'multiSelections'], buttonLabel: t('Send') });
       if (!r.canceled && r.filePaths.length) actions.webSendFiles({ id, paths: r.filePaths, kind: a && a.kind });
     },
-    // A Drop file kept by TwinDesk, saved where the user picks.
+    // A Drop file kept by BeckScreen, saved where the user picks.
     async webSaveItem(a) {
       const item = a && dev(a.id) && hub._chat(a.id).find((x) => x.id === a.item && x.file);
       if (!item || !item.file.path || !fs.existsSync(item.file.path)) return false;

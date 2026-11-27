@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Throwaway TLS certificate for the tests: made once per test process with openssl into a temp
 // folder, which is deleted when the process exits. No key material is kept in the repository.
 'use strict';
@@ -15,7 +15,7 @@ let cached = null;
 // Returns {pfx: Buffer, passphrase, fp} (fp: normalized sha256 fingerprint).
 function loadTestCert() {
   if (cached) return cached;
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-test-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-test-'));
   const key = path.join(dir, 'k.pem');
   const cert = path.join(dir, 'c.pem');
   const pfx = path.join(dir, 't.pfx');

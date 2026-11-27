@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // #158: with Mouse and keyboard over Bluetooth on, cursor sharing rides the Bluetooth socket and the
 // rest the network one; off, nothing of it is loaded and every message goes as before.
 'use strict';

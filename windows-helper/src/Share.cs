@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Windows' Share for files here (Photos › Share, shared/phonehub.js shareImage): DataTransferManager
 // through its interop, which wants a window of this process. So: a tiny, see-through tool window at
 // the pointer (where Share was just clicked), on its own STA thread with a message loop, kept until

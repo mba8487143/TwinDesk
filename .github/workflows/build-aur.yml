@@ -1,6 +1,6 @@
 name: Build AUR
 
-# twindesk-bin (linux/aur/PKGBUILD) from the release's .deb (Build Linux puts it there first), built
+# beckscreen-bin (linux/aur/PKGBUILD) from the release's .deb (Build Linux puts it there first), built
 # and installed on Arch to check it, then put on the release. The PKGBUILD and .SRCINFO to push to the AUR are the artifact.
 on:
   workflow_dispatch:
@@ -38,8 +38,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VER="${{ inputs.tag }}"; VER="${VER#v}"
-          gh release download "${{ inputs.tag }}" -R "${{ github.repository }}" -p "TwinDesk-$VER-amd64.deb"
-          SUM=$(sha256sum "TwinDesk-$VER-amd64.deb" | cut -d' ' -f1)
+          gh release download "${{ inputs.tag }}" -R "${{ github.repository }}" -p "BeckScreen-$VER-amd64.deb"
+          SUM=$(sha256sum "BeckScreen-$VER-amd64.deb" | cut -d' ' -f1)
           sed -i -e "s/^pkgver=.*/pkgver=$VER/" -e "s/^pkgrel=.*/pkgrel=1/" -e "s/^sha256sums=.*/sha256sums=('$SUM')/" PKGBUILD
           grep -E '^(pkgver|pkgrel|sha256sums)=' PKGBUILD
 
@@ -57,24 +57,24 @@ jobs:
         working-directory: linux/aur
         run: |
           namcap PKGBUILD || true
-          namcap twindesk-bin-*.pkg.tar.zst || true
-          pacman -U --noconfirm twindesk-bin-*.pkg.tar.zst
-          test -x "$(readlink -f /usr/bin/twindesk)"
-          test -f /usr/share/licenses/twindesk-bin/LICENSE
-          ls /usr/share/applications/ | grep -i twindesk
+          namcap beckscreen-bin-*.pkg.tar.zst || true
+          pacman -U --noconfirm beckscreen-bin-*.pkg.tar.zst
+          test -x "$(readlink -f /usr/bin/beckscreen)"
+          test -f /usr/share/licenses/beckscreen-bin/LICENSE
+          ls /usr/share/applications/ | grep -i beckscreen
 
       - uses: actions/upload-artifact@v4
         with:
-          name: twindesk-aur
+          name: beckscreen-aur
           include-hidden-files: true # .SRCINFO
           path: |
             linux/aur/PKGBUILD
             linux/aur/.SRCINFO
-            linux/aur/twindesk-bin-*.pkg.tar.zst
+            linux/aur/beckscreen-bin-*.pkg.tar.zst
 
       # The package onto the release too, for `pacman -U` (the updater takes only .deb and .AppImage).
       - name: Upload to the release
         working-directory: linux/aur
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ inputs.tag }}" -R "${{ github.repository }}" twindesk-bin-*.pkg.tar.zst --clobber
+        run: gh release upload "${{ inputs.tag }}" -R "${{ github.repository }}" beckscreen-bin-*.pkg.tar.zst --clobber

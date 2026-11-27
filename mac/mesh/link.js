@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Guest role: this Mac dials ONE computer it was paired from (a host). WSS client with certificate
 // pinning, pairing as the initiator, hello, busy-aware liveness, reconnect. Port of
 // windows/link.js; links.js (LinkManager) keeps one Link per host in hosts.json.
@@ -26,7 +26,7 @@ const PAIR_ERRORS = {
   [P.E.PAIR_REFUSED]: 'Pairing was refused.',
   [P.E.PAIR_TIMEOUT]: 'Pairing timed out.',
   [P.E.BUSY]: 'That computer is busy with another device.',
-  [P.E.VERSION_MISMATCH]: 'That computer runs a different TwinDesk version. Update both.',
+  [P.E.VERSION_MISMATCH]: 'That computer runs a different BeckScreen version. Update both.',
 };
 
 class Link extends EventEmitter {
@@ -276,7 +276,7 @@ class Link extends EventEmitter {
     if (typeof msg.nonce !== 'string' || !/^[0-9a-f]{32,128}$/.test(msg.nonce) || msg.nonce.length % 2) {
       return this._pairFailed('The other computer sent a bad pairing message.');
     }
-    if (msg.os && msg.os !== P.OS.MAC) return this._pairFailed('That computer isn’t a Mac. Pair from TwinDesk on it instead.');
+    if (msg.os && msg.os !== P.OS.MAC) return this._pairFailed('That computer isn’t a Mac. Pair from BeckScreen on it instead.');
     this.nm = msg.nonce;
     this._raw({ t: T.PAIR_REVEAL, nonce: this.nw });
     ps.code = P.sasCode(this.seenFp, this.nw, this.nm);

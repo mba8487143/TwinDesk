@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Helpers for the Mac integration tests: real Server + Pairing + LinkManager + Hub nodes on loopback,
 // the real pairing protocol, and a raw client that talks like the Android app.
 // The Windows helpers are reused where they are the same (run.js); the node is the Mac's own.
@@ -25,7 +25,7 @@ let cert = null;
 // removed when the process exits. No key material is kept in the repository.
 function loadTestCert() {
   if (cert) return cert;
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-mac-test-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-mac-test-'));
   process.on('exit', () => fs.rmSync(dir, { recursive: true, force: true }));
   const key = path.join(dir, 'k.pem');
   const crt = path.join(dir, 'c.pem');

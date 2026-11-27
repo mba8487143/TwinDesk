@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/received.js: General › Received files, the folder in use and what's kept of a saved one.
 'use strict';
 
@@ -9,7 +9,7 @@ const path = require('path');
 const { receivedDir, normalizeFolder } = require('../received.js');
 
 const DL = path.join(os.homedir(), 'Downloads');
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-received-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-received-'));
 const at = (receivedFolder) => receivedDir({ files: { receivedFolder } }, DL);
 
 try {

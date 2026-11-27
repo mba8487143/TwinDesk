@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Multi-device (mac|windows|linux/mesh): a phone feature written for one phone's link ('client',
 // 'closed', 't:<type>', sendToClient, current) once per phone of the PhoneSet (mesh/phones.js).
 // Each is made with that phone's stack (PhoneSet's onUnit), so it hears the phone's first messages,
@@ -12,7 +12,7 @@
 //   phoneMedia({ NowPlaying, cfg, onChange, phones: () => PhoneSet }) → the ipc's `nowPlaying`
 //     (apply(), control(a, pos), view) over one shared/nowplaying.js per phone, plus unit(u).
 //   anyPhone({ want(ctx) }) → { unit(u), link }: a one-to-one link (on 'welcome'|'closed'|type, send,
-//     current) with ONE phone at a time, as the one-to-one app has one peer (TwinDesk iPhone's
+//     current) with ONE phone at a time, as the one-to-one app has one peer (BeckScreen iPhone's
 //     signing: a second iPhone never cuts into the first one's run). The first wanted phone that
 //     connects is held until it leaves; the others aren't heard meanwhile; then the next one there.
 //   phoneRemote({ PhoneRemote, opts, wanted, phones }) → the Remote page's (setAllow, setPad,
@@ -81,7 +81,7 @@ function phoneMedia({ NowPlaying, cfg, onChange, phones }) {
 
 // Remote (shared/phone-remote.js) for every phone: made once Remote (or Keyboard's voice typing) is
 // on; until then a phone opening its Remote page hears it's off (onPhone, from each unit's link).
-const REMOTE_OFF_WHY = 'Remote is off on this computer: turn it on in TwinDesk’s Remote page there';
+const REMOTE_OFF_WHY = 'Remote is off on this computer: turn it on in BeckScreen’s Remote page there';
 function phoneRemote({ PhoneRemote, opts, wanted, phones }) {
   const set = new PerPhone((link) => {
     const r = new PhoneRemote({ ...opts, server: link });

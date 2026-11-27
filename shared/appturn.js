@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A phone window turning with what it shows (#258), Mac, Windows and Linux phoneview.js.
 // An app window: its app runs on a virtual display of the window's size (scrcpy new_display + flex).
 // An app that wants landscape (a video in full screen) turns that display round; its picture then

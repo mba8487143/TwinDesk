@@ -1,11 +1,11 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Web: the page a computer running TwinDesk serves to a phone, a tablet or another computer's
-// browser (shared/web/webhub.js), drawn like the TwinDesk phone app: a floating tab bar when narrow, a
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Web: the page a computer running BeckScreen serves to a phone, a tablet or another computer's
+// browser (shared/web/webhub.js), drawn like the BeckScreen phone app: a floating tab bar when narrow, a
 // sidebar with the page centred beside it when wide.
 // The screen viewer and the remote are the phone app's own pages (/td/viewer.html, /td/remote.html,
 // through web/td-bridge.js), full screen over this one, as the app opens them.
 //
-// Not paired yet: what TwinDesk is, where to get it, and the pairing code.
+// Not paired yet: what BeckScreen is, where to get it, and the pairing code.
 // Paired: the device id and key are kept in this page's storage and in its address (#d=…&k=…), so an
 // app added to the Home Screen (which has storage of its own) opens paired too.
 //
@@ -20,8 +20,8 @@
   // before this script) gives another language's; anything missing stays English. {name} parts are
   // filled once, so braces in a computer's name stay as they are. What goes to the computer stays English.
   const LANGUAGES = [['en', 'English', '🇬🇧'], ['zh-CN', '简体中文', '🇨🇳'], ['ru', 'Русский', '🇷🇺'], ['tr', 'Türkçe', '🇹🇷'], ['pt-BR', 'Português (Brasil)', '🇧🇷']];
-  const LANG = (window.TwinDeskWeb && window.TwinDeskWeb.lang) || 'en';
-  const MESSAGES = (window.TwinDeskWeb && window.TwinDeskWeb.messages) || {};
+  const LANG = (window.BeckScreenWeb && window.BeckScreenWeb.lang) || 'en';
+  const MESSAGES = (window.BeckScreenWeb && window.BeckScreenWeb.messages) || {};
   document.documentElement.lang = LANG;
   function tr(text, vars) {
     const s = MESSAGES[text] || text.replace(/^[^|]*\|/, '');
@@ -217,7 +217,7 @@
   ME.kind = IPAD ? 'iPad' : ME.os === 'ios' ? 'iPhone' : ME.os === 'android' ? tr('phone') : tr('browser');
   const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const MAC_SAFARI = !STANDALONE && /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2 && /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|Firefox|OPR/.test(navigator.userAgent);
-  const STORE = 'twindesk.web';
+  const STORE = 'beckscreen.web';
   const load = () => { try { return JSON.parse(localStorage.getItem(STORE) || 'null') || {}; } catch (_) { return {}; } };
   const save = (o) => { try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (_) {} };
   const prefs = {
@@ -231,7 +231,7 @@
     creds: null, // {id, key, token}
     pc: null, // {id, name, os, version, host, port, ips, control, vapid, media, mount, devices, extend}
     serving: null, // /api/ping before pairing: who serves this page
-    peers: [], // /api/peers: the TwinDesk Web computers on this network, this one marked self
+    peers: [], // /api/peers: the BeckScreen Web computers on this network, this one marked self
     conn: 'boot', // boot | pairing | connecting | online | offline
     pairErr: '',
     rtt: null,
@@ -288,7 +288,7 @@
     }
   }
 
-  // The TwinDesk Web computers on this network (each one lists the others): a choice at the top of
+  // The BeckScreen Web computers on this network (each one lists the others): a choice at the top of
   // the page when there's more than one. Each computer keeps its own pairing, on its own address:
   // opening another one leaves this one's as it is.
   async function loadPeers() {
@@ -319,14 +319,14 @@
       list.replaceChildren(...L.map((x) => el('button', {
         type: 'button', class: x.self ? 'on' : '', role: 'radio', 'aria-checked': String(!!x.self), title: x.host,
         onclick: () => openPeer(x),
-      }, [icon('display', 18), el('span', { text: x.name }), x.short ? el('i', { text: 'twindesk.local' }) : null])));
+      }, [icon('display', 18), el('span', { text: x.name }), x.short ? el('i', { text: 'beckscreen.local' }) : null])));
     };
     peerBars.add(e);
     e.update();
     return e;
   }
 
-  // One device, several addresses (twindesk.local, the computer's name, its IP; http and https), and
+  // One device, several addresses (beckscreen.local, the computer's name, its IP; http and https), and
   // each keeps its own storage: the pairing goes along in the address whenever the page moves, so
   // whichever one is typed ends up signed in.
   const credsHash = (c) => (c && c.id && c.key ? `d=${encodeURIComponent(c.id)}&k=${encodeURIComponent(c.key)}` : '');
@@ -340,7 +340,7 @@
     return out ? `#${out}` : '';
   }
 
-  // On plain http (the QR code's address, twindesk.local), move to the secure page when this device
+  // On plain http (the QR code's address, beckscreen.local), move to the secure page when this device
   // trusts it: by name first (the same whatever address the computer has), then by address. On https
   // with no pairing here, look once on the plain address, where an earlier pairing may be.
   async function upgrade() {
@@ -351,7 +351,7 @@
     const host = h.get('h') || (st.pc && st.pc.host) || (/\.local$/.test(location.hostname) ? location.hostname : '');
     if (location.protocol === 'https:') {
       if (st.creds || h.get('d') || h.get('pair') || h.get('hop')) return false;
-      try { if (sessionStorage.getItem('twindesk.web.hopped')) return false; sessionStorage.setItem('twindesk.web.hopped', '1'); } catch (_) {}
+      try { if (sessionStorage.getItem('beckscreen.web.hopped')) return false; sessionStorage.setItem('beckscreen.web.hopped', '1'); } catch (_) {}
       const ping = await reachable('');
       const ip = ping && ping.ip;
       if (!ip) return false;
@@ -565,7 +565,7 @@
       case 'forgotten': return dropCreds(tr('This device was removed on the computer.'));
       case 'disconnected': S.paused = 'computer'; break;
       case 'bad-code':
-        S.pairErr = m.why === 'off' ? tr('TwinDesk Web is turned off on that computer.') : m.wait ? tr('Too many attempts. Try again in {seconds} seconds.', { seconds: m.wait }) : tr('Incorrect code. Check the code in TwinDesk › TwinDesk Web on the computer.');
+        S.pairErr = m.why === 'off' ? tr('BeckScreen Web is turned off on that computer.') : m.wait ? tr('Too many attempts. Try again in {seconds} seconds.', { seconds: m.wait }) : tr('Incorrect code. Check the code in BeckScreen › BeckScreen Web on the computer.');
         renderPage();
         break;
       case 'pc.links': if (S.pc) { S.pc.ips = m.ips || S.pc.ips; S.pc.cable = m.cable || []; } probeCable(); break;
@@ -627,7 +627,7 @@
         break;
       case 'alert': localAlert(m); break;
       case 'push.result':
-        toast(m.ok ? (m.local ? tr('Test sent. It appears when TwinDesk is in the background.') : tr('Test sent. Lock this device or switch apps to see it.')) : m.status ? tr('The test was not delivered (push service error {status})', { status: m.status }) : m.why ? tr('The test was not delivered: {reason}', { reason: m.why }) : tr('The test was not delivered'));
+        toast(m.ok ? (m.local ? tr('Test sent. It appears when BeckScreen is in the background.') : tr('Test sent. Lock this device or switch apps to see it.')) : m.status ? tr('The test was not delivered (push service error {status})', { status: m.status }) : m.why ? tr('The test was not delivered: {reason}', { reason: m.why }) : tr('The test was not delivered'));
         break;
       case 'policy': S.allow = m.allow || {}; renderPage(); break;
       case 'scr.answer': case 'scr.ice': answerIn('scr', m); break;
@@ -735,7 +735,7 @@
     const who = el('span');
     const e = el('div', { class: 'identity' }, [
       el('img', { class: 'logo', src: logo(), alt: '' }),
-      el('div', { style: 'min-width:0' }, [el('div', { class: 'name', text: 'TwinDesk' }), el('div', { class: 'who' }, [dot, who])]),
+      el('div', { style: 'min-width:0' }, [el('div', { class: 'name', text: 'BeckScreen' }), el('div', { class: 'who' }, [dot, who])]),
     ]);
     e.update = () => {
       dot.className = `dot${online() ? ' good' : S.conn === 'connecting' || S.conn === 'boot' ? ' warn' : ''}`;
@@ -846,7 +846,7 @@
     renderNav();
   }
 
-  // What the computer turned off for this device (its pages in TwinDesk there): said at the top of the page.
+  // What the computer turned off for this device (its pages in BeckScreen there): said at the top of the page.
   const POLICY = {
     receive: [['screen', tr('Viewing the screen')]], sound: [['sound', tr('Computer audio')], ['mic', tr('The microphone')]],
     clipboard: [['clipOut', tr('Receiving the clipboard')], ['clipIn', tr('Sending the clipboard')]], notifications: [['notifs', tr('Notifications')]],
@@ -856,8 +856,8 @@
     const off = (POLICY[cur] || []).filter(([k]) => S.allow && S.allow[k] === false).map(([, label]) => label);
     if (!v.policy) { v.policy = el('div', { class: 'note warn policy' }); v.el.prepend(v.policy); }
     v.policy.hidden = !off.length || !S.creds;
-    v.policy.textContent = off.length === 1 ? tr('{what} is turned off for this {device} on {name}. Turn it on in TwinDesk there, on this device’s page.', { what: off[0], device: ME.kind, name: pcName() })
-      : off.length ? tr('{what} and {last} are turned off for this {device} on {name}. Turn them on in TwinDesk there, on this device’s page.', { what: off.slice(0, -1).join(', '), last: off[off.length - 1], device: ME.kind, name: pcName() }) : '';
+    v.policy.textContent = off.length === 1 ? tr('{what} is turned off for this {device} on {name}. Turn it on in BeckScreen there, on this device’s page.', { what: off[0], device: ME.kind, name: pcName() })
+      : off.length ? tr('{what} and {last} are turned off for this {device} on {name}. Turn them on in BeckScreen there, on this device’s page.', { what: off.slice(0, -1).join(', '), last: off[off.length - 1], device: ME.kind, name: pcName() }) : '';
   }
   function renderPage() {
     if (topEl) topEl.update();
@@ -869,7 +869,7 @@
     if (ids.some((i) => ['notifications', 'receive', 'camera', 'sound', 'background'].includes(i))) renderNav();
   }
   function render() { renderTop(); renderNav(); renderPage(); }
-  const offlineNote = () => note(S.conn === 'paused' ? (S.paused === 'computer' ? tr('Disconnected on {name}. Still paired: Connect when you want it back.', { name: pcName() }) : tr('Disconnected. Still paired: Connect when you want it back.')) : S.conn === 'offline' ? tr('{name} is not reachable. Make sure TwinDesk is open on it and both devices are on the same network.', { name: pcName() }) : tr('Connecting to {name}…', { name: pcName() }), 'warn');
+  const offlineNote = () => note(S.conn === 'paused' ? (S.paused === 'computer' ? tr('Disconnected on {name}. Still paired: Connect when you want it back.', { name: pcName() }) : tr('Disconnected. Still paired: Connect when you want it back.')) : S.conn === 'offline' ? tr('{name} is not reachable. Make sure BeckScreen is open on it and both devices are on the same network.', { name: pcName() }) : tr('Connecting to {name}…', { name: pcName() }), 'warn');
   const needOnline = () => { if (online()) return true; toast(tr('Not connected to {name}', { name: pcName() })); return false; };
   const statusText = () => (online() ? [tr('Connected'), S.link === 'USB-C' ? 'USB-C' : '', S.rtt != null ? `${S.rtt} ms` : '', S.secure ? tr('Secure') : ''].filter(Boolean).join(' · ')
     : S.conn === 'paused' ? (S.paused === 'computer' ? tr('Disconnected on {name}', { name: pcName() }) : tr('Disconnected')) : S.conn === 'offline' ? tr('Not reachable') : tr('Connecting…'));
@@ -946,13 +946,13 @@
     goBtn.onclick = submit;
     if (S.pairCode) input.value = S.pairCode;
     paint();
-    // A QR code from the computer's TwinDesk Web page: its code (and, for another computer, its address).
+    // A QR code from the computer's BeckScreen Web page: its code (and, for another computer, its address).
     const scanBtn = btn(tr('Scan QR Code'), () => scanQr((text) => {
       let u = null;
-      try { u = new URL(text); } catch (_) { return toast(tr('That isn’t a TwinDesk QR code')); }
+      try { u = new URL(text); } catch (_) { return toast(tr('That isn’t a BeckScreen QR code')); }
       const h = new URLSearchParams(u.hash.slice(1));
       const code = (h.get('pair') || '').replace(/\D/g, '').slice(0, 6);
-      if (code.length !== 6) return toast(tr('That isn’t a TwinDesk QR code'));
+      if (code.length !== 6) return toast(tr('That isn’t a BeckScreen QR code'));
       const host = h.get('h');
       const here = (S.serving && S.serving.host) || location.hostname;
       if (host && host !== here && u.host !== location.host) return location.assign(u.href); // another computer
@@ -972,11 +972,11 @@
     ];
     const promo = el('div', { class: 'promo' }, [
       el('img', { class: 'logo', src: logo(), alt: '' }),
-      el('h1', { text: 'TwinDesk' }),
+      el('h1', { text: 'BeckScreen' }),
       el('p', { text: tr('Your computers and phone, working as one: screen, files, clipboard and input, shared across devices. Free and open source.') }),
     ]);
     const connect = card(tr('Connect to a computer'), [el('div', { class: 'pair-box' }, [serve, installBox, boxes, goBtn, scanBtn, err,
-      el('div', { class: 'desc', text: ME.mobile ? tr('On the computer, open TwinDesk › TwinDesk Web. Scan the QR code with your camera or enter the six-digit code above.') : tr('On the computer, open TwinDesk › TwinDesk Web. Scan the QR code or enter the six-digit code above.') })])]);
+      el('div', { class: 'desc', text: ME.mobile ? tr('On the computer, open BeckScreen › BeckScreen Web. Scan the QR code with your camera or enter the six-digit code above.') : tr('On the computer, open BeckScreen › BeckScreen Web. Scan the QR code or enter the six-digit code above.') })])]);
     const feat = el('div', { class: 'feat' }, F.map(([i, c, t, d]) => el('div', {}, [tile(i, c, 34), el('b', { text: t }), el('span', { text: d })])));
     const dl = downloads();
     const peers = peerBar();
@@ -997,7 +997,7 @@
   // opens unpaired. So on an iPhone or iPad the page offers the Home Screen first and waits to pair;
   // the app then opens with this pairing code (the manifest's start_url). Elsewhere the installed app
   // shares the browser's storage: Install is offered, pairing goes on either way.
-  const HOLD_KEY = 'twindesk.web.pairHere';
+  const HOLD_KEY = 'beckscreen.web.pairHere';
   const holdForInstall = () => ME.apple && !STANDALONE && !S.creds && sessionStorage.getItem(HOLD_KEY) !== '1';
   function pendingFrag() {
     const h = new URLSearchParams();
@@ -1007,17 +1007,17 @@
     return h.toString();
   }
   // Paired on the plain page: the dashboard offers the secure one (the steps are on Connection).
-  const secLater = () => { try { return Date.now() - (Number(localStorage.getItem('twindesk.web.secureLater')) || 0) < 3 * 864e5; } catch (_) { return false; } };
+  const secLater = () => { try { return Date.now() - (Number(localStorage.getItem('beckscreen.web.secureLater')) || 0) < 3 * 864e5; } catch (_) { return false; } };
   function secureOffer() {
     const box = el('div', { class: 'card install-card' });
-    const LATER = 'twindesk.web.secureLater';
+    const LATER = 'beckscreen.web.secureLater';
     box.update = () => {
       let later = 0;
       try { later = Number(localStorage.getItem(LATER)) || 0; } catch (_) {}
       box.hidden = S.secure || !S.creds || location.protocol !== 'http:' || Date.now() - later < 3 * 864e5;
       if (box.hidden || box.firstChild) return;
       box.replaceChildren(tile('lock', ['#30d158', '#248a3d'], 40),
-        el('div', { class: 'ic-text' }, [el('b', { text: tr('Set up a secure connection') }), el('div', { class: 'desc', text: STANDALONE ? tr('For the camera, screen sharing, alerts and the clipboard. Takes a minute, once. Then add TwinDesk again from the secure address.') : tr('For the camera, screen sharing, alerts and the clipboard. Takes a minute, once, before adding TwinDesk as an app.') })]),
+        el('div', { class: 'ic-text' }, [el('b', { text: tr('Set up a secure connection') }), el('div', { class: 'desc', text: STANDALONE ? tr('For the camera, screen sharing, alerts and the clipboard. Takes a minute, once. Then add BeckScreen again from the secure address.') : tr('For the camera, screen sharing, alerts and the clipboard. Takes a minute, once, before adding BeckScreen as an app.') })]),
         el('div', { class: 'ic-btns' }, [btn(tr('Set Up'), () => go('connection'), 'small primary'), link(tr('Not now'), () => { try { localStorage.setItem(LATER, String(Date.now())); } catch (_) {} box.hidden = true; })]));
     };
     return box;
@@ -1027,7 +1027,7 @@
   // with carries the pairing). Not now hides it for a week.
   function installCard() {
     const box = el('div', { class: 'card install-card' });
-    const LATER = 'twindesk.web.installLater';
+    const LATER = 'beckscreen.web.installLater';
     box.update = () => {
       let later = 0;
       try { later = Number(localStorage.getItem(LATER)) || 0; } catch (_) {}
@@ -1038,7 +1038,7 @@
       const how = ME.apple ? el('div', { class: 'desc', html: tr('Tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>. It opens connected, with alerts on the Lock Screen.') })
         : MAC_SAFARI ? el('div', { class: 'desc', html: tr('In Safari’s menu bar, choose <b>File › Add to Dock</b>. It opens connected, in its own window.') })
           : el('div', { class: 'desc', text: tr('It opens connected in its own window, with alerts and the share menu.') });
-      box.replaceChildren(tile('down', ['#27b3cf', '#14a89a'], 40), el('div', { class: 'ic-text' }, [el('b', { text: tr('Install TwinDesk for {name}', { name: pcName() }) }), how]),
+      box.replaceChildren(tile('down', ['#27b3cf', '#14a89a'], 40), el('div', { class: 'ic-text' }, [el('b', { text: tr('Install BeckScreen for {name}', { name: pcName() }) }), how]),
         el('div', { class: 'ic-btns' }, [ME.apple || MAC_SAFARI ? null : installBtn(), notNow].filter(Boolean)));
     };
     return box;
@@ -1046,7 +1046,7 @@
 
   // Before the app is added: the secure connection first (the app keeps the address it's added from, and
   // the camera, screen sharing and alerts need the secure one), then the app. Skip keeps it plain.
-  const SKIP_SECURE = 'twindesk.web.skipSecure';
+  const SKIP_SECURE = 'beckscreen.web.skipSecure';
   const skipSecure = () => { try { return sessionStorage.getItem(SKIP_SECURE) === '1'; } catch (_) { return false; } };
   function installFirst() {
     const box = el('div', { class: 'install-first' });
@@ -1069,10 +1069,10 @@
       if (MAC_SAFARI) {
         box.hidden = false;
         box.replaceChildren(
-          el('b', { text: tr('Add TwinDesk to the Dock') }),
+          el('b', { text: tr('Add BeckScreen to the Dock') }),
           el('ol', {}, [
             el('li', { html: tr('In Safari’s menu bar, choose <b>File › Add to Dock</b>, then <b>Add</b>.') }),
-            el('li', { text: tr('Open TwinDesk from the Dock: it pairs there and stays connected.') }),
+            el('li', { text: tr('Open BeckScreen from the Dock: it pairs there and stays connected.') }),
           ]),
           el('div', { class: 'desc', text: tr('The Dock app keeps its own sign-in, apart from Safari.') }),
         );
@@ -1080,11 +1080,11 @@
         const hold = holdForInstall();
         box.hidden = false;
         box.replaceChildren(
-          el('b', { text: hold ? tr('First, add TwinDesk to your Home Screen') : tr('Add TwinDesk to your Home Screen') }),
+          el('b', { text: hold ? tr('First, add BeckScreen to your Home Screen') : tr('Add BeckScreen to your Home Screen') }),
           el('ol', {}, [
             el('li', { html: tr('Tap <b>Share</b> (the square with an arrow) in Safari.') }),
             el('li', { html: tr('Choose <b>Add to Home Screen</b>, then <b>Add</b>.') }),
-            el('li', { text: tr('Open TwinDesk from the Home Screen: it pairs there and stays connected.') }),
+            el('li', { text: tr('Open BeckScreen from the Home Screen: it pairs there and stays connected.') }),
           ]),
           el('div', { class: 'desc', text: tr('The Home Screen app keeps its own sign-in, apart from Safari, so pair it inside the app.') }),
           hold ? link(tr('Pair here in Safari instead'), () => { sessionStorage.setItem(HOLD_KEY, '1'); render(); if (S.pairCode && S.pairCode.length === 6) pair(S.pairCode); }) : null,
@@ -1092,7 +1092,7 @@
       } else {
         const b = installBtn();
         box.hidden = b.hidden;
-        box.replaceChildren(el('b', { text: tr('Install TwinDesk as an app') }), el('div', { class: 'desc', text: tr('It opens like an app, with alerts and shortcuts.') }), b);
+        box.replaceChildren(el('b', { text: tr('Install BeckScreen as an app') }), el('div', { class: 'desc', text: tr('It opens like an app, with alerts and shortcuts.') }), b);
       }
     };
     box.update();
@@ -1128,7 +1128,7 @@
     const photo = link(tr('Use a photo instead'), () => { stop(); scanPhoto(done); });
     const sheet = el('div', { class: 'qr-sheet' }, [
       el('div', { class: 'qr-frame' }, [video, el('div', { class: 'qr-aim' })]),
-      el('div', { class: 'desc', text: tr('Point the camera at the QR code in TwinDesk Web on the computer.') }),
+      el('div', { class: 'desc', text: tr('Point the camera at the QR code in BeckScreen Web on the computer.') }),
       photo, close,
     ]);
     document.body.append(sheet);
@@ -1173,14 +1173,14 @@
   function latestIpa() {
     return Promise.resolve(''); // BeckScreen: no IPA lookups on GitHub
     if (ipaAsk) return ipaAsk;
-    try { const k = sessionStorage.getItem('twindesk.web.ipa'); if (k) return (ipaAsk = Promise.resolve(k)); } catch (_) {}
+    try { const k = sessionStorage.getItem('beckscreen.web.ipa'); if (k) return (ipaAsk = Promise.resolve(k)); } catch (_) {}
     ipaAsk = fetch('https://api.github.com/repos/InukaAsith/TwinDesk/releases?per_page=15', { headers: { Accept: 'application/vnd.github+json' } })
       .then((r) => (r.ok ? r.json() : []))
       .then((list) => {
         for (const rel of Array.isArray(list) ? list : []) {
           const a = !rel.draft && (rel.assets || []).find((x) => /\.ipa$/i.test(x.name || ''));
           if (a && a.browser_download_url) {
-            try { sessionStorage.setItem('twindesk.web.ipa', a.browser_download_url); } catch (_) {}
+            try { sessionStorage.setItem('beckscreen.web.ipa', a.browser_download_url); } catch (_) {}
             return a.browser_download_url;
           }
         }
@@ -1195,17 +1195,17 @@
     const R = 'https://github.com/InukaAsith/TwinDesk/releases';
     const f = (name) => (v ? `${R}/download/v${v}/${name.replace(/\{v\}/g, v)}` : `${R}/latest`);
     const L = [
-      ['macOS', 'Apple silicon', f('TwinDesk-{v}-arm64.dmg')],
-      ['macOS', 'Intel', f('TwinDesk-{v}-x64_Intel.dmg')],
-      ['Windows', tr('Installer (x64)'), f('TwinDesk-Setup-{v}.exe')],
-      ['Linux', 'Debian / Ubuntu (.deb)', f('TwinDesk-{v}-amd64.deb')],
-      ['Linux', 'AppImage', f('TwinDesk-{v}-x86_64.AppImage')],
-      ['Android', 'APK', f('TwinDesk-{v}.apk')],
+      ['macOS', 'Apple silicon', f('BeckScreen-{v}-arm64.dmg')],
+      ['macOS', 'Intel', f('BeckScreen-{v}-x64_Intel.dmg')],
+      ['Windows', tr('Installer (x64)'), f('BeckScreen-Setup-{v}.exe')],
+      ['Linux', 'Debian / Ubuntu (.deb)', f('BeckScreen-{v}-amd64.deb')],
+      ['Linux', 'AppImage', f('BeckScreen-{v}-x86_64.AppImage')],
+      ['Android', 'APK', f('BeckScreen-{v}.apk')],
     ];
     // iPhone and iPad: the newest release on GitHub with an IPA (not every release has one yet).
     const ipa = el('a', { href: `${R}`, target: '_blank', rel: 'noopener' }, [el('b', { text: 'iPhone / iPad' }), el('span', { text: tr('IPA, to sideload with SideStore or AltStore') })]);
     latestIpa().then((u) => { if (u) ipa.href = u; });
-    return card(tr('Download TwinDesk'), [
+    return card(tr('Download BeckScreen'), [
       el('div', { class: 'dl' }, [...L.map(([a, b, href]) => el('a', { href, target: '_blank', rel: 'noopener' }, [el('b', { text: a }), el('span', { text: b })])), ipa]),
       row(tr('All releases'), tr('Free and open source under GPL-3.0'), [chev()], () => window.open(R, '_blank')),
     ], v ? el('span', { class: 'muted act', text: tr('Version {version}', { version: v }) }) : null);
@@ -1286,7 +1286,7 @@
         [tr('Connection'), [S.link, S.secure ? tr('Secure') : tr('Not secure')].filter(Boolean).join(' · ')],
         [tr('Latency'), online() && S.rtt != null ? `${S.rtt} ms` : '—'],
         [tr('Address'), (S.pc && S.pc.ips && S.pc.ips[0]) || location.hostname],
-        ['TwinDesk', (S.pc && S.pc.version) || '—'],
+        ['BeckScreen', (S.pc && S.pc.version) || '—'],
       ];
       facts.replaceChildren(...F.flatMap(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })]));
       off.replaceChildren(...(online() ? [] : [offlineNote()]));
@@ -1367,11 +1367,11 @@
         ])] : []));
       }
       forget.setLabel(pcName());
-      forget.setHint(S.pc && S.pc.version ? tr('Paired · TwinDesk {version}. Forgetting removes the pairing on both devices.', { version: S.pc.version }) : tr('Paired. Forgetting removes the pairing on both devices.'));
-      install.setHint(STANDALONE ? tr('Installed. TwinDesk opens connected without pairing again.')
+      forget.setHint(S.pc && S.pc.version ? tr('Paired · BeckScreen {version}. Forgetting removes the pairing on both devices.', { version: S.pc.version }) : tr('Paired. Forgetting removes the pairing on both devices.'));
+      install.setHint(STANDALONE ? tr('Installed. BeckScreen opens connected without pairing again.')
         : ME.apple ? tr('In Safari, tap Share › Add to Home Screen. Required for notifications on iPhone and iPad.')
           : MAC_SAFARI ? tr('In Safari’s menu bar, choose File › Add to Dock.')
-          : tr('Opens TwinDesk in its own window and adds it to the share menu.'));
+          : tr('Opens BeckScreen in its own window and adds it to the share menu.'));
     };
   };
 
@@ -1393,20 +1393,20 @@
 
   function secureSteps() {
     const steps = ME.apple ? [
-      el('li', {}, [el('a', { href: '/twindesk.mobileconfig', text: tr('Download the TwinDesk profile') }), '.']),
+      el('li', {}, [el('a', { href: '/beckscreen.mobileconfig', text: tr('Download the BeckScreen profile') }), '.']),
       el('li', { html: tr('Open Settings › <b>Profile Downloaded</b> and tap Install.') }),
-      el('li', { html: tr('Go to Settings › General › About › <b>Certificate Trust Settings</b> and turn on TwinDesk.') }),
+      el('li', { html: tr('Go to Settings › General › About › <b>Certificate Trust Settings</b> and turn on BeckScreen.') }),
     ] : ME.os === 'android' ? [
-      el('li', {}, [el('a', { href: '/twindesk.cer', text: tr('Download the TwinDesk certificate') }), '.']),
+      el('li', {}, [el('a', { href: '/beckscreen.cer', text: tr('Download the BeckScreen certificate') }), '.']),
       el('li', { html: tr('Open Settings › Security › More security settings › Encryption &amp; credentials › <b>Install a certificate</b> › CA certificate, and select the file.') }),
     ] : ME.os === 'mac' ? [
       // A profile, as on iPhone: System Settings installs it and trusts it in one go. (Double-clicking a
       // .cer imports into the default keychain, which fails with -25294 when that's iCloud or Local Items.)
-      el('li', {}, [el('a', { href: '/twindesk.mobileconfig', text: tr('Download the TwinDesk profile') }), '.']),
-      el('li', { html: tr('Open System Settings › General › <b>Device Management</b> (on older macOS: Privacy &amp; Security › <b>Profiles</b>), double-click TwinDesk and click <b>Install</b>.') }),
-      el('li', {}, trNodes('Or with Keychain Access: {download}, choose File › Import Items, pick the {login} keychain, then double-click it and set Trust to Always Trust.', { download: el('a', { href: '/twindesk.cer', text: tr('download the certificate') }), login: el('b', { text: 'login' }) })),
+      el('li', {}, [el('a', { href: '/beckscreen.mobileconfig', text: tr('Download the BeckScreen profile') }), '.']),
+      el('li', { html: tr('Open System Settings › General › <b>Device Management</b> (on older macOS: Privacy &amp; Security › <b>Profiles</b>), double-click BeckScreen and click <b>Install</b>.') }),
+      el('li', {}, trNodes('Or with Keychain Access: {download}, choose File › Import Items, pick the {login} keychain, then double-click it and set Trust to Always Trust.', { download: el('a', { href: '/beckscreen.cer', text: tr('download the certificate') }), login: el('b', { text: 'login' }) })),
     ] : [
-      el('li', {}, [el('a', { href: '/twindesk.cer', text: tr('Download the TwinDesk certificate') }), '.']),
+      el('li', {}, [el('a', { href: '/beckscreen.cer', text: tr('Download the BeckScreen certificate') }), '.']),
       el('li', { text: ME.os === 'win' ? tr('Open the file and choose Install Certificate › Current User › Trusted Root Certification Authorities.') : tr('Import it into your browser’s certificate settings as a certificate authority.') }),
     ];
     steps.push(el('li', {}, [btn(tr('Switch to the secure address'), () => secureNow(), 'small primary')]));
@@ -1515,9 +1515,9 @@
       openB.lastChild.textContent = overlay && overlay.kind === 'viewer' ? tr('Return to screen') : tr('Open screen');
       const ext = !!(S.pc && S.pc.extend);
       modeSeg.hidden = !ext;
-      modeRow.setHint(!ext ? tr('Mirror only. Extend requires a newer version of TwinDesk on the computer.') : prefs.mode === 'extend' ? tr('Adds a separate display to {name} for this {device}', { name: pcName(), device: ME.kind }) : tr('Shows {name}’s main display', { name: pcName() }));
+      modeRow.setHint(!ext ? tr('Mirror only. Extend requires a newer version of BeckScreen on the computer.') : prefs.mode === 'extend' ? tr('Adds a separate display to {name} for this {device}', { name: pcName(), device: ME.kind }) : tr('Shows {name}’s main display', { name: pcName() }));
       const locked = !!(S.pc && S.pc.control === false);
-      ctlRow.setHint(locked ? tr('Turned off in TwinDesk on {name}', { name: pcName() }) : tr('Send touch, keyboard and stylus input to the computer'));
+      ctlRow.setHint(locked ? tr('Turned off in BeckScreen on {name}', { name: pcName() }) : tr('Send touch, keyboard and stylus input to the computer'));
       ctlSw.checked = prefs.control && !locked;
       ctlSw.disabled = locked;
       fullRow.hidden = !document.fullscreenEnabled;
@@ -1582,7 +1582,7 @@
       }
       if (ME.apple) {
         body.replaceChildren(
-          el('div', { class: 'hero', style: 'padding:26px 20px;text-align:center' }, [tile('cast', PAGE.send.c, 56), el('h2', { style: 'margin:14px 0 4px;font-size:20px', text: tr('AirPlay to {name}', { name }) }), el('div', { class: 'muted', text: S.pc && S.pc.os === 'mac' ? tr('{name} receives AirPlay when AirPlay Receiver is on in its System Settings.', { name }) : tr('{name} appears as an AirPlay receiver when AirPlay is enabled in TwinDesk.', { name }) })]),
+          el('div', { class: 'hero', style: 'padding:26px 20px;text-align:center' }, [tile('cast', PAGE.send.c, 56), el('h2', { style: 'margin:14px 0 4px;font-size:20px', text: tr('AirPlay to {name}', { name }) }), el('div', { class: 'muted', text: S.pc && S.pc.os === 'mac' ? tr('{name} receives AirPlay when AirPlay Receiver is on in its System Settings.', { name }) : tr('{name} appears as an AirPlay receiver when AirPlay is enabled in BeckScreen.', { name }) })]),
           card(tr('Mirror your screen'), [el('ol', { class: 'steps' }, [
             el('li', { html: tr('Open <b>Control Center</b>.') }),
             el('li', { html: tr('Tap <b>Screen Mirroring</b>.') }),
@@ -1593,19 +1593,19 @@
             el('li', { html: tr('In Photos, Music, YouTube or another app, tap the <b>AirPlay</b> button.') }),
             el('li', {}, trNodes('Select {name}.', { name: el('b', { text: name }) })),
           ])]),
-          card('', [row(tr('{name} is not listed', { name }), S.pc && S.pc.os === 'mac' ? tr('On {name}, open System Settings › General › AirDrop & Handoff and turn on AirPlay Receiver (Allow AirPlay for: Current User, or Everyone on the same network). Both devices must be on the same network.', { name }) : tr('Enable AirPlay in TwinDesk on {name} (AirPlay & SMB). Both devices must be on the same network, or connected with a cable.', { name }))]),
+          card('', [row(tr('{name} is not listed', { name }), S.pc && S.pc.os === 'mac' ? tr('On {name}, open System Settings › General › AirDrop & Handoff and turn on AirPlay Receiver (Allow AirPlay for: Current User, or Everyone on the same network). Both devices must be on the same network.', { name }) : tr('Enable AirPlay in BeckScreen on {name} (AirPlay & SMB). Both devices must be on the same network, or connected with a cable.', { name }))]),
         );
       } else if (ME.os === 'android') {
         body.replaceChildren(
           share,
-          card('', [row(tr('TwinDesk for Android'), tr('Shares this phone’s screen and audio with {name}, and lets {name} control it.', { name }), [el('a', { class: 'btn small primary', href: 'https://github.com/InukaAsith/TwinDesk/releases/latest', target: '_blank', rel: 'noopener', text: tr('Download') })])]),
+          card('', [row(tr('BeckScreen for Android'), tr('Shares this phone’s screen and audio with {name}, and lets {name} control it.', { name }), [el('a', { class: 'btn small primary', href: 'https://github.com/InukaAsith/TwinDesk/releases/latest', target: '_blank', rel: 'noopener', text: tr('Download') })])]),
           card(tr('Screen casting'), [el('ol', { class: 'steps' }, [
             el('li', { html: tr('Open Quick Settings and tap <b>Screen cast</b> (or Smart View).') }),
-            el('li', {}, trNodes('Select {name}. Casting must be enabled in TwinDesk on the computer.', { name: el('b', { text: name }) })),
+            el('li', {}, trNodes('Select {name}. Casting must be enabled in BeckScreen on the computer.', { name: el('b', { text: name }) })),
           ])]),
         );
       } else {
-        body.replaceChildren(share, card('', [row(tr('Install TwinDesk on this computer'), tr('TwinDesk shares this screen with {name} as an extended or mirrored display, with keyboard and mouse.', { name }))]), downloads());
+        body.replaceChildren(share, card('', [row(tr('Install BeckScreen on this computer'), tr('BeckScreen shares this screen with {name} as an extended or mirrored display, with keyboard and mouse.', { name }))]), downloads());
       }
     };
   };
@@ -1878,7 +1878,7 @@
     return () => {
       hd.desc(tr('Use this {device} as a trackpad, keyboard, air mouse, presentation remote or gamepad for {name}.', { device: ME.kind, name: pcName() }));
       const r = S.remote;
-      why.textContent = !online() ? tr('Not connected to {name}', { name: pcName() }) : r && r.allowed === false ? (r.why || tr('Remote input is turned off in TwinDesk on {name}.', { name: pcName() })) : '';
+      why.textContent = !online() ? tr('Not connected to {name}', { name: pcName() }) : r && r.allowed === false ? (r.why || tr('Remote input is turned off in BeckScreen on {name}.', { name: pcName() })) : '';
       why.hidden = !why.textContent;
     };
   };
@@ -1894,7 +1894,7 @@
       hd.desc(tr('Notifications from {name}.', { name: pcName() }));
       on.checked = load().notifs !== false;
       on.disabled = !online();
-      bg.setHint(S.alerts && S.alerts.notifs && notifPerm() === 'granted' ? tr('On. Notifications also arrive when TwinDesk is closed.') : tr('Receive these notifications when TwinDesk is closed'));
+      bg.setHint(S.alerts && S.alerts.notifs && notifPerm() === 'granted' ? tr('On. Notifications also arrive when BeckScreen is closed.') : tr('Receive these notifications when BeckScreen is closed'));
       const items = S.notifs;
       list.replaceChildren(...(items.length ? items.map((n) => {
         const code = /\b(\d{4,8})\b/.exec(`${n.title} ${n.body}`);
@@ -1908,7 +1908,7 @@
             code && /code|otp|verif|password|pin/i.test(`${n.title} ${n.body}`) ? btn(tr('Copy code {code}', { code: code[1] }), () => copy(code[1]), 'small soft') : null,
           ]),
         ]);
-      }) : [el('div', { class: 'empty' }, [tile('bell', PAGE.notifications.c, 54), el('div', { text: load().notifs === false ? tr('Notifications are turned off.') : (S.pc && S.pc.os === 'mac' ? tr('No notifications yet. On macOS, TwinDesk needs Full Disk Access to read notifications.') : tr('No notifications yet.')) })])]));
+      }) : [el('div', { class: 'empty' }, [tile('bell', PAGE.notifications.c, 54), el('div', { text: load().notifs === false ? tr('Notifications are turned off.') : (S.pc && S.pc.os === 'mac' ? tr('No notifications yet. On macOS, BeckScreen needs Full Disk Access to read notifications.') : tr('No notifications yet.')) })])]));
     };
   };
 
@@ -1924,7 +1924,7 @@
       const m = S.mount;
       if (!m || !m.on) {
         body.replaceChildren(
-          note(S.pc && S.pc.mount === false ? tr('Folder sharing is not available in this version of TwinDesk on {name}.', { name: pcName() }) : tr('Folder sharing is off. Turn it on in TwinDesk on {name} under AirPlay & SMB.', { name: pcName() }), 'info'),
+          note(S.pc && S.pc.mount === false ? tr('Folder sharing is not available in this version of BeckScreen on {name}.', { name: pcName() }) : tr('Folder sharing is off. Turn it on in BeckScreen on {name} under AirPlay & SMB.', { name: pcName() }), 'info'),
           card('', [row(tr('Connection details'), tr('The server address and sign-in details appear here once sharing is on.'))]),
         );
         return;
@@ -1995,7 +1995,7 @@
     const hd = head(tr('Camera'));
     page.append(hd, card('', [r, prevWrap]));
     return () => {
-      hd.desc(tr('Use this {device}’s camera on {name}. Turn on Virtual Camera in TwinDesk to use it in video calls.', { device: ME.kind, name: pcName() }));
+      hd.desc(tr('Use this {device}’s camera on {name}. Turn on Virtual Camera in BeckScreen to use it in video calls.', { device: ME.kind, name: pcName() }));
       r.setLabel(tr('Use as {name}’s camera', { name: pcName() }));
       r.setHint(!S.secure ? tr('Requires a secure connection. Set it up under Connection.') : S.cam.on ? (S.cam.status === 'live' ? tr('Live') : tr('Starting…')) : (S.cam.facing === 'user' ? tr('Front camera') : tr('Rear camera')));
       camSw.checked = S.cam.on;
@@ -2051,10 +2051,10 @@
       const p = notifPerm();
       const needsHome = ME.apple && !STANDALONE;
       nRow.setHint(!S.secure ? tr('Requires a secure connection. Set it up under Connection.')
-        : needsHome ? tr('On iPhone and iPad, notifications require TwinDesk on the Home Screen. In Safari, tap Share › Add to Home Screen, then open TwinDesk from there.')
+        : needsHome ? tr('On iPhone and iPad, notifications require BeckScreen on the Home Screen. In Safari, tap Share › Add to Home Screen, then open BeckScreen from there.')
           : p === 'unsupported' ? tr('This browser does not support web notifications.')
             : p === 'denied' ? tr('Blocked. Allow notifications for this site in your browser settings.')
-              : p === 'granted' ? (S.push ? tr('On. Alerts arrive even when TwinDesk is closed. Both devices need internet access.') : canPush() ? tr('On while TwinDesk is open. Turn on push to receive alerts when it is closed.') : tr('On while TwinDesk is open in the background.'))
+              : p === 'granted' ? (S.push ? tr('On. Alerts arrive even when BeckScreen is closed. Both devices need internet access.') : canPush() ? tr('On while BeckScreen is open. Turn on push to receive alerts when it is closed.') : tr('On while BeckScreen is open in the background.'))
                 : tr('Off'));
       nBtn.hidden = !S.secure || needsHome || p === 'unsupported' || p === 'denied' || (p === 'granted' && (S.push || !canPush()));
       nBtn.textContent = p === 'granted' ? tr('Turn on push') : tr('Allow');
@@ -2063,7 +2063,7 @@
       for (const [k] of A) { sws[k].checked = !!a[k]; sws[k].disabled = !online(); }
       aRows[3].setLabel(tr('{name} notifications', { name: pcName() }));
       aRows[5].hidden = !('setAppBadge' in navigator);
-      why.textContent = ME.apple ? tr('iOS only lets a page copy to the clipboard after a tap. Tapping a clipboard alert opens TwinDesk with the text ready to copy. To copy in one step, add the Copy from computer shortcut under Shortcuts.') : '';
+      why.textContent = ME.apple ? tr('iOS only lets a page copy to the clipboard after a tap. Tapping a clipboard alert opens BeckScreen with the text ready to copy. To copy in one step, add the Copy from computer shortcut under Shortcuts.') : '';
       why.hidden = !why.textContent;
     };
   };
@@ -2077,7 +2077,7 @@
     page.append(hd, body);
     let key = '';
     return () => {
-      hd.desc(ME.apple ? tr('Use TwinDesk from the share sheet, Back Tap and Siri.') : tr('Use TwinDesk from the share menu, the app icon and scripts.'));
+      hd.desc(ME.apple ? tr('Use BeckScreen from the share sheet, Back Tap and Siri.') : tr('Use BeckScreen from the share menu, the app icon and scripts.'));
       const k = JSON.stringify([S.creds && S.creds.token, S.pc && S.pc.host, S.secure, ME.os, !!installEvt]);
       if (k === key) return;
       key = k;
@@ -2111,7 +2111,7 @@
             sc('link', PAGE.send.c, tr('Send to Drop'), tr('Send to Drop'), tr('Sends links and text from the share sheet'), '', U('/api/drop')),
           ]),
           card(tr('How it works'), [el('ol', { class: 'steps' }, [
-            el('li', { html: tr('Tap <b>Add to Shortcuts</b>. TwinDesk copies a link for this device.') }),
+            el('li', { html: tr('Tap <b>Add to Shortcuts</b>. BeckScreen copies a link for this device.') }),
             el('li', { html: tr('In Shortcuts, tap <b>Set Up Shortcut</b> and paste the link when asked.') }),
             el('li', { text: tr('Tap Add Shortcut.') }),
           ])]),
@@ -2120,8 +2120,8 @@
       } else if (ME.os === 'android') {
         const inst = installBtn();
         body.replaceChildren(
-          card(tr('Share menu'), [row(tr('Share to TwinDesk'), STANDALONE ? tr('Share photos, files and links from any app to {name}.', { name: pcName() }) : tr('Install TwinDesk to add it to the Android share menu.'), [inst])]),
-          card(tr('App shortcuts'), [row(tr('Quick actions'), tr('Touch and hold the TwinDesk icon for Send files, Clipboard and Trackpad.'))]),
+          card(tr('Share menu'), [row(tr('Share to BeckScreen'), STANDALONE ? tr('Share photos, files and links from any app to {name}.', { name: pcName() }) : tr('Install BeckScreen to add it to the Android share menu.'), [inst])]),
+          card(tr('App shortcuts'), [row(tr('Quick actions'), tr('Touch and hold the BeckScreen icon for Send files, Clipboard and Trackpad.'))]),
           card(tr('Automation apps'), [el('div', { class: 'pad16', style: 'gap:8px' }, [
             el('div', { class: 'muted', text: tr('Use this link in Tasker, MacroDroid or HTTP Shortcuts to read (GET) or set (POST) the computer’s clipboard.') }),
             copyBox(() => U('/api/clip')),
@@ -2132,7 +2132,7 @@
         const inst = installBtn();
         body.replaceChildren(
           warn,
-          card('', [row(tr('Install as an app'), tr('Opens TwinDesk in its own window'), [inst])]),
+          card('', [row(tr('Install as an app'), tr('Opens BeckScreen in its own window'), [inst])]),
           card(tr('Command line'), [el('div', { class: 'pad16', style: 'gap:8px' }, [
             el('div', { class: 'muted', text: tr('Read {name}’s clipboard', { name: pcName() }) }), copyBox(() => `curl -s "${U('/api/clip')}"`),
             el('div', { class: 'muted', text: tr('Set the clipboard') }), copyBox(() => `echo "text" | curl -s --data-binary @- "${U('/api/clip')}"`),
@@ -2156,7 +2156,7 @@
     // The language: kept in this browser (pick.js reads it before the page), and the page opens again in it.
     const langs = card(tr('Language'), LANGUAGES.map(([code, name, flag]) => row(`${flag}  ${name}`, '', code === LANG ? [icon('check')] : null, () => {
       if (code === LANG) return;
-      try { localStorage.setItem('twindesk.web.lang', code); } catch (_) {}
+      try { localStorage.setItem('beckscreen.web.lang', code); } catch (_) {}
       location.reload();
     })));
     page.append(
@@ -2202,7 +2202,7 @@
     page.append(
       el('div', { class: 'promo about-hero', style: 'padding-top:6px' }, [
         el('img', { class: 'logo', src: logo(), alt: '' }),
-        el('h1', { text: 'TwinDesk' }),
+        el('h1', { text: 'BeckScreen' }),
         ver,
         el('p', { class: 'muted', text: tr('Use your computers and phones together: screens, files, clipboard and input.') }),
         el('p', { class: 'about-by', text: tr('by Inuka Asith') }),
@@ -2215,7 +2215,7 @@
       ]),
       card(tr('This device'), [devName, devModel, devSys, devBrowser, devScreen]),
       card(tr('This app'), [
-        row('TwinDesk Web', tr('Served by TwinDesk on your computer over your local network. Push notifications are end-to-end encrypted and relayed by your browser’s push service.')),
+        row('BeckScreen Web', tr('Served by BeckScreen on your computer over your local network. Push notifications are end-to-end encrypted and relayed by your browser’s push service.')),
         appVer, appFrom, appConn, appMode,
       ]),
       card(tr('Licence'), [
@@ -2310,7 +2310,7 @@
       let m;
       try { m = JSON.parse(json); } catch (_) { return; }
       if (!m || typeof m.t !== 'string') return;
-      if (m.t === 'pair.sync') return toast(tr('Turn on Remote in TwinDesk on {name}', { name: pcName() }));
+      if (m.t === 'pair.sync') return toast(tr('Turn on Remote in BeckScreen on {name}', { name: pcName() }));
       if (kind === 'viewer' && m.t.startsWith('in.') && !prefs.control) return;
       if (kind === 'viewer' && m.t === 'screen.start') return startScreen();
       send(m);
@@ -2412,7 +2412,7 @@
 
   // ---------------------------------------------------------------- staying alive in the background
   // A silent sound, looped: iOS keeps a page that plays running (and so its socket), and shows it on
-  // the lock screen, where it's what plays on the computer (with its controls) when TwinDesk there
+  // the lock screen, where it's what plays on the computer (with its controls) when BeckScreen there
   // says, or "Connected". Not quite silence: a whisper of noise far below hearing, as some browsers
   // treat true silence as not playing.
   let ka = null;
@@ -2475,7 +2475,7 @@
     try {
       ms.metadata = new MediaMetadata(has
         ? { title: m.title, artist: m.artist || '', album: m.album || tr('on {name}', { name: pcName() }), artwork: m.art ? [{ src: m.art, sizes: '512x512' }] : [{ src: '/icon.png', sizes: '512x512', type: 'image/png' }] }
-        : { title: tr('Connected to {name}', { name: pcName() }), artist: 'TwinDesk', album: online() ? tr('Running in the background') : tr('Reconnecting…'), artwork: [{ src: '/icon.png', sizes: '512x512', type: 'image/png' }] });
+        : { title: tr('Connected to {name}', { name: pcName() }), artist: 'BeckScreen', album: online() ? tr('Running in the background') : tr('Reconnecting…'), artwork: [{ src: '/icon.png', sizes: '512x512', type: 'image/png' }] });
       ms.playbackState = has && m.playing === false ? 'paused' : 'playing';
       const act = (cmd) => () => { if (has) send({ t: 'media.do', cmd }); if (ka && ka.paused) ka.play().catch(() => {}); };
       ms.setActionHandler('play', act('play'));
@@ -2553,8 +2553,8 @@
     const opts = { body: m.body || '', tag: m.tag, icon: '/icon.png', badge: '/icon.png', data: { go: m.go || '' } };
     try {
       const reg = swReg || (navigator.serviceWorker && (await navigator.serviceWorker.getRegistration()));
-      if (reg) return void reg.showNotification(m.title || 'TwinDesk', opts);
-      const n = new Notification(m.title || 'TwinDesk', opts);
+      if (reg) return void reg.showNotification(m.title || 'BeckScreen', opts);
+      const n = new Notification(m.title || 'BeckScreen', opts);
       n.onclick = () => { window.focus(); if (m.go) goTo(m.go); n.close(); };
     } catch (_) {}
   }
@@ -2587,7 +2587,7 @@
     laudio.muted = false;
     laudio.play().catch(() => {}); // in the tap: iOS lets this element play from now on
     send({ t: 'screen.start', video: false, audio: true });
-    if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: tr('{name} audio', { name: pcName() }), artist: 'TwinDesk', artwork: [{ src: '/icon.png', sizes: '512x512', type: 'image/png' }] });
+    if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: tr('{name} audio', { name: pcName() }), artist: 'BeckScreen', artwork: [{ src: '/icon.png', sizes: '512x512', type: 'image/png' }] });
     refresh('sound');
   }
   function stopListen() {

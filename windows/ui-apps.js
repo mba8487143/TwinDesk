@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Apps tab. Mac → PC: the Mac's apps with their icons; click one and it opens on the Mac,
 // its windows appearing here as their own windows with their own taskbar buttons. PC → Mac (phase
 // 13): the Mac opens this PC's apps; each of their windows is streamed on its own to a Mac window.
@@ -19,8 +19,8 @@ UI.tab({
     const t = (...args) => I18n.t(...args);
     const note = UI.note('warn', '', { literal: true });
     const appMessage = (message, apps = []) => {
-      const suffix = ' is in Start › TwinDesk Apps. Right-click it there to pin it to Start or the taskbar.';
-      if (message.endsWith(suffix)) return t('{app} is in Start › TwinDesk Apps. Right-click it there to pin it to Start or the taskbar.', { app: message.slice(0, -suffix.length) });
+      const suffix = ' is in Start › BeckScreen Apps. Right-click it there to pin it to Start or the taskbar.';
+      if (message.endsWith(suffix)) return t('{app} is in Start › BeckScreen Apps. Right-click it there to pin it to Start or the taskbar.', { app: message.slice(0, -suffix.length) });
       const app = apps.slice().sort((a, b) => b.name.length - a.name.length).find((a) => message.startsWith('Couldn’t add ' + a.name + ' to Start: '));
       if (app) return t('Couldn’t add {app} to Start: {error}', { app: app.name, error: message.slice(('Couldn’t add ' + app.name + ' to Start: ').length) });
       if (message.startsWith('Couldn’t open ')) return t('Couldn’t open {detail}', { detail: message.slice('Couldn’t open '.length) });
@@ -101,7 +101,7 @@ UI.tab({
         ]);
         b.onclick = () => api.launchApp(x.id);
         if (a.peerPc) return b; // apps of another PC: no Start shortcut yet
-        // Pin to Start (a shortcut in Start › TwinDesk Apps), on hover or right-click.
+        // Pin to Start (a shortcut in Start › BeckScreen Apps), on hover or right-click.
         const pin = el('span', { class: 'app-pin', title: t('Pin to Start'), attrs: { role: 'button', tabindex: '0', 'aria-label': t('Pin {app} to Start', { app: x.name }) } }, [UI.icon('pin')]);
         pin.onclick = (e) => { e.stopPropagation(); api.pinApp(x.id); };
         pin.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); api.pinApp(x.id); } };

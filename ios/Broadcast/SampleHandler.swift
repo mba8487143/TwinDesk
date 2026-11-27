@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Screen sharing (Meet-style: the whole screen, every app), as a ReplayKit broadcast extension.
-// iOS gives us the screen's frames; VideoToolbox makes H.264 of them; it goes to TwinDesk (the app,
+// iOS gives us the screen's frames; VideoToolbox makes H.264 of them; it goes to BeckScreen (the app,
 // on 127.0.0.1:47830), which sends it to the computer over the session (Mirror.swift, the
 // computer's shared/nativescreen.js), where the phone window shows it as it shows an Android
 // phone's. Through the app, not straight to the computer: the extension then needs no pairing of
@@ -10,7 +10,7 @@
 //   1  JSON  {hello: 1, w, h} | {stopped: 1}
 //   2  bytes a scrcpy packet as nativescreen.js reads it (12-byte header, then Annex B)
 // From the app: type 1 JSON {ack: 1} (it has us) | {maxSize, bitrate, fps, want: 1} | {want: 0} | {sync: 1}
-// (a keyframe now) | {stop: 1}. No ack within a few seconds (TwinDesk isn't running, or iOS holds it
+// (a keyframe now) | {stop: 1}. No ack within a few seconds (BeckScreen isn't running, or iOS holds it
 // suspended): the broadcast ends saying so, rather than recording for nothing. Until something
 // watches (want), frames aren't encoded: the screen is only sized, which costs next to nothing.
 import ReplayKit
@@ -55,13 +55,13 @@ final class SampleHandler: RPBroadcastSampleHandler {
                 self.read()
                 self.q.asyncAfter(deadline: .now() + 5) { [weak self] in
                     guard let self = self, !self.acked else { return }
-                    self.finishBroadcastWithError(NSError(domain: "TwinDesk", code: 4, userInfo: [NSLocalizedDescriptionKey:
-                        tr("Open TwinDesk and connect to a computer, then share the screen again.")]))
+                    self.finishBroadcastWithError(NSError(domain: "BeckScreen", code: 4, userInfo: [NSLocalizedDescriptionKey:
+                        tr("Open BeckScreen and connect to a computer, then share the screen again.")]))
                 }
             case .failed, .waiting:
                 if !self.started {
-                    self.finishBroadcastWithError(NSError(domain: "TwinDesk", code: 1, userInfo: [NSLocalizedDescriptionKey:
-                        tr("Open TwinDesk and connect to a computer, then share the screen again.")]))
+                    self.finishBroadcastWithError(NSError(domain: "BeckScreen", code: 1, userInfo: [NSLocalizedDescriptionKey:
+                        tr("Open BeckScreen and connect to a computer, then share the screen again.")]))
                 }
             default: break
             }
@@ -269,7 +269,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
             guard let self = self else { return }
             if let d = data { self.rx.append(d); self.parse() }
             if done || err != nil {
-                self.finishBroadcastWithError(NSError(domain: "TwinDesk", code: 2, userInfo: [NSLocalizedDescriptionKey: tr("TwinDesk stopped sharing the screen.")]))
+                self.finishBroadcastWithError(NSError(domain: "BeckScreen", code: 2, userInfo: [NSLocalizedDescriptionKey: tr("BeckScreen stopped sharing the screen.")]))
                 return
             }
             self.read()
@@ -285,7 +285,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
             rx = rx.subdata(in: (rx.startIndex + 5 + n)..<rx.endIndex)
             guard type == 1, let m = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any] else { continue }
             if m["stop"] != nil {
-                finishBroadcastWithError(NSError(domain: "TwinDesk", code: 3, userInfo: [NSLocalizedDescriptionKey: tr("Stopped from the computer.")]))
+                finishBroadcastWithError(NSError(domain: "BeckScreen", code: 3, userInfo: [NSLocalizedDescriptionKey: tr("Stopped from the computer.")]))
                 return
             }
             if m["ack"] != nil { acked = true }

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Tests for shared/sidebar-model.js: the sidebar's device tiles and the sections per device kind.
 // Run with: node shared/test/sidebar-model.js
 'use strict';

@@ -1,8 +1,8 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The file managers' right-click menu gets "Send to <peer> (TwinDesk)" (port of
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The file managers' right-click menu gets "Send to <peer> (BeckScreen)" (port of
 // windows/sendto.js): a script in Nautilus' and Caja's Scripts menu, a Nemo action, a Dolphin
-// service menu and a Thunar custom action, each running `twindesk --send-files <paths>`. That copy
-// of TwinDesk hands them to this one (second-instance) and they go with the Send files flow
+// service menu and a Thunar custom action, each running `beckscreen --send-files <paths>`. That copy
+// of BeckScreen hands them to this one (second-instance) and they go with the Send files flow
 // (filedrop.js, drop:'send'). The entries follow the paired computer's name and go when nothing is
 // paired; only file managers that are installed get one.
 'use strict';
@@ -16,14 +16,14 @@ const ARG = '--send-files';
 const HOME = os.homedir();
 const DATA = process.env.XDG_DATA_HOME || path.join(HOME, '.local', 'share');
 const CONFIG = process.env.XDG_CONFIG_HOME || path.join(HOME, '.config');
-const UCA_ID = 'twindesk-send-files';
+const UCA_ID = 'beckscreen-send-files';
 
 // Is a program on PATH?
 function installed(cmd) {
   return String(process.env.PATH || '/usr/bin:/bin').split(':').some((d) => { try { fs.accessSync(path.join(d, cmd), fs.constants.X_OK); return true; } catch (_) { return false; } });
 }
 
-// The command that starts this TwinDesk: the AppImage, the installed binary, or electron + this folder.
+// The command that starts this BeckScreen: the AppImage, the installed binary, or electron + this folder.
 function launcher() {
   if (process.env.APPIMAGE) return [process.env.APPIMAGE];
   return app.isPackaged ? [process.execPath] : [process.execPath, app.getAppPath()];
@@ -34,10 +34,10 @@ const desk = (s) => (/[\s"'\\$`]/.test(s) ? '"' + String(s).replace(/["\\$`]/g, 
 const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Nautilus and Caja pass the selection in an environment variable (full paths, one a line), else
-// as names relative to the folder: either way the script hands TwinDesk absolute paths.
+// as names relative to the folder: either way the script hands BeckScreen absolute paths.
 function script(name) {
   return `#!/bin/sh
-# TwinDesk: send the selected files to ${name.replace(/\n/g, ' ')} (made by TwinDesk, ${ARG})
+# BeckScreen: send the selected files to ${name.replace(/\n/g, ' ')} (made by BeckScreen, ${ARG})
 set -f
 IFS='
 '
@@ -66,22 +66,22 @@ class SendTo {
     const name = peer ? String(peer).replace(/[/\\\x00-\x1f]/g, '_').replace(/^\.+/, '').slice(0, 80) : '';
     if (name === this.name) return;
     this.name = name;
-    const label = 'Send to ' + name + ' (TwinDesk)';
+    const label = 'Send to ' + name + ' (BeckScreen)';
     const exec = launcher().map(desk).join(' ') + ' ' + ARG + ' %F';
     try {
       // Scripts menus: the file name is the label.
       for (const [dir, cmd] of [[path.join(DATA, 'nautilus', 'scripts'), 'nautilus'], [path.join(CONFIG, 'caja', 'scripts'), 'caja']]) {
-        this._clear(dir, (f) => f.endsWith(' (TwinDesk)'));
+        this._clear(dir, (f) => f.endsWith(' (BeckScreen)'));
         if (name && installed(cmd)) write(path.join(dir, label), script(name), 0o755);
       }
-      const nemo = path.join(DATA, 'nemo', 'actions', 'twindesk-send.nemo_action');
+      const nemo = path.join(DATA, 'nemo', 'actions', 'beckscreen-send.nemo_action');
       if (name && installed('nemo')) {
-        write(nemo, `[Nemo Action]\nName=${label}\nComment=Send the selected files with TwinDesk (${ARG})\nExec=${exec}\nIcon-Name=document-send\nSelection=notnone\nExtensions=any;\n`, 0o644);
+        write(nemo, `[Nemo Action]\nName=${label}\nComment=Send the selected files with BeckScreen (${ARG})\nExec=${exec}\nIcon-Name=document-send\nSelection=notnone\nExtensions=any;\n`, 0o644);
       } else rm(nemo);
       // Dolphin: KDE Frameworks 6 and 5 look in different folders; service menus must be executable.
-      const service = `[Desktop Entry]\nType=Service\nMimeType=all/all;\nActions=twindeskSend;\nX-KDE-Priority=TopLevel\n\n[Desktop Action twindeskSend]\nName=${label}\nIcon=document-send\nExec=${exec}\n`;
+      const service = `[Desktop Entry]\nType=Service\nMimeType=all/all;\nActions=beckscreenSend;\nX-KDE-Priority=TopLevel\n\n[Desktop Action beckscreenSend]\nName=${label}\nIcon=document-send\nExec=${exec}\n`;
       for (const dir of [path.join(DATA, 'kio', 'servicemenus'), path.join(DATA, 'kservices5', 'ServiceMenus')]) {
-        const f = path.join(dir, 'twindesk-send.desktop');
+        const f = path.join(dir, 'beckscreen-send.desktop');
         if (name && installed('dolphin')) write(f, service, 0o755);
         else rm(f);
       }
@@ -91,7 +91,7 @@ class SendTo {
     }
   }
 
-  // Our scripts in a Scripts folder: the ones that run TwinDesk with --send-files.
+  // Our scripts in a Scripts folder: the ones that run BeckScreen with --send-files.
   _clear(dir, match) {
     let names = [];
     try { names = fs.readdirSync(dir); } catch (_) { return; }
@@ -110,7 +110,7 @@ class SendTo {
     const ours = new RegExp('\\s*<action>(?:(?!</action>)[\\s\\S])*<unique-id>' + UCA_ID + '</unique-id>[\\s\\S]*?</action>', 'g');
     text = text.replace(ours, '');
     if (label) {
-      const action = `\n<action>\n\t<icon>document-send</icon>\n\t<name>${xml(label)}</name>\n\t<unique-id>${UCA_ID}</unique-id>\n\t<command>${xml(exec)}</command>\n\t<description>Send the selected files with TwinDesk</description>\n\t<patterns>*</patterns>\n\t<directories/>\n\t<audio-files/>\n\t<image-files/>\n\t<other-files/>\n\t<text-files/>\n\t<video-files/>\n</action>`;
+      const action = `\n<action>\n\t<icon>document-send</icon>\n\t<name>${xml(label)}</name>\n\t<unique-id>${UCA_ID}</unique-id>\n\t<command>${xml(exec)}</command>\n\t<description>Send the selected files with BeckScreen</description>\n\t<patterns>*</patterns>\n\t<directories/>\n\t<audio-files/>\n\t<image-files/>\n\t<other-files/>\n\t<text-files/>\n\t<video-files/>\n</action>`;
       if (!/<\/actions>/.test(text)) text = '<?xml version="1.0" encoding="UTF-8"?>\n<actions>\n</actions>\n';
       text = text.replace(/<\/actions>/, action + '\n</actions>');
     }

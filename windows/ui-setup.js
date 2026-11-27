@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Setup screen: a full page before the
 // tabs while something isn't ready: firewall and network profile (Fix, one UAC prompt), the
 // mouse and keyboard helper, and the display driver for Extend (optional). "Skip for now" is
@@ -22,13 +22,13 @@ UI.setup = (() => {
   const helperRow = UI.row(t('Mouse and keyboard helper'), '', [helperPill, helperDone]);
   const drvBtn = UI.button(t('Install'), () => api.installVdd(), 'small');
   const drvDone = done();
-  const drvRow = UI.row(t('TwinDesk virtual display'), '', [drvBtn, drvDone]);
+  const drvRow = UI.row(t('BeckScreen virtual display'), '', [drvBtn, drvDone]);
 
   const page = el('section', { class: 'setup-page', hidden: true }, [
     el('div', { class: 'app-mark', attrs: { 'aria-hidden': 'true' } }),
-    el('h1', { text: t('Set up TwinDesk') }),
+    el('h1', { text: t('Set up BeckScreen') }),
     el('p', { text: t('A few things before {me} can share with the other computer.') }),
-    UI.card('', [UI.row(t('Language'), t('Some pages are still in English. Changing the language restarts TwinDesk.'), [language])]),
+    UI.card('', [UI.row(t('Language'), t('Some pages are still in English. Changing the language restarts BeckScreen.'), [language])]),
     UI.card('', [fwRow, helperRow, drvRow]),
     el('div', { class: 'setup-foot' }, [
       el('span', { class: 'hint', text: t('You can change these later in General and Display.') }),
@@ -55,7 +55,7 @@ UI.setup = (() => {
     const h = s.kvmState.helper;
     const helperBad = s.setup.missing.includes('helper');
     helperRow.hidden = !shown.has('helper');
-    helperRow.setHint(helperBad ? t('{message}. Restart TwinDesk if it stays like this.', { message: t(h) }) : '');
+    helperRow.setHint(helperBad ? t('{message}. Restart BeckScreen if it stays like this.', { message: t(h) }) : '');
     helperPill.hidden = !helperBad;
     helperDone.hidden = helperBad;
 

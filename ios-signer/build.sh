@@ -1,8 +1,8 @@
 #!/bin/sh
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-# Builds the iOS signing helper for the apps: bin/<x64|arm64>/twindesk-ios-signer (shared/iossign-host.js
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# Builds the iOS signing helper for the apps: bin/<x64|arm64>/beckscreen-ios-signer (shared/iossign-host.js
 # looks there). `build.sh [x64|arm64]`, this machine's architecture when left out. Optional: an app
-# without it leaves iPhone app signing out. TWINDESK_SIGNER_ANY_IPA=1 builds the one that also installs
+# without it leaves iPhone app signing out. BECKSCREEN_SIGNER_ANY_IPA=1 builds the one that also installs
 # an IPA the person picks (the Mac and Linux apps; the Windows installer leaves it off, see build.cmd).
 set -e
 cd "$(dirname "$0")"
@@ -17,8 +17,8 @@ case "$(uname -s)-$ARCH" in
   *) echo "note: no iOS signing helper for $(uname -s) $ARCH" >&2; exit 0 ;;
 esac
 FEATURES=""
-[ -n "$TWINDESK_SIGNER_ANY_IPA" ] && FEATURES="--features any-ipa"
+[ -n "$BECKSCREEN_SIGNER_ANY_IPA" ] && FEATURES="--features any-ipa"
 cargo build --release --locked $FEATURES --target "$T"
 mkdir -p "bin/$ARCH"
-cp "target/$T/release/twindesk-ios-signer" "bin/$ARCH/twindesk-ios-signer"
-echo "ios-signer: bin/$ARCH/twindesk-ios-signer${FEATURES:+ (any IPA)}"
+cp "target/$T/release/beckscreen-ios-signer" "bin/$ARCH/beckscreen-ios-signer"
+echo "ios-signer: bin/$ARCH/beckscreen-ios-signer${FEATURES:+ (any IPA)}"

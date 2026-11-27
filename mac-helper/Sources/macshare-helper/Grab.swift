@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Apps › Move windows (mac/appsend.js, shared/movewin.js): the move key held (Right Command
 // unless another is chosen), a click on a window grabs it. The click never reaches the app (the tap
 // swallows it, or the injector doesn't post it), and the window follows the pointer through
@@ -21,7 +21,7 @@ final class WindowGrab {
   private(set) var pid = 0 // the grabbed window's process (kept after take: the event names it)
   private var off = CGPoint.zero // the pointer's place in the window
   private(set) var upPending = false // the left button's release is swallowed (its press was)
-  private let queue = DispatchQueue(label: "twindesk.grab")
+  private let queue = DispatchQueue(label: "beckscreen.grab")
   private let lock = NSLock()
   private var pending: (AXUIElement, CGPoint)?
   private var lastWhy = ""
@@ -45,7 +45,7 @@ final class WindowGrab {
     log("move windows: \(keys.isEmpty ? "off" : "hold \(name)")")
   }
 
-  // Held, by the click's own flags (they carry each side's bit; a key TwinDesk injected is only
+  // Held, by the click's own flags (they carry each side's bit; a key BeckScreen injected is only
   // there: macOS's key state never sees it), else by the keyboard's state.
   private func held(_ flags: UInt64) -> Bool {
     for k in keys where flags & k.device != 0 || CGEventSource.keyState(.combinedSessionState, key: k.code) { return true }

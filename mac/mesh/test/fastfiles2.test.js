@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The files engine in Multi-device (shared/meshfx2.js, shared/meshfx2-engine.js): files go through
 // it both ways with every session at once, and a device reaches only its own session's files.
 'use strict';
@@ -87,7 +87,7 @@ test('a device reaches only its own session\'s files; one leaving stops only its
     const served = aB.fx2v.serve('secret', p, 5000, () => {}).catch((e) => e); // for B
     await new Promise((r) => setTimeout(r, 50));
     const get = (token) => new Promise((resolve, reject) => {
-      const req = https.request({ host: '127.0.0.1', port: aB.ctx.fx2, path: '/twindesk/fx2/secret?i=0&off=0&len=5000&total=5000', method: 'GET', headers: { 'x-twindesk-fx': token }, rejectUnauthorized: false }, (res) => { res.resume(); res.on('end', () => resolve(res.statusCode)); });
+      const req = https.request({ host: '127.0.0.1', port: aB.ctx.fx2, path: '/beckscreen/fx2/secret?i=0&off=0&len=5000&total=5000', method: 'GET', headers: { 'x-beckscreen-fx': token }, rejectUnauthorized: false }, (res) => { res.resume(); res.on('end', () => resolve(res.statusCode)); });
       req.on('error', reject);
       req.end();
     });
@@ -102,7 +102,7 @@ test('a device reaches only its own session\'s files; one leaving stops only its
     aC.fx2v.reset();
     await new Promise((r) => setTimeout(r, 50));
     const keepGet = await new Promise((resolve, reject) => {
-      const req = https.request({ host: '127.0.0.1', port: aB.ctx.fx2, path: '/twindesk/fx2/keep?i=0&off=0&len=1000&total=1000', method: 'GET', headers: { 'x-twindesk-fx': aB.ctx.fx }, rejectUnauthorized: false }, (res) => { res.resume(); res.on('end', () => resolve(res.statusCode)); });
+      const req = https.request({ host: '127.0.0.1', port: aB.ctx.fx2, path: '/beckscreen/fx2/keep?i=0&off=0&len=1000&total=1000', method: 'GET', headers: { 'x-beckscreen-fx': aB.ctx.fx }, rejectUnauthorized: false }, (res) => { res.resume(); res.on('end', () => resolve(res.statusCode)); });
       req.on('error', reject);
       req.end();
     });

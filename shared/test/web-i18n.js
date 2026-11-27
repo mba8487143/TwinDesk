@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Web's translations (web/app.js tr(), web/lang/pick.js): every English text the page passes to
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Web's translations (web/app.js tr(), web/lang/pick.js): every English text the page passes to
 // tr() or trNodes() — and the phone app's pages it shows in a frame (android/…/assets/web: their t()
 // and data-i18n/aria-label/placeholder, through TD.tr) and the bridge — has a translation in every
 // web/lang/<language>.js, with the same {placeholders}, and nothing else is there.
@@ -42,8 +42,8 @@ if (process.argv.includes('--keys')) {
 const catalog = (lang) => {
   const win = {};
   new Function('window', fs.readFileSync(path.join(WEB, 'lang', `${lang}.js`), 'utf8'))(win);
-  assert.strictEqual(win.TwinDeskWeb.lang, lang, `${lang}.js says which language it is`);
-  return win.TwinDeskWeb.messages;
+  assert.strictEqual(win.BeckScreenWeb.lang, lang, `${lang}.js says which language it is`);
+  return win.BeckScreenWeb.messages;
 };
 
 const wanted = keys();

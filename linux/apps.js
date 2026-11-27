@@ -1,10 +1,10 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Mac apps on this computer (copy of windows/apps.js), main-process
 // side: the app list and launching for the Apps tab, and the per-app windows. Those windows are
 // opened by the Monitor 2 renderer (window.open, so they can show the same video stream, cropped);
 // here they get the app's title and icon. Each Mac app opened once gets a launcher in the app menu
-// (~/.local/share/applications/twindesk-mac-<hash>.desktop, "<App> (on <Mac>)") that starts
-// `twindesk --mac-app=<id>`, so it can be pinned to the dock / favourites like any app. Its windows
+// (~/.local/share/applications/beckscreen-mac-<hash>.desktop, "<App> (on <Mac>)") that starts
+// `beckscreen --mac-app=<id>`, so it can be pinned to the dock / favourites like any app. Its windows
 // never go full screen or past 1:1.
 const { app, BrowserWindow, nativeImage, screen: displays } = require('electron');
 const crypto = require('crypto');
@@ -104,7 +104,7 @@ class Apps {
     return crypto.createHash('sha1').update(id).digest('hex').slice(0, 10);
   }
 
-  // How this copy of TwinDesk opens one Mac app.
+  // How this copy of BeckScreen opens one Mac app.
   static command(id) {
     const base = process.env.APPIMAGE ? [process.env.APPIMAGE] : app.isPackaged ? [process.execPath] : [process.execPath, app.getAppPath()];
     return base.concat('--mac-app=' + id);
@@ -115,13 +115,13 @@ class Apps {
   }
 
   _desktopFile(id) {
-    return path.join(this.menuDir, 'twindesk-mac-' + Apps.key(id) + '.desktop');
+    return path.join(this.menuDir, 'beckscreen-mac-' + Apps.key(id) + '.desktop');
   }
 
   // The name of a Mac app we made a launcher for earlier (the list isn't loaded yet at start).
   _shortcutName(id) {
     try {
-      const m = /^X-TwinDesk-Name=(.*)$/m.exec(fs.readFileSync(this._desktopFile(id), 'utf8'));
+      const m = /^X-BeckScreen-Name=(.*)$/m.exec(fs.readFileSync(this._desktopFile(id), 'utf8'));
       return m ? m[1] : '';
     } catch (_) { return ''; }
   }
@@ -140,10 +140,10 @@ class Apps {
       fs.writeFileSync(this._desktopFile(id), [
         '[Desktop Entry]', 'Type=Application',
         'Name=' + clean(a.name),
-        'Comment=' + clean(a.name + ' on ' + this.peerName() + ' (TwinDesk)'),
+        'Comment=' + clean(a.name + ' on ' + this.peerName() + ' (BeckScreen)'),
         'Exec=' + Apps.command(id).map(q).join(' '),
         ...(icon ? ['Icon=' + icon] : []),
-        'Terminal=false', 'Categories=Network;RemoteAccess;', 'X-TwinDesk-Name=' + clean(a.name), '',
+        'Terminal=false', 'Categories=Network;RemoteAccess;', 'X-BeckScreen-Name=' + clean(a.name), '',
       ].join('\n'));
     } catch (e) {
       this.message = 'Couldn’t add ' + a.name + ' to the app menu: ' + e.message;

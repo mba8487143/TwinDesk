@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Tests for shared/lantype.js (#140): the interface on the other device's subnet, and its kind.
 // Run with: node shared/test/lantype.js
 'use strict';

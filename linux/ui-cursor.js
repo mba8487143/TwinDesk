@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Cursor tab: share the pointer across the screen edge. Two direction cards, the
 // crossing map (shared/kvm-map-ui.js: drag the other computer where it is; either side can change it)
 // and the live state below. Behaviour: kvm.js and windows-helper.
@@ -112,7 +112,7 @@ UI.tab({
       via.set(br.inputMode || (pset.input === 'phone' ? 'phone' : 'adb'));
       adbBtn.hidden = br.state === 'ready';
       viaRow.setHint(br.inputMode === 'auto' ? (br.state === 'ready' ? t('Auto: Full (ADB), wireless debugging is ready') : t('Auto: Limited until wireless debugging is set up'))
-        : br.input === 'phone' ? t('Limited: TwinDesk on the phone taps and types (its Accessibility service). Works over Wi-Fi, Wi-Fi Direct and Bluetooth, no developer options')
+        : br.input === 'phone' ? t('Limited: BeckScreen on the phone taps and types (its Accessibility service). Works over Wi-Fi, Wi-Fi Direct and Bluetooth, no developer options')
           : br.state === 'ready' ? t('Full (ADB): full control through wireless debugging') : t('ADB: full control through wireless debugging (not set up yet)'));
       // kvm.layout says where this computer is seen from the other one; the other one is opposite.
       const p = UI.peer(s);

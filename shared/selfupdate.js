@@ -1,17 +1,17 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// Updates TwinDesk where it is installed, without a reinstall (shared/updates.js finds the release
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// Updates BeckScreen where it is installed, without a reinstall (shared/updates.js finds the release
 // and its file; this downloads and installs that file):
 //
-//   mac       the DMG is mounted read-only, its TwinDesk.app copied next to this one and checked:
+//   mac       the DMG is mounted read-only, its BeckScreen.app copied next to this one and checked:
 //             a valid signature, the same bundle id, the release's version, and above all the same
-//             designated requirement as this app (the "TwinDesk Self-Signed" certificate). macOS
+//             designated requirement as this app (the "BeckScreen Self-Signed" certificate). macOS
 //             keeps Screen Recording, Accessibility and the other permissions by that requirement
 //             and the app's path, so the new app is swapped in at the same path once this one has
 //             quit, and nothing is asked again. A different signer (an ad-hoc repair, a self-built
 //             app) is refused: the DMG is opened instead, as before.
 //   win       the release's NSIS installer runs silently (/S --updated --force-run): one UAC prompt,
-//             as the installer is per-machine; it closes TwinDesk, replaces the app folder and
-//             starts the new version. Declined: this TwinDesk keeps running.
+//             as the installer is per-machine; it closes BeckScreen, replaces the app folder and
+//             starts the new version. Declined: this BeckScreen keeps running.
 //   appimage  the new AppImage replaces the file this one runs from ($APPIMAGE), then a restart.
 //   deb       apt-get (dpkg without it) installs the .deb through pkexec (the system's password
 //             prompt), then a restart. Other Linux installs (AUR, Nix, a folder): not here.
@@ -62,7 +62,7 @@ class SelfUpdate {
     return '';
   }
 
-  // The .app this runs from (…/TwinDesk.app/Contents/MacOS/TwinDesk).
+  // The .app this runs from (…/BeckScreen.app/Contents/MacOS/BeckScreen).
   bundle() {
     const b = path.resolve(process.execPath, '..', '..', '..');
     return /\.app$/i.test(b) ? b : '';
@@ -94,7 +94,7 @@ class SelfUpdate {
     // Older downloads go: one update's file at a time.
     for (const f of fs.readdirSync(this.dir)) { try { fs.rmSync(path.join(this.dir, f), { recursive: true, force: true }); } catch {} }
     const part = `${file}.part`;
-    const res = await this.fetch(d.url, { headers: { 'User-Agent': 'TwinDesk' }, redirect: 'follow' });
+    const res = await this.fetch(d.url, { headers: { 'User-Agent': 'BeckScreen' }, redirect: 'follow' });
     if (!res.ok || !res.body) throw new Error(`The download failed (${res.status})`);
     const total = Number(res.headers.get('content-length')) || d.size || 0;
     const out = fs.createWriteStream(part);
@@ -142,15 +142,15 @@ class SelfUpdate {
     if (this.kind === 'win') return this._win(file);
     if (this.kind === 'appimage') return this._appimage(file);
     if (this.kind === 'deb') return this._deb(file);
-    throw new Error('This copy of TwinDesk can’t update itself');
+    throw new Error('This copy of BeckScreen can’t update itself');
   }
 
   // ---- macOS ----
 
   async _mac(dmg, version) {
     const app = this.bundle();
-    const mount = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-update-'));
-    const staged = path.join(path.dirname(app), `.TwinDesk-update-${process.pid}.app`);
+    const mount = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-update-'));
+    const staged = path.join(path.dirname(app), `.BeckScreen-update-${process.pid}.app`);
     fs.rmSync(staged, { recursive: true, force: true });
     const a = await run('/usr/bin/hdiutil', ['attach', dmg, '-nobrowse', '-readonly', '-noautoopen', '-mountpoint', mount]);
     if (a.code !== 0) throw new Error('The disk image didn’t open');
@@ -182,7 +182,7 @@ class SelfUpdate {
       'rm -rf "$new"',
       'open "$app"',
     ].join('\n');
-    const p = spawn('/bin/sh', ['-c', script, 'twindesk-update', String(process.pid), app, staged], { detached: true, stdio: 'ignore' });
+    const p = spawn('/bin/sh', ['-c', script, 'beckscreen-update', String(process.pid), app, staged], { detached: true, stdio: 'ignore' });
     p.unref();
     this.log(`swapping in ${version} at ${app} after quitting`);
     setTimeout(() => this.app.quit(), 300);
@@ -197,7 +197,7 @@ class SelfUpdate {
     const m = /designated => (.+)/.exec(d.out + d.err);
     const req = m ? m[1].trim() : '';
     // Ad-hoc (cdhash) requirements change with every build: permissions would be asked again.
-    if (!req || /\bcdhash\b/.test(req)) throw new Error('This TwinDesk is signed ad hoc: macOS would ask for its permissions again, so update it from the disk image');
+    if (!req || /\bcdhash\b/.test(req)) throw new Error('This BeckScreen is signed ad hoc: macOS would ask for its permissions again, so update it from the disk image');
     const same = await run('/usr/bin/codesign', ['--verify', '--test-requirement', `=${req}`, staged]);
     if (same.code !== 0) throw new Error('The new version is signed differently: macOS would ask for its permissions again, so update it from the disk image');
     const plist = path.join(staged, 'Contents', 'Info.plist');
@@ -221,7 +221,7 @@ class SelfUpdate {
     p.on('error', (e) => this.log('installer did not start', e && e.message));
     p.unref();
     this.log(`running ${path.basename(setup)} silently`);
-    // The installer closes TwinDesk itself (installer.nsh: customCheckAppRunning) and starts the
+    // The installer closes BeckScreen itself (installer.nsh: customCheckAppRunning) and starts the
     // new one; a declined UAC prompt leaves this one running.
   }
 

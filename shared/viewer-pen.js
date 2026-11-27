@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A pen in a desktop screen viewer (a Windows or Linux touch screen's stylus, a drawing tablet, an
 // Apple Pencil over Sidecar): a pen on the other computer too, with its pressure, tilt and eraser
 // (in.mm/md/mu with `pen`, shared/protocol.js P.penOf), not the mouse the system makes of it. The

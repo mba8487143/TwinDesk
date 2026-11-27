@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The one session this Mac has, whichever side opened it:
 //   host  — a PC or a Mac connected to our server (server.js), the usual case;
 //   guest — we connected to another Mac (link.js).
@@ -46,7 +46,7 @@ class Peer extends EventEmitter {
     }
     server.https.on('request', (req, res) => {
       if (this.fx.request(req, res)) return;
-      if (this.drive && this.drive(req, res)) return; // TwinDesk Drive, while it's on (shared/drive-link.js)
+      if (this.drive && this.drive(req, res)) return; // BeckScreen Drive, while it's on (shared/drive-link.js)
       if (require('../shared/nativescreen.js').NativeScreen.request(req, res)) return; // a phone's own screen (Mirroring › Native)
       res.writeHead(404);
       res.end();

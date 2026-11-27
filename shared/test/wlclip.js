@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // linux/wlclip.js with wl-paste / wl-copy faked: when it's used (#97), and the clipboard calls
 // clip.js, fclip.js, clipimage.js and eclip.js make through it.
 // Run with: node shared/test/wlclip.js

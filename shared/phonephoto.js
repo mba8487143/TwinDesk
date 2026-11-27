@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Camera › Take a photo with the phone (Mac, Windows, Linux; an Android phone): the phone's own
 // camera app opens (cam.capture, the phone's CaptureActivity.kt, as Explorer's Capture from phone
 // on Windows), the photo taken comes here as a received file, and it's put on the clipboard as a

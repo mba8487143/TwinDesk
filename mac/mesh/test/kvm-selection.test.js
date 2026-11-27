@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Selecting a device on the Mac no longer turns off what runs with another one (#245): real Kvm instances
 // (mac/mesh/kvm.js) with fake helpers on real sockets, C - A - B in a row. The settings hold the selected
 // device's pair (PairSync); every other device goes by settings.pairSync[id] (shared/pairfor.js).
@@ -17,7 +17,7 @@ const LayoutSync = require('../layout-sync.js');
 const { runTests } = require('../../../windows/mesh/test/lib/run.js');
 const { node: baseNode, close, waitFor, pair, hello, memoryStorage } = require('./lib/mesh.js');
 
-store.init(fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-kvm-chain-')));
+store.init(fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-kvm-chain-')));
 
 const T = P.T;
 const TRIANGLE = [['A', 'B'], ['A', 'C'], ['B', 'C']];

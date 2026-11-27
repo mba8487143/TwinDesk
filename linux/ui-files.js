@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Files tab (copy of windows/ui-files.js): Send files (drop zone + Choose…) and copy/paste files
 // with shortcuts, then two direction cards — files and the other computer's folder coming here,
 // files and this computer's folder going there — then transfers. Drags across the edge, Monitor 2
@@ -77,7 +77,7 @@ UI.tab({
     const cancelBtn = UI.button(I18n.t('Cancel'), () => api.cancelDrop(), 'small');
     const outRow = UI.row('', '', [cancelBtn], { literal: true });
     const inRow = UI.row('', '', [], { literal: true });
-    // TwinDesk Drive (shared/ui-drive.js): one-to-one and Multi-device alike; hidden where the state has none.
+    // BeckScreen Drive (shared/ui-drive.js): one-to-one and Multi-device alike; hidden where the state has none.
     const drive = UI.driveCard ? UI.driveCard(api, { tilde: (p) => String(p || '').replace(/^\/home\/[^/]+/, '~'), manager: '' }) : null;
     body.append(
       UI.card('', [sendRow, zone], { cls: 'keep-on' }),

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // General tab (same cards as the PC's): open at login, the switching popup, firewall self-check
 // (+ Fix), wake from the network, the desktop session and input access (Wayland), the
 // helper, Bluetooth for devices not on this network, this computer and Quit (some desktops have
@@ -57,7 +57,7 @@ UI.tab({
     const tailSw = UI.switch((v) => api.setNet({ tailscale: v }), { label: t('Connect through Tailscale') });
     const tailRow = UI.row(t('Connect through Tailscale'), '', [tailSw]);
     const tailHere = UI.row(t('This computer on Tailscale'), '', []);
-    const tailHow = UI.row(t('How to set it up'), t('To connect away from home, also from a phone on mobile data: install Tailscale on both devices and sign in to the same account. Pair them once on the same network, or with Connect by address and the other one’s Tailscale address (100.x.y.z). Afterwards, while Tailscale is on, TwinDesk reconnects through it when the other device isn’t on this network.'), []);
+    const tailHow = UI.row(t('How to set it up'), t('To connect away from home, also from a phone on mobile data: install Tailscale on both devices and sign in to the same account. Pair them once on the same network, or with Connect by address and the other one’s Tailscale address (100.x.y.z). Afterwards, while Tailscale is on, BeckScreen reconnects through it when the other device isn’t on this network.'), []);
     const bleWifiSw = UI.switch((v) => api.setNet({ bleWifiOff: v }), { label: t('Turn off Bluetooth on Wi-Fi connections') });
     const bleWifiRow = UI.row(t('Turn off Bluetooth on Wi-Fi connections'), '', [bleWifiSw]);
     // Hosting Wi-Fi Direct beside this computer's own Wi-Fi network (wifi.js: a second interface, set up as root once).
@@ -73,7 +73,7 @@ UI.tab({
     const media = UI.mediaControlsRow(); // a phone's media controls on the Phone page (shared/ui-nowplaying.js)
     // Appearance: the phone's wallpaper (settings.phone.wallpaper, was on the Phone page).
     const wallSw = UI.switch((v) => api.setPhone({ wallpaper: v }), { label: t('Show the phone’s wallpaper') });
-    const wallRow = UI.row(t('Show the phone’s wallpaper'), t('On its tile and Overview. TwinDesk on the phone reads it once wireless debugging is set up'), [wallSw]);
+    const wallRow = UI.row(t('Show the phone’s wallpaper'), t('On its tile and Overview. BeckScreen on the phone reads it once wireless debugging is set up'), [wallSw]);
     // Overview: what it shows (settings.ui.overview).
     const parts = [['media', t('Now playing'), t('What plays on the phone, with its controls')], ['qs', t('Quick actions'), t('Wi-Fi, Bluetooth, torch, Do not disturb and more, with volume and ringer')],
       ['notifs', t('Latest notifications'), t('The newest few, with Copy for one-time codes')], ['apps', t('Most used apps'), t('The phone’s most used apps this week')],
@@ -123,10 +123,10 @@ UI.tab({
         media.el,
       ]),
       UI.card(t('Language'), [
-        UI.row(t('Language'), t('Some pages are still in English. Changing the language restarts TwinDesk.'), [language]),
+        UI.row(t('Language'), t('Some pages are still in English. Changing the language restarts BeckScreen.'), [language]),
       ]),
       UI.card(t('Tutorial'), [
-        UI.row(t('Tour of TwinDesk'), t('How to install TwinDesk on your other device, connect it, and what each page does.'), [UI.button(t('Show the tour'), () => window.Tour && Tour.start(), 'small')]),
+        UI.row(t('Tour of BeckScreen'), t('How to install BeckScreen on your other device, connect it, and what each page does.'), [UI.button(t('Show the tour'), () => window.Tour && Tour.start(), 'small')]),
         UI.row(t('What’s new'), t('What came in this version.'), [UI.button(t('Show'), () => window.Tour && Tour.news(), 'small')]),
       ]),
       UI.card(t('Overview'), partRows),
@@ -138,7 +138,7 @@ UI.tab({
       ...(modules.card ? [modules.card] : []),
       UI.card(t('Advanced'), [protoRow, ...engines.rows]),
       UI.card(t('Quit'), [
-        UI.row(t('Quit TwinDesk'), t('Stops sharing until you open it again'), [UI.button(t('Quit'), () => api.quit(), 'small')]),
+        UI.row(t('Quit BeckScreen'), t('Stops sharing until you open it again'), [UI.button(t('Quit'), () => api.quit(), 'small')]),
       ], { cls: 'keep-on' }),
     ]);
     body.append(sections);
@@ -203,12 +203,12 @@ UI.tab({
       inLeave.hidden = !(a.group && a.scoped);
       inRemove.hidden = !(a.scoped || a.group || a.stale) || (a.group && a.scoped); // one button at a time
       inRow.setHint(ss.inputNote ? t(ss.inputNote)
-        : a.group && a.scoped ? t('Your account is in the input group: every program you run can read the keyboard. TwinDesk doesn’t need that')
-          : a.group ? t('Works through the input group, which lets every program you run read the keyboard. Fix gives that to the TwinDesk helper alone; then leave the group')
-            : ok ? t('Only the TwinDesk helper reads the mouse and keyboard (to cross over and for the hotkey) and injects through uinput. Remove undoes it')
-              : a.stale ? t('TwinDesk was updated: Fix once more for its new helper (asks for your password)')
+        : a.group && a.scoped ? t('Your account is in the input group: every program you run can read the keyboard. BeckScreen doesn’t need that')
+          : a.group ? t('Works through the input group, which lets every program you run read the keyboard. Fix gives that to the BeckScreen helper alone; then leave the group')
+            : ok ? t('Only the BeckScreen helper reads the mouse and keyboard (to cross over and for the hotkey) and injects through uinput. Remove undoes it')
+              : a.stale ? t('BeckScreen was updated: Fix once more for its new helper (asks for your password)')
                 : a.uinput ? t('Can be controlled, but can’t read the mouse and keyboard to cross over')
-                  : t('Needed to share the mouse and keyboard on Wayland. Fix gives that to the TwinDesk helper alone, not to your account. Asks for your password once'));
+                  : t('Needed to share the mouse and keyboard on Wayland. Fix gives that to the BeckScreen helper alone, not to your account. Asks for your password once'));
       inRow.hint.classList.toggle('bad', !!a.group && !ss.inputNote);
       const h = s.kvmState.helper;
       helperPill.textContent = h ? (h === 'starting' ? t('Starting…') : t('Not running')) : t('Running');
@@ -224,7 +224,7 @@ UI.tab({
       blePcSw.set(n.blePc === true);
       bleWifiSw.set(n.bleWifiOff !== false);
       tailSw.set(n.tailscale !== false);
-      tailRow.setHint(n.tailscale === false ? t('Off: only this network, Bluetooth and the cable') : t('When the other device isn’t on this network, TwinDesk tries its Tailscale address'));
+      tailRow.setHint(n.tailscale === false ? t('Off: only this network, Bluetooth and the cable') : t('When the other device isn’t on this network, BeckScreen tries its Tailscale address'));
       tailHere.setHint((n.tailnet || []).length ? n.tailnet.join(' · ') : t('Not on Tailscale now'));
       if (relayCard) relayCard.update(n.relay);
       bleWifiRow.setHint(n.bleWifiOff === false ? t('Bluetooth stays on beside the Wi-Fi, the way back if it drops')

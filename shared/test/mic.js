@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Audio › Microphone (shared/mic.js): it tells the other side whether it takes its microphone
 // (mic.policy), opens its hidden window only while a switch is on, starts sending only once the other
 // side accepts, stops when either side turns off or the link closes, and closes the window when both

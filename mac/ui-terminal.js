@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Terminal tab: shells both ways, no passwords — keys travel over the paired link.
 'use strict';
 
@@ -19,11 +19,11 @@ UI.tab({
     const outSw = UI.switch((v) => api.setTerminal({ connectPc: v }), { label: I18n.t('Open shells there') });
     const shellBtn = UI.button(I18n.t('Open'), () => api.openPcShell(), 'small');
     const outRow = UI.row(I18n.t('Open shells on {name} from {me}'), '', [outSw], { literalHint: true });
-    const cmdRow = UI.row(I18n.t('In Terminal'), '', [el('code', { class: 'mono', text: 'ssh twindesk' }), shellBtn]);
+    const cmdRow = UI.row(I18n.t('In Terminal'), '', [el('code', { class: 'mono', text: 'ssh beckscreen' }), shellBtn]);
     const inSw = UI.switch((v) => api.setTerminal({ allowPc: v }), { label: I18n.t('Allow shells here') });
     const inRow = UI.row(I18n.t('Let {name} open shells on {me}'), '', [inSw], { literalHint: true });
     const rl = UI.row(I18n.t('Remote Login'), '', [UI.button(I18n.t('Settings'), () => api.openSharingSettings(), 'small')]);
-    const how = UI.row(I18n.t('On {name}'), '', [el('code', { class: 'mono', text: 'ssh twindesk' })]);
+    const how = UI.row(I18n.t('On {name}'), '', [el('code', { class: 'mono', text: 'ssh beckscreen' })]);
     body.append(
       UI.pair(
         UI.dir('m2w', [outRow, cmdRow]),
@@ -37,12 +37,12 @@ UI.tab({
       const o = t.toPc || {};
       outSw.set(t.connectPc);
       shellBtn.hidden = !o.ready;
-      const WHY = { waiting: I18n.t('Waiting for {device}…', { device: pc }), not_allowed: I18n.t('Turned off on {device}', { device: pc }), remote_login_off: UI.peer(s).os === 'mac' ? I18n.t('Turn on Remote Login on {device}', { device: pc }) : I18n.t('Set up the SSH server in TwinDesk on {device}', { device: pc }),
+      const WHY = { waiting: I18n.t('Waiting for {device}…', { device: pc }), not_allowed: I18n.t('Turned off on {device}', { device: pc }), remote_login_off: UI.peer(s).os === 'mac' ? I18n.t('Turn on Remote Login on {device}', { device: pc }) : I18n.t('Set up the SSH server in BeckScreen on {device}', { device: pc }),
         bluetooth: I18n.t('The terminal doesn’t work over Bluetooth. Connect with Wi-Fi Direct, or join {device}’s network.', { device: pc }) };
       outRow.setHint(!t.connectPc ? '' : o.ready ? I18n.t('Ready, signed in as {user}', { user: o.user }) : WHY[o.why] || (o.why ? I18n.t('Not ready: {why}', { why: o.why }) : I18n.t('Waiting for {device}', { device: pc })));
       cmdRow.setHint('');
       inSw.set(t.allowPc);
-      inRow.setHint(!t.allowPc ? '' : t.installed ? I18n.t('Ready') : I18n.t('Turn on Terminal in TwinDesk on {device}', { device: pc }));
+      inRow.setHint(!t.allowPc ? '' : t.installed ? I18n.t('Ready') : I18n.t('Turn on Terminal in BeckScreen on {device}', { device: pc }));
       rl.setHint(t.remoteLogin ? I18n.t('On') : t.remoteLogin === false ? I18n.t('Off. Turn it on in Sharing settings.') : '');
     };
   },

@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A web device's camera and microphone here: the page offers (cam.offer / mic.offer), we answer.
-// The camera goes where every camera TwinDesk receives goes (shared/vcam-feed.js: the Camera tab's
-// picture and, with Virtual camera on, TwinDesk Camera); the microphone plays into a virtual audio
+// The camera goes where every camera BeckScreen receives goes (shared/vcam-feed.js: the Camera tab's
+// picture and, with Virtual camera on, BeckScreen Camera); the microphone plays into a virtual audio
 // cable when one is installed (apps take it as a microphone there), else the speakers.
 'use strict';
 
@@ -9,7 +9,7 @@ const api = window.webrecv;
 const video = document.getElementById('v');
 const audio = document.getElementById('a');
 const feed = window.CamOut ? window.CamOut() : null;
-const CABLE = /CABLE Input|VB-Audio|BlackHole|Loopback Audio|Soundflower|Virtual Cable|TwinDesk Microphone/i;
+const CABLE = /CABLE Input|VB-Audio|BlackHole|Loopback Audio|Soundflower|Virtual Cable|BeckScreen Microphone/i;
 const conns = { cam: null, mic: null };
 let stopFeed = () => {};
 

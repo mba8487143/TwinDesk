@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The phone's copies reaching the computer with TwinDesk in the background there (#257). They come
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The phone's copies reaching the computer with BeckScreen in the background there (#257). They come
 // from scrcpy's control session (clipboard_autosync: Android tells the shell of each copy), which
 // never fires on some phones (seen on a Galaxy S26 Ultra, Android 17): only what the phone's app sent
 // while it was open reached the computer. A copy the app sends that scrcpy didn't report is that
@@ -23,7 +23,7 @@ function clipWatch(bridge) {
     const t = setTimeout(() => {
       if (timer || bridge.lastPhoneClip === m.text || bridge.control !== c || c.closed) return;
       bridge.lastPhoneClip = m.text;
-      console.log('[phone] the phone’s copies don’t reach TwinDesk in the background: asking for them every 1.5 s');
+      console.log('[phone] the phone’s copies don’t reach BeckScreen in the background: asking for them every 1.5 s');
       timer = setInterval(() => {
         const s = bridge.control;
         if (!s || s.closed) return;

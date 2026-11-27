@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Notifications tab: the other computer's notifications here as Windows
-// toasts from TwinDesk, and this PC's on the other computer (read from Windows' notification
+// toasts from BeckScreen, and this PC's on the other computer (read from Windows' notification
 // database by the helper). Two direction cards, then the apps seen sending.
 'use strict';
 
@@ -41,7 +41,7 @@ UI.tab({
       pair.update(s);
       note.set('');
       hideSw.set(n.hideText);
-      recvRow.setHint(n.receive && n.shown ? I18n.t('{count} shown', { count: n.shown }) : I18n.t('As desktop notifications, from TwinDesk'));
+      recvRow.setHint(n.receive && n.shown ? I18n.t('{count} shown', { count: n.shown }) : I18n.t('As desktop notifications, from BeckScreen'));
       sendRow.setHint(n.readable === false ? I18n.t('Can’t read this desktop’s notifications (dbus-monitor missing)')
         : !n.send ? '' : !connected ? I18n.t('Also switches it on the other computer') : n.sent ? I18n.t('{count} sent', { count: n.sent }) : I18n.t('As native notifications there'));
       const k = JSON.stringify([n.apps.map((a) => a.app), n.muted]);

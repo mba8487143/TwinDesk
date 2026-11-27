@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Where the video playing in a browser here is, for ReZume's video handoff (shared/rezume.js): the
 // other device opens the same video at the same second. From the system's media controls:
-// Windows' media session (TwinDesk's helper, deckMedia: no PowerShell), Linux's MPRIS
+// Windows' media session (BeckScreen's helper, deckMedia: no PowerShell), Linux's MPRIS
 // (shared/mpris.js over D-Bus). The Mac has no system-wide position an app may read: the browser in front is asked
 // through Apple Events instead (Safari, Chrome, Edge, Brave, Vivaldi, Opera, Arc), which works only
 // where the browser allows JavaScript from Apple Events (its Develop / View › Developer menu); null

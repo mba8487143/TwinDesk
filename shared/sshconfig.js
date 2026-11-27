@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The `Host twindesk` entry in ~/.ssh/config, so `ssh twindesk` opens a shell on the paired
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The `Host beckscreen` entry in ~/.ssh/config, so `ssh beckscreen` opens a shell on the paired
 // computer on every OS. Only our marked block is touched; the rest of the file stays byte for byte,
 // and a one-time backup is kept. Blocks written by older versions (`macshare-pc`) are removed too.
 'use strict';
@@ -8,11 +8,11 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const ALIAS = 'twindesk';
+const ALIAS = 'beckscreen';
 const SSH_DIR = path.join(os.homedir(), '.ssh');
 const CONFIG = path.join(SSH_DIR, 'config');
-const BEGIN = '# >>> twindesk (managed by TwinDesk, do not edit)';
-const END = '# <<< twindesk';
+const BEGIN = '# >>> beckscreen (managed by BeckScreen, do not edit)';
+const END = '# <<< beckscreen';
 const OLD = [['# >>> macshare', '# <<< macshare']];
 
 // A value for the config file, quoted when it has spaces (Windows paths often do).
@@ -54,7 +54,7 @@ function setHost(host) {
   }
   if (text === before) return;
   fs.mkdirSync(SSH_DIR, { recursive: true, mode: 0o700 });
-  const backup = `${CONFIG}.before-twindesk`;
+  const backup = `${CONFIG}.before-beckscreen`;
   if (fs.existsSync(CONFIG) && !fs.existsSync(backup) && !fs.existsSync(`${CONFIG}.before-macshare`)) fs.copyFileSync(CONFIG, backup);
   const mode = fs.existsSync(CONFIG) ? fs.statSync(CONFIG).mode & 0o777 : 0o600;
   fs.writeFileSync(CONFIG, text, { mode });

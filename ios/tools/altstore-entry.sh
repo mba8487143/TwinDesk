@@ -10,13 +10,13 @@ DESC="${2:-}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
-gh release download "$TAG" -R InukaAsith/TwinDesk -p TwinDesk.ipa -D "$TMP"
-unzip -q "$TMP/TwinDesk.ipa" 'Payload/*.app/Info.plist' -d "$TMP/x"
+gh release download "$TAG" -R InukaAsith/TwinDesk -p BeckScreen.ipa -D "$TMP"
+unzip -q "$TMP/BeckScreen.ipa" 'Payload/*.app/Info.plist' -d "$TMP/x"
 PLIST="$(ls "$TMP"/x/Payload/*.app/Info.plist)"
 VER="$(plutil -extract CFBundleShortVersionString raw "$PLIST")"
 BUILD="$(plutil -extract CFBundleVersion raw "$PLIST")"
 MINOS="$(plutil -extract MinimumOSVersion raw "$PLIST")"
-SIZE="$(stat -f%z "$TMP/TwinDesk.ipa")"
+SIZE="$(stat -f%z "$TMP/BeckScreen.ipa")"
 
 python3 -I - "$ROOT/altstore.json" "$TAG" "$VER" "$BUILD" "$MINOS" "$SIZE" "$DESC" <<'PY'
 import json, sys, datetime
@@ -29,7 +29,7 @@ entry = {
     "buildVersion": build,
     "date": (old or {}).get("date") or datetime.date.today().isoformat(),
     "localizedDescription": desc or (old or {}).get("localizedDescription", ""),
-    "downloadURL": f"https://github.com/InukaAsith/TwinDesk/releases/download/{tag}/TwinDesk.ipa",
+    "downloadURL": f"https://github.com/InukaAsith/TwinDesk/releases/download/{tag}/BeckScreen.ipa",
     "size": int(size),
     "minOSVersion": minos,
 }

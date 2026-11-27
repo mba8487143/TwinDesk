@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/devctl.js Looking: a computer reads its own volume, Bluetooth… (PowerShell on Windows) every
 // minute only while the other side looks at its controls; with an older peer or a phone, as before.
 // Run with: node shared/test/devctl-looking.js

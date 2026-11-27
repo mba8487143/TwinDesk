@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The input lane (docs/protocol.md, capability `il`): pointer moves and input events over an
 // encrypted UDP socket next to the session's WSS, so a lost packet on Wi-Fi never holds the cursor
 // back the way TCP's head-of-line blocking does.
@@ -21,7 +21,7 @@
 //
 // Exports: InputLane (an EventEmitter: 'up', 'down', 'start', 'move' {route, mn, es, cx, cy},
 // 'event' msg), MoveTotals, MoveApply, EventOrder, LaneDrive, LaneDriven, seal, open, deriveKeys,
-// laneOff (the TWINDESK_NO_IL kill switch).
+// laneOff (the BECKSCREEN_NO_IL kill switch).
 'use strict';
 
 const crypto = require('crypto');
@@ -54,7 +54,7 @@ const WSS_HOLD_MAX = 4096; // a gap on WSS itself that never fills: past this ma
 // (tdv2, the default) uses this lane. Read at startup (main.js), so a change applies after a restart.
 let tcpOnly = false;
 const setLaneProtocol = (p) => { tcpOnly = p === 'tcp'; };
-const laneOff = () => tcpOnly || !!process.env.TWINDESK_NO_IL;
+const laneOff = () => tcpOnly || !!process.env.BECKSCREEN_NO_IL;
 
 function deriveKeys(keyHex, role) {
   const key = Buffer.from(keyHex, 'hex');
@@ -218,7 +218,7 @@ class InputLane extends EventEmitter {
   constructor(opts = {}) {
     super();
     this.role = opts.role || 'guest'; // which key we seal with: the host's or the guest's
-    this.loss = Number(process.env.TWINDESK_LANE_LOSS) || 0; // dev: drop this share of sent packets
+    this.loss = Number(process.env.BECKSCREEN_LANE_LOSS) || 0; // dev: drop this share of sent packets
     this.sock = null;
     this.family = 'udp6';
     this.port = 0;
@@ -268,7 +268,7 @@ class InputLane extends EventEmitter {
   // Resolves when it's settled (true: native now), so an app can hold its first session till then.
   useNative(helper) {
     if (this.native) return Promise.resolve(true);
-    if (laneOff() || process.env.TWINDESK_NO_TDFAST) return Promise.resolve(false);
+    if (laneOff() || process.env.BECKSCREEN_NO_TDFAST) return Promise.resolve(false);
     if (this.keys) {
       this._wantNative = helper; // after this session
       return Promise.resolve(false);
@@ -303,7 +303,7 @@ class InputLane extends EventEmitter {
   // that doesn't know numbered lanes (it doesn't answer with `lane`) leaves this the JS lane.
   useNativeLane(helper, id) {
     if (this.native || this._natPending || this._natAsking || !id) return Promise.resolve(false);
-    if (laneOff() || process.env.TWINDESK_NO_TDFAST) return Promise.resolve(false);
+    if (laneOff() || process.env.BECKSCREEN_NO_TDFAST) return Promise.resolve(false);
     if (!helper || typeof helper.request !== 'function') return Promise.resolve(false);
     let asked;
     try { asked = Promise.resolve(helper.request('lane', { op: 'bind', lane: id })); } catch (_) { return Promise.resolve(false); }

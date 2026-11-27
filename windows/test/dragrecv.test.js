@@ -17,7 +17,7 @@ Module._load = function(id, ...args) {
 const DragRecv = require('../dragrecv');
 Module._load = load;
 function fixture(t) {
-  root = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-drag-'));
+  root = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-drag-'));
   const dir = root, sent = [], events = [], fx = {};
   const link = Object.assign(new EventEmitter(), { send: m => { sent.push(m); return true; }, fx: { pressure() {}, receiver: h => { fx.hook = h; } } });
   const helper = Object.assign(new EventEmitter(), { send: (name, m) => events.push({ name, ...m }) });

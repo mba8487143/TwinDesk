@@ -20,7 +20,7 @@ Module._load = load;
 const tick = () => new Promise(r => setTimeout(r, 25));
 const deferred = () => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; };
 function fixture(t) {
-  tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-actions-'));
+  tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-actions-'));
   const dir = tempDir, sent = [], expected = [], requests = [];
   const link = Object.assign(new EventEmitter(), { status: { state: 'connected' }, bufferedAmount: 0, send: m => { sent.push(m); return true; } });
   const settings = { files: { dropToMac: true } };

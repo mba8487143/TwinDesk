@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/histkeeper.js: off keeps nothing; on, the clipboard's and notifications' new items are
 // kept and come back in the next session's lists only on unlock; Clear clears the kept ones.
 'use strict';

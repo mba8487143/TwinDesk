@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // General › Advanced › Hardware encoder (#133): the screen and app windows are encoded on the GPU
 // (Media Foundation) or, off, in software (OpenH264): Chromium's disable-webrtc-hw-encoding switch,
 // set at startup (so a change shows Restart). Kept in encoder.json, read before the app is ready by

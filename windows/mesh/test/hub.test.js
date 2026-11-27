@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // The hub (windows/hub.js) on real sockets: real Server, Pairing and LinkManager per node, the real
 // pairing protocol, a shared Mesh per node, and the pooled features (Clip, Notifs) over the hub's bus.
 // Run with: node windows/test/hub.test.js  (NODE_PATH and ELECTRON_OVERRIDE_DIST_PATH as in CI)
@@ -78,7 +78,7 @@ async function world(names, pairs, { clip = false, notifs = false } = {}) {
         helper: n.helper,
         settings: n.settings,
         save: () => {},
-        selfIds: ['TwinDesk.test'],
+        selfIds: ['BeckScreen.test'],
         peerName: () => '',
         onChange: () => {},
         onClick: () => {},

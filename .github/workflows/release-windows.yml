@@ -16,7 +16,7 @@ on:
         required: false
         default: main
       edition:
-        description: "normal: the installers and TwinDesk Portable. full-kvm: the Full KVM installers (docs/full-kvm.md), for their own release (e.g. v3.2.0-fullkvm), never the normal one: the updater, APT and winget would take them"
+        description: "normal: the installers and BeckScreen Portable. full-kvm: the Full KVM installers (docs/full-kvm.md), for their own release (e.g. v3.2.0-fullkvm), never the normal one: the updater, APT and winget would take them"
         type: choice
         options: [normal, full-kvm]
         default: normal
@@ -56,16 +56,16 @@ jobs:
         working-directory: windows
         run: npm install
 
-      # No WIN_CSC_* here: unsigned on purpose. TWINDESK_EDITION=full-kvm: windows-helper/build.cmd also
-      # builds the agent and the service, and the installers are TwinDesk-FullKVM-Setup-*.
+      # No WIN_CSC_* here: unsigned on purpose. BECKSCREEN_EDITION=full-kvm: windows-helper/build.cmd also
+      # builds the agent and the service, and the installers are BeckScreen-FullKVM-Setup-*.
       - name: Build the installers (x64 and arm64)
         working-directory: windows
         env:
-          TWINDESK_EDITION: ${{ inputs.edition == 'full-kvm' && 'full-kvm' || '' }}
+          BECKSCREEN_EDITION: ${{ inputs.edition == 'full-kvm' && 'full-kvm' || '' }}
         run: npm run dist -- x64 arm64
 
-      # TwinDesk Portable (windows/portable.js): the normal edition only.
-      - name: Build TwinDesk Portable (x64 and arm64)
+      # BeckScreen Portable (windows/portable.js): the normal edition only.
+      - name: Build BeckScreen Portable (x64 and arm64)
         if: inputs.edition != 'full-kvm'
         working-directory: windows
         run: npm run dist:portable -- x64 arm64
@@ -83,11 +83,11 @@ jobs:
       - name: Keep the installers with the run
         uses: actions/upload-artifact@v4
         with:
-          name: twindesk-windows-unsigned
+          name: beckscreen-windows-unsigned
           path: |
-            windows/dist/TwinDesk-Setup-*.exe
-            windows/dist/TwinDesk-FullKVM-Setup-*.exe
-            windows/dist/TwinDesk-Portable-*.exe
+            windows/dist/BeckScreen-Setup-*.exe
+            windows/dist/BeckScreen-FullKVM-Setup-*.exe
+            windows/dist/BeckScreen-Portable-*.exe
           if-no-files-found: error
 
       - name: Upload to the release
@@ -97,5 +97,5 @@ jobs:
         run: |
           pre=""; [ "${{ inputs.edition }}" = full-kvm ] && pre="--prerelease"
           gh release view "${{ inputs.tag }}" >/dev/null 2>&1 || gh release create "${{ inputs.tag }}" --draft $pre --target main --title "${{ inputs.tag }}" --notes ""
-          if [ "${{ inputs.edition }}" = full-kvm ]; then gh release upload "${{ inputs.tag }}" windows/dist/TwinDesk-FullKVM-Setup-*.exe --clobber
-          else gh release upload "${{ inputs.tag }}" windows/dist/TwinDesk-Setup-*.exe windows/dist/TwinDesk-Portable-*.exe --clobber; fi
+          if [ "${{ inputs.edition }}" = full-kvm ]; then gh release upload "${{ inputs.tag }}" windows/dist/BeckScreen-FullKVM-Setup-*.exe --clobber
+          else gh release upload "${{ inputs.tag }}" windows/dist/BeckScreen-Setup-*.exe windows/dist/BeckScreen-Portable-*.exe --clobber; fi

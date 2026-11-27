@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+<!-- BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
      The Microsoft Store's MSIX (installer/build.js store; windows/storepkg.js says what it changes).
      electron-builder fills the ${…} (identity and publisher: Partner Center › Product identity).
-     The app is in app\ (TwinDesk.exe, resources\app\… as the NSIS install).
+     The app is in app\ (BeckScreen.exe, resources\app\… as the NSIS install).
        desktop6      files and registry not virtualized: settings stay in %APPDATA%\MacShare, and the
                      elevated scripts, Explorer's menu and Send to see what the app writes
                      (unvirtualizedResources).
        no calls      no phone line capabilities (Partner Center doesn't grant them): the calls' sound
                      over Bluetooth is the NSIS install's only (storepkg.js; Calls says so).
-       alias         TwinDesk.exe, which shortcuts and the login item start (the app's folder changes
+       alias         BeckScreen.exe, which shortcuts and the login item start (the app's folder changes
                      with every update).
        firewall      the NSIS installer’s rules (installer.nsh), the package’s, kept up to date by Windows. -->
 <Package
@@ -49,12 +49,12 @@
       <Extensions>
         <uap3:Extension Category="windows.appExecutionAlias" Executable="${executable}" EntryPoint="Windows.FullTrustApplication">
           <uap3:AppExecutionAlias>
-            <desktop:ExecutionAlias Alias="TwinDesk.exe"/>
+            <desktop:ExecutionAlias Alias="BeckScreen.exe"/>
           </uap3:AppExecutionAlias>
         </uap3:Extension>
         <uap3:Extension Category="windows.protocol">
-          <uap3:Protocol Name="twindesk" Parameters="&quot;%1&quot;">
-            <uap:DisplayName>TwinDesk</uap:DisplayName>
+          <uap3:Protocol Name="beckscreen" Parameters="&quot;%1&quot;">
+            <uap:DisplayName>BeckScreen</uap:DisplayName>
           </uap3:Protocol>
         </uap3:Extension>
       </Extensions>

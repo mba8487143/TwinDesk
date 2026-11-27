@@ -1,14 +1,14 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// What plays on this computer, for TwinDesk Web's Now playing (shared/web/webhub.js opts.media) and
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// What plays on this computer, for BeckScreen Web's Now playing (shared/web/webhub.js opts.media) and
 // its lock-screen controls: read every few seconds while a web device is open (active(true)), and
 // Play, Pause, Next and Previous sent as the media keys (any player takes them).
 //   macOS: any app macOS shows in its own Now Playing (a browser's YouTube too), with the artwork:
-//   mac-helper's libtwindesk-nowplaying.dylib loaded into /usr/bin/perl (MediaRemote answers only
+//   mac-helper's libbeckscreen-nowplaying.dylib loaded into /usr/bin/perl (MediaRemote answers only
 //   Apple's own processes), which streams each change and takes the controls. Without it: Music
 //   and Spotify through AppleScript (only when they're running; nothing is launched).
 //   Linux: MPRIS over D-Bus (shared/mpris.js, gdbus; playerctl only where there's no gdbus).
 //   Windows: the system media session (the player Windows shows in its own volume flyout), read by
-//   TwinDesk's own helper (windows-helper/src/DeckMix.cs, deckMedia): no PowerShell or other
+//   BeckScreen's own helper (windows-helper/src/DeckMix.cs, deckMedia): no PowerShell or other
 //   program. Windows' main hands it over once (PcMedia.useHelper); without it nothing is read.
 // new PcMedia({key(code)}) — key presses one media key (MediaPlayPause, MediaTrackNext, …).
 // state() → {title, artist, album, playing, app} or {}; art() → a data: URL or ''; do(cmd); active(on).
@@ -20,7 +20,7 @@ const path = require('path');
 const { execFile, spawn } = require('child_process');
 const { EventEmitter } = require('events');
 
-const NOWPLAYING = path.join(__dirname, '..', '..', 'mac-helper', '.build', 'release', 'libtwindesk-nowplaying.dylib');
+const NOWPLAYING = path.join(__dirname, '..', '..', 'mac-helper', '.build', 'release', 'libbeckscreen-nowplaying.dylib');
 const PERL_LOAD = 'require DynaLoader; DynaLoader::dl_load_file($ARGV[0], 0) or die DynaLoader::dl_error(); sleep 1 while 1';
 
 const POLL_MS = 3000;
@@ -115,7 +115,7 @@ class PcMedia extends EventEmitter {
     this.poll();
   }
 
-  // macOS's Now Playing, a JSON line on each change (mac-helper/Sources/twindesk-nowplaying).
+  // macOS's Now Playing, a JSON line on each change (mac-helper/Sources/beckscreen-nowplaying).
   _stream() {
     let p;
     try { p = spawn('/usr/bin/perl', ['-e', PERL_LOAD, NOWPLAYING], { stdio: ['pipe', 'pipe', 'ignore'] }); } catch (_) { this.streamOk = false; return; }

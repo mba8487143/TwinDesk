@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Failed pairing attempts per address (hostpair.js): after too many, the host refuses new
 // pair.starts from that address for a while, so an attacker on the network can't keep asking.
 'use strict';

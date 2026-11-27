@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/outbox.js: files sent while away go to the device last connected when it's back (not to
 // another one), paused ones wait for Resume, a cut-off batch's rest goes again with cont, files gone
 // meanwhile are skipped, Keep files to send off keeps nothing, old ones are dropped, a restart keeps them.

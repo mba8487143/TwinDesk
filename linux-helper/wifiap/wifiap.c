@@ -1,18 +1,18 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// twindesk-wifiap: a second interface on the Wi-Fi adapter for hosting Wi-Fi Direct (linux/wifi.js)
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// beckscreen-wifiap: a second interface on the Wi-Fi adapter for hosting Wi-Fi Direct (linux/wifi.js)
 // while the adapter stays on its own network, for adapters that can be a station and an access
 // point at once (nl80211's interface combinations). Plain nl80211 over generic netlink, no libnl.
-//   twindesk-wifiap check <dev>  "yes" when <dev>'s adapter can do both at once, else "no" (no privileges needed)
-//   twindesk-wifiap add <dev>    an access point interface on <dev>'s adapter, beside it: prints its ifindex
-//   twindesk-wifiap del <dev>    removes it
-//   twindesk-wifiap bletimeout   every Bluetooth adapter: an LE link we open survives 5 s of silence
+//   beckscreen-wifiap check <dev>  "yes" when <dev>'s adapter can do both at once, else "no" (no privileges needed)
+//   beckscreen-wifiap add <dev>    an access point interface on <dev>'s adapter, beside it: prints its ifindex
+//   beckscreen-wifiap del <dev>    removes it
+//   beckscreen-wifiap bletimeout   every Bluetooth adapter: an LE link we open survives 5 s of silence
 //                                (the kernel's default is 420 ms: a phone or a Mac busy with Wi-Fi for
-//                                half a second dropped TwinDesk's link; Android and macOS use ~5 s)
-//   twindesk-wifiap version      WIFIAP_VERSION (linux/wifi.js installs it again when it differs)
+//                                half a second dropped BeckScreen's link; Android and macOS use ~5 s)
+//   beckscreen-wifiap version      WIFIAP_VERSION (linux/wifi.js installs it again when it differs)
 // It's created as twdap0 with an address of its own (<dev>'s, locally administered), and found by
 // that address after: udev may rename it (wlx<address> on USB adapters).
 // add, del and bletimeout need CAP_NET_ADMIN: installed once as root (linux/wifi.js setup(), through
-// pkexec) at /usr/local/libexec/twindesk-wifiap with that capability. It does nothing else: only
+// pkexec) at /usr/local/libexec/beckscreen-wifiap with that capability. It does nothing else: only
 // that one interface, only an access point, only on an adapter that already has a Wi-Fi interface;
 // and only that one Bluetooth default, only to that value.
 #include <dirent.h>
@@ -341,7 +341,7 @@ int main(int argc, char **argv) {
   }
   const char *dev = argc > 2 ? argv[2] : "";
   if ((strcmp(cmd, "check") && strcmp(cmd, "add") && strcmp(cmd, "del")) || !valid(dev)) {
-    fprintf(stderr, "usage: twindesk-wifiap check|add|del <wifi device> | bletimeout | version\n");
+    fprintf(stderr, "usage: beckscreen-wifiap check|add|del <wifi device> | bletimeout | version\n");
     return 2;
   }
   int e = open_nl80211();

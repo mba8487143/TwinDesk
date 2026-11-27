@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Fast files in Multi-device (mac|windows|linux/mesh): shared/fastfile.js once per session, as the
 // one-to-one app has it once for its one peer. Each session its own token (the guest's hello fx: 1,
 // the host's welcome fx: token); a request to our server goes to the session whose token it carries.
@@ -6,7 +6,7 @@
 // No unencrypted transfers (fxPlain).
 //
 //   const shared = hooks()                       the receivers' hooks, the same for every session, and
-//                                                  shared.fx2 (MeshFx2 | null: TWINDESK_NO_FX2)
+//                                                  shared.fx2 (MeshFx2 | null: BECKSCREEN_NO_FX2)
 //   sessionFx(session, shared)                   → its FastFiles; session._deliver(m, true) skips it,
 //                                                  session._fxSession() says what it needs
 //   route(list, req, res)                        the server's: true when a session took the request
@@ -71,7 +71,7 @@ function attachLink(shared, link) {
 }
 
 function route(list, req, res) {
-  const tok = req.headers['x-twindesk-fx'];
+  const tok = req.headers['x-beckscreen-fx'];
   if (!tok) return false;
   for (const s of list) if (s.hostUp && s.ctx.fx && s.ctx.fx === tok) return s.fx.request(req, res);
   return false;

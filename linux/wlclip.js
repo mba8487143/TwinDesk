@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The clipboard Linux's clipboard sharing reads and writes. On a Wayland desktop with the
 // data-control protocol (Hyprland, Sway and other wlroots ones, KDE Plasma) Electron's clipboard
 // neither sees other apps' copies nor reaches them, focused or not (#97): there it's wl-clipboard

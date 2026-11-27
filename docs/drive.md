@@ -1,11 +1,11 @@
-# TwinDesk Drive
+# BeckScreen Drive
 
 One folder kept the same on every device that turns it on, like a cloud drive with no cloud. Each
 device keeps a full copy, so it works offline. When two devices meet in a session, they swap what
 changed since they last met.
 
-It's in **File Sharing › TwinDesk Drive** on the Mac, Windows and Linux, in one-to-one mode and in
-Multi-device. The folder is `~/TwinDesk Drive` unless you choose another one.
+It's in **File Sharing › BeckScreen Drive** on the Mac, Windows and Linux, in one-to-one mode and in
+Multi-device. The folder is `~/BeckScreen Drive` unless you choose another one.
 
 ## Off means off
 
@@ -50,7 +50,7 @@ device in the middle (A meets B, later B meets C).
 - Recursive `fs.watch`, debounced 1.5 s, plus a full scan every 60 s.
 - A file written in the last 2 s is still being written, so it's looked at again later.
 - A file whose size and mtime match the index isn't hashed again.
-- Never synced: `.twindesk/`, `.DS_Store`, `._*`, `Thumbs.db`, `desktop.ini`, `Icon\r`, Office and
+- Never synced: `.beckscreen/`, `.DS_Store`, `._*`, `Thumbs.db`, `desktop.ini`, `Icon\r`, Office and
   LibreOffice lock files (`~$*`, `.~lock.*#`), unfinished downloads (`.crdownload`, `.part`,
   `.partial`, `.download`), and the system folders of removable drives.
 - Up to 100,000 files, 32 folders deep, paths up to 1,024 characters.
@@ -78,16 +78,16 @@ Messages (`shared/protocol.js`). An app without Drive ignores them:
 The bytes go over HTTPS on the session's port, the way fast files do (`shared/fastfile.js`).
 Only the host serves:
 
-- The guest `GET`s `/twindesk/drive/f?p=…&h=…` for what it downloads.
-- The guest `PUT`s `/twindesk/drive/u?id=…` for what the host asked for in `drive.want`.
+- The guest `GET`s `/beckscreen/drive/f?p=…&h=…` for what it downloads.
+- The guest `PUT`s `/beckscreen/drive/u?id=…` for what the host asked for in `drive.want`.
 - The guest pins the host's certificate (the paired fingerprint) before it sends anything,
   including the token.
-- Every request carries the session's fast-files token in `x-twindesk-drive`. The host checks the
+- Every request carries the session's fast-files token in `x-beckscreen-drive`. The host checks the
   token, that the request comes from the session's address, and that the other side said hello.
 - The server only serves a path that's in the index, at the hash asked for, and only if that's what
   is on disk now.
 
-Up to 4 files move at once. A download goes to `.twindesk/` inside the Drive folder, is checked
+Up to 4 files move at once. A download goes to `.beckscreen/` inside the Drive folder, is checked
 against its hash, and is renamed into place only if the file there didn't change meanwhile. A
 failed download is tried again with the next index (a `drive.hello` with `again` after 30 s).
 
@@ -99,7 +99,7 @@ kicks (`again`) and everything that waited goes.
 One engine and one index, and a link (`shared/drive-link.js`) to each connected computer, made when
 it comes up and dropped when it goes (`createMesh` in `shared/drive-host.js`, on the hub's bus).
 Phones never get one. Each link is the session's: guest or host, its own fast-files token. Our
-server's requests under `/twindesk/drive/` go to the link of the host session whose token they
+server's requests under `/beckscreen/drive/` go to the link of the host session whose token they
 carry; any other token is refused.
 
 A change adopted from one computer is sent on to the others, so two computers that each meet only

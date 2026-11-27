@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // System audio capture for "Mac sound on the PC" with ScreenCaptureKit (macOS 13+;
 // needs only Screen Recording). Writes raw PCM — 48 kHz, stereo, float32 interleaved — to fd 3
 // (a pipe main opened next to stdout), so audio never mixes with the JSON lines.
@@ -45,7 +45,7 @@ final class AudioCapture: NSObject, SCStreamOutput, SCStreamDelegate {
         cfg.width = 2 // ScreenCaptureKit always captures video too: keep it tiny and slow
         cfg.height = 2
         cfg.minimumFrameInterval = CMTime(value: 1, timescale: 1)
-        // TwinDesk's own processes left out (the app and its Electron helpers, which play the other
+        // BeckScreen's own processes left out (the app and its Electron helpers, which play the other
         // computer's sound): sharing sound both ways would otherwise send that sound straight back.
         let me = NSRunningApplication(processIdentifier: getppid())?.bundleIdentifier
         let ours = (content?.applications ?? []).filter { a in

@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Shared folders with a phone, both ways, for the Mac, PC and Linux apps (FolderShare.kt on the
 // phone). Made by phonehub.js while a phone is connected; on USB, Wi-Fi or Wi-Fi Direct, never
 // through Bluetooth: there the phone says it shares one (share.offer {on: false, wifi}), and Open
 // moves the session onto Wi-Fi Direct first (wifi(true), netlink.js), kept up while it's mounted.
-//   - The phone's folder here: the phone serves the folder chosen in TwinDesk there over WebDAV
+//   - The phone's folder here: the phone serves the folder chosen in BeckScreen there over WebDAV
 //     with TLS (share.offer {on, port, secret, name, cert}: its certificate comes through the
 //     session, so it's pinned) and this computer mounts it as the Mount page mounts the phone
 //     (Finder, a drive letter, GVFS: phonedrive.js's mounter) through a proxy on 127.0.0.1 here,
@@ -171,7 +171,7 @@ class FolderShare extends EventEmitter {
       const url = `http://127.0.0.1:${local}/${secret}/${encodeURIComponent(name)}`;
       this.mountHost = '127.0.0.1';
       this.mountPort = local;
-      this.mountPath = await this.mounter.mount(url, { user: 'twindesk', password: secret, port: local, host: '127.0.0.1', volume: name });
+      this.mountPath = await this.mounter.mount(url, { user: 'beckscreen', password: secret, port: local, host: '127.0.0.1', volume: name });
       this._set('', '');
       this.reveal();
     } catch (e) {
@@ -378,7 +378,7 @@ class FolderShare extends EventEmitter {
         return s.pipe(res);
       }
       case 'PUT file': {
-        const tmp = `${p}.twindesk-part`;
+        const tmp = `${p}.beckscreen-part`;
         const ok = await new Promise((resolve) => {
           const out = fs.createWriteStream(tmp);
           out.on('error', () => resolve(false));

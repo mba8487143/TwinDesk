@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The phone's Deck catalog and symbols (DeckCatalog.kt) are generated from the computer's
 // (shared/deck-catalog.js, shared/deck-icons.js): this checks they were regenerated after a change.
 // Run with: node shared/test/deck-android.js   (to fix: node android/tools/gen-deck.js)

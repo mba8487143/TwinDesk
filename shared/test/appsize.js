@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/appsize.js: multiples of 16, at least 320, no shape past 22:9.
 // Run with: node shared/test/appsize.js
 'use strict';

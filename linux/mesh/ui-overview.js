@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Overview tab (copy of windows/mesh/ui-overview.js): this computer's address and Connect by address on top, the
 // computers found nearby (always visible), the two computers, one switch per feature and
 // direction, and what is paired.
@@ -153,7 +153,7 @@ UI.tab({
     let devicesKey = '';
 
     const pairedList = el('div');
-    const webCard = UI.webConnCard ? UI.webConnCard() : null; // TwinDesk Web's paired devices (shared/ui-web.js)
+    const webCard = UI.webConnCard ? UI.webConnCard() : null; // BeckScreen Web's paired devices (shared/ui-web.js)
     body.append(
       UI.card('', [addrRow, ipRow]),
       UI.card(t('Found nearby'), [discRow, foundList, ...bleRows], { actions: [refresh] }),
@@ -190,7 +190,7 @@ UI.tab({
       const bad = l.state === 'identity_changed';
       status.textContent = bad ? t('This {kind} looks different now. Forget it and pair again.', { kind: t(p.kind) })
         : connected ? UI.fill(t(s.kvmState.message || '') || WHERE[s.input] || t('Connected'))
-          : s.peer ? t('Open TwinDesk on {name}.', { name: s.peer.name })
+          : s.peer ? t('Open BeckScreen on {name}.', { name: s.peer.name })
             : t('Pick a computer below, or connect by address.');
       status.classList.toggle('bad', bad);
       // Disconnected here or by the other side, taken over, or in use by another device.
@@ -258,7 +258,7 @@ UI.tab({
       const busy = !!s.pairing && s.pairing.phase !== 'failed';
       ipBtn.disabled = busy || !!asking;
       const failed = s.pairing && s.pairing.phase === 'failed';
-      ipRow.setHint(asking ? t('Looking for TwinDesk at {address}…', { address: asking }) : failed ? UI.fill(t(s.pairing.error || '')) : '');
+      ipRow.setHint(asking ? t('Looking for BeckScreen at {address}…', { address: asking }) : failed ? UI.fill(t(s.pairing.error || '')) : '');
       ipRow.hint.classList.toggle('bad', !asking && !!failed);
 
       // found nearby
@@ -294,7 +294,7 @@ UI.tab({
           r.classList.add('with-ico');
           return r;
         });
-        if (!rows.length && !blocked) rows.push(UI.row(t('Looking for computers…'), t('Open TwinDesk on the other computer.')));
+        if (!rows.length && !blocked) rows.push(UI.row(t('Looking for computers…'), t('Open BeckScreen on the other computer.')));
         foundList.replaceChildren(...rows);
         if (focus) focus.focus();
       }

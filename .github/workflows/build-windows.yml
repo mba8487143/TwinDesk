@@ -76,7 +76,7 @@ jobs:
 
       # Code signing by SignPath (free for open source, certificate by SignPath Foundation).
       # The unsigned installers go up as one workflow artifact; SignPath takes that zip, signs every
-      # TwinDesk-Setup-*.exe in it (artifact configuration "initial" in the TwinDesk project) and the
+      # BeckScreen-Setup-*.exe in it (artifact configuration "initial" in the BeckScreen project) and the
       # signed copies come back into windows/signed/. SIGNPATH_API_TOKEN: the "CI builds" user's token.
       # The app's version: SignPath checks that the installers' product version matches it.
       - name: Version
@@ -90,8 +90,8 @@ jobs:
         if: inputs.signing != 'none'
         uses: actions/upload-artifact@v4
         with:
-          name: twindesk-windows-unsigned
-          path: windows/dist/TwinDesk-Setup-*.exe
+          name: beckscreen-windows-unsigned
+          path: windows/dist/BeckScreen-Setup-*.exe
           if-no-files-found: error
 
       - name: Sign the installers (SignPath)
@@ -100,7 +100,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: 2b49db71-b908-47a9-a6f8-5af028126e05
-          project-slug: TwinDesk
+          project-slug: BeckScreen
           signing-policy-slug: ${{ inputs.signing }}
           artifact-configuration-slug: initial
           github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
@@ -116,16 +116,16 @@ jobs:
         run: |
           mkdir -p windows/out
           if [ "${{ inputs.signing }}" != "none" ]; then
-            cp windows/signed/TwinDesk-Setup-*.exe windows/out/
+            cp windows/signed/BeckScreen-Setup-*.exe windows/out/
           else
-            cp windows/dist/TwinDesk-Setup-*.exe windows/out/
+            cp windows/dist/BeckScreen-Setup-*.exe windows/out/
           fi
           ls -l windows/out
 
       - name: Upload the x64 installer
         uses: actions/upload-artifact@v4
         with:
-          name: twindesk-windows-x64
+          name: beckscreen-windows-x64
           path: |
             windows/out/*.exe
             !windows/out/*-arm64.exe
@@ -133,5 +133,5 @@ jobs:
       - name: Upload the arm64 installer
         uses: actions/upload-artifact@v4
         with:
-          name: twindesk-windows-arm64
+          name: beckscreen-windows-arm64
           path: windows/out/*-arm64.exe

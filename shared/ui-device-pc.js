@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Overview of another computer (Mac, PC and Linux), shown once one is connected; its tile at the
 // top of the sidebar opens it too. Before that, Connection is the start.
 //   Both computers and the link; Ring, Lock, Sleep, Wi-Fi Direct and Disconnect; Quick actions as
@@ -60,7 +60,7 @@
         for (const x of [hero.el, quick.el, media.el, pcCard, lower.el]) x.hidden = !on;
         if (!on) return;
         const p = UI.peer(s);
-        const ctl = s.peerCtl || null; // what the other side can do (deviceDo), null: an older TwinDesk
+        const ctl = s.peerCtl || null; // what the other side can do (deviceDo), null: an older BeckScreen
         const can = (k) => !!(ctl && ctl.can && ctl.can[k]);
         const ov = (s.ui && s.ui.overview) || {}; // General › Overview: what's left out
 
@@ -83,7 +83,7 @@
           [t('System'), s.peer && s.peer.osVersion],
           [t('Address'), (s.paired && s.paired.address) || (s.client && s.client.address)],
           [t('Link'), via],
-          ['TwinDesk', D.version(ctl)],
+          ['BeckScreen', D.version(ctl)],
         ]);
 
         // quick actions: its own (Ring, Lock, Sleep, Do not disturb, Bluetooth), sending files,

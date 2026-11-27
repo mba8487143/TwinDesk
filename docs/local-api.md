@@ -1,12 +1,12 @@
 # Local API
 
-General › Local API lets your own scripts and tools on the same computer use TwinDesk: send files
+General › Local API lets your own scripts and tools on the same computer use BeckScreen: send files
 to the connected device and put text on the clipboard. It's off until you switch it on, on the
 Mac, Windows and Linux (one-to-one, not Multi-device yet).
 
 ## Where it is
 
-While it's on, TwinDesk writes `local-api.json` in its own folder (the path is shown under the
+While it's on, BeckScreen writes `local-api.json` in its own folder (the path is shown under the
 switch), readable only by you:
 
 ```json
@@ -27,7 +27,7 @@ Every call needs `Authorization: Bearer <key>`. Bodies are JSON (`Content-Type: 
 | `POST /v1/clipboard` | `{"text": "…"}` | `{"ok": true}`; it then goes to the other device by Clipboard's own rules |
 
 ```sh
-f="$HOME/Library/Application Support/TwinDesk/local-api.json"   # the path under the switch
+f="$HOME/Library/Application Support/BeckScreen/local-api.json"   # the path under the switch
 url=$(jq -r .url "$f"); key=$(jq -r .key "$f")
 curl -s -H "Authorization: Bearer $key" "${url}status"
 curl -s -H "Authorization: Bearer $key" -H 'Content-Type: application/json' \

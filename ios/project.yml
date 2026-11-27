@@ -1,8 +1,8 @@
-# TwinDesk for iPhone and iPad. The Xcode project is generated from this file (XcodeGen), so it
+# BeckScreen for iPhone and iPad. The Xcode project is generated from this file (XcodeGen), so it
 # never has to be opened in Xcode: `xcodegen generate` then `./build.sh` (or the Build iOS workflow).
-name: TwinDesk
+name: BeckScreen
 options:
-  bundleIdPrefix: com.twindesk
+  bundleIdPrefix: com.beckscreen
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
@@ -19,18 +19,18 @@ settings:
     ENABLE_BITCODE: "NO"
     TARGETED_DEVICE_FAMILY: "1,2"
 targets:
-  TwinDesk:
+  BeckScreen:
     type: application
     platform: iOS
     sources:
-      - path: TwinDesk
+      - path: BeckScreen
         excludes: ["WebIOS/**"]
       # The Android app's pages (the computer's screen, the Remote, its sound), as they are: "web".
       - path: ../android/app/src/main/assets/web
         type: folder
         buildPhase: resources
       # This app's own pages (the camera): "WebIOS".
-      - path: TwinDesk/WebIOS
+      - path: BeckScreen/WebIOS
         type: folder
         buildPhase: resources
     dependencies:
@@ -40,8 +40,8 @@ targets:
         embed: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.twindesk.ios
-        INFOPLIST_FILE: TwinDesk/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.beckscreen.ios
+        INFOPLIST_FILE: BeckScreen/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: "NO"
@@ -52,12 +52,12 @@ targets:
     sources:
       - path: Broadcast
       # The app's language (no shared app group, so they follow the iPhone's language).
-      - path: TwinDesk/Core/I18n.swift
-      - path: TwinDesk/Lang
+      - path: BeckScreen/Core/I18n.swift
+      - path: BeckScreen/Lang
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.twindesk.ios.broadcast
+        PRODUCT_BUNDLE_IDENTIFIER: com.beckscreen.ios.broadcast
         INFOPLIST_FILE: Broadcast/Info.plist
         GENERATE_INFOPLIST_FILE: "NO"
         SKIP_INSTALL: "YES"
@@ -69,12 +69,12 @@ targets:
     sources:
       - path: Share
       # The app's language (no shared app group, so they follow the iPhone's language).
-      - path: TwinDesk/Core/I18n.swift
-      - path: TwinDesk/Lang
+      - path: BeckScreen/Core/I18n.swift
+      - path: BeckScreen/Lang
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.twindesk.ios.share
+        PRODUCT_BUNDLE_IDENTIFIER: com.beckscreen.ios.share
         INFOPLIST_FILE: Share/Info.plist
         GENERATE_INFOPLIST_FILE: "NO"
         SKIP_INSTALL: "YES"

@@ -1,10 +1,10 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// twindesk-pad: Remote › Real gamepad on Linux (linux/gamepad.js). A uinput gamepad, "TwinDesk
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// beckscreen-pad: Remote › Real gamepad on Linux (linux/gamepad.js). A uinput gamepad, "BeckScreen
 // Gamepad", with an Xbox 360 controller's ids and layout (the kernel's xpad driver's), so games and
 // SDL map it as one. Pad states come on stdin, 12 bytes each, little-endian: u16 buttons (A B X Y
 // LB RB Back Start L3 R3 Up Down Left Right, bits 0..13), i16 lx ly rx ry (y down), u8 lt rt. The
 // gamepad is there until stdin closes. Exit 2: /dev/uinput can't be opened.
-// twindesk-pad ds4: a PlayStation DualShock 4 instead (#266), with Sony's ids and the layout of the
+// beckscreen-pad ds4: a PlayStation DualShock 4 instead (#266), with Sony's ids and the layout of the
 // kernel's hid-playstation driver (Cross Circle Square Triangle, L2/R2 as buttons too), for games
 // that only take a PlayStation controller.
 #include <errno.h>
@@ -56,7 +56,7 @@ int main(int argc, char **argv) {
   const int ds4 = argc > 1 && strcmp(argv[1], "ds4") == 0;
   const int *keys = ds4 ? DS4_KEYS : KEYS;
   fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK);
-  if (fd < 0) { fprintf(stderr, "twindesk-pad: /dev/uinput: %s\n", strerror(errno)); return 2; }
+  if (fd < 0) { fprintf(stderr, "beckscreen-pad: /dev/uinput: %s\n", strerror(errno)); return 2; }
   ioctl(fd, UI_SET_EVBIT, EV_KEY);
   ioctl(fd, UI_SET_EVBIT, EV_ABS);
   for (int i = 0; i < 10; i++) ioctl(fd, UI_SET_KEYBIT, keys[i]);
@@ -66,7 +66,7 @@ int main(int argc, char **argv) {
   for (size_t i = 0; i < sizeof abs / sizeof abs[0]; i++) ioctl(fd, UI_SET_ABSBIT, abs[i]);
   if (axis(ABS_X, -32768, 32767, 128) || axis(ABS_Y, -32768, 32767, 128) || axis(ABS_RX, -32768, 32767, 128) || axis(ABS_RY, -32768, 32767, 128)
       || axis(ABS_Z, 0, 255, 0) || axis(ABS_RZ, 0, 255, 0) || axis(ABS_HAT0X, -1, 1, 0) || axis(ABS_HAT0Y, -1, 1, 0)) {
-    fprintf(stderr, "twindesk-pad: UI_ABS_SETUP: %s\n", strerror(errno));
+    fprintf(stderr, "beckscreen-pad: UI_ABS_SETUP: %s\n", strerror(errno));
     return 2;
   }
   struct uinput_setup setup;
@@ -75,9 +75,9 @@ int main(int argc, char **argv) {
   setup.id.vendor = ds4 ? 0x054c : 0x045e; // Sony : Microsoft
   setup.id.product = ds4 ? 0x09cc : 0x028e; // DualShock 4 (second model) : Xbox 360 Controller
   setup.id.version = ds4 ? 0x8111 : 0x0110; // hid-playstation's, as SDL's mapping for it expects
-  snprintf(setup.name, UINPUT_MAX_NAME_SIZE, ds4 ? "TwinDesk Wireless Controller" : "TwinDesk Gamepad");
+  snprintf(setup.name, UINPUT_MAX_NAME_SIZE, ds4 ? "BeckScreen Wireless Controller" : "BeckScreen Gamepad");
   if (ioctl(fd, UI_DEV_SETUP, &setup) || ioctl(fd, UI_DEV_CREATE)) {
-    fprintf(stderr, "twindesk-pad: uinput: %s\n", strerror(errno));
+    fprintf(stderr, "beckscreen-pad: uinput: %s\n", strerror(errno));
     return 2;
   }
 

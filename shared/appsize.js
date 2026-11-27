@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // An app window's virtual display size (mac|windows|linux phoneview.js, scrcpy new_display and its
 // resizes): a phone-like shape. Each side a multiple of 16 (what video encoders and camera apps
 // expect: some, a phone maker's Camera among them, stop on a size like 873×1917), and no flatter or

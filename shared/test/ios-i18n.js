@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The iPhone app's translations (ios/TwinDesk/Core/I18n.swift): every English text the app passes to
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The iPhone app's translations (ios/BeckScreen/Core/I18n.swift): every English text the app passes to
 // tr() — in the app, the Share and Broadcast extensions, and the Android web pages it shows (their
-// t() and data-i18n/aria-label, through TD.tr) — has a translation in every ios/TwinDesk/Lang/<language>.json,
+// t() and data-i18n/aria-label, through TD.tr) — has a translation in every ios/BeckScreen/Lang/<language>.json,
 // with the same {placeholders}, and nothing else is there.
 // `node shared/test/ios-i18n.js --keys` prints the keys (for a new catalog).
 'use strict';
@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const IOS = path.join(__dirname, '../../ios');
-const LANG = path.join(IOS, 'TwinDesk/Lang');
+const LANG = path.join(IOS, 'BeckScreen/Lang');
 const WEB = path.join(__dirname, '../../android/app/src/main/assets/web');
 
 // trCount()'s words.
@@ -43,7 +43,7 @@ function swiftString(src, i) {
 
 function keys() {
   const found = new Set(DYNAMIC);
-  for (const f of [...swiftFiles(path.join(IOS, 'TwinDesk')), ...swiftFiles(path.join(IOS, 'Share')), ...swiftFiles(path.join(IOS, 'Broadcast'))]) {
+  for (const f of [...swiftFiles(path.join(IOS, 'BeckScreen')), ...swiftFiles(path.join(IOS, 'Share')), ...swiftFiles(path.join(IOS, 'Broadcast'))]) {
     if (path.basename(f) === 'I18n.swift') continue; // trCount builds its keys
     const src = fs.readFileSync(f, 'utf8');
     for (const m of src.matchAll(/\btr\(\s*"/g)) {
@@ -86,23 +86,23 @@ for (const lang of LANGS) {
 }
 
 // The picker (with flags), the iPhone's language first, and the extensions get the catalogs too.
-const i18n = fs.readFileSync(path.join(IOS, 'TwinDesk/Core/I18n.swift'), 'utf8');
+const i18n = fs.readFileSync(path.join(IOS, 'BeckScreen/Core/I18n.swift'), 'utf8');
 for (const [code, name, flag] of [['en', 'English', '🇬🇧'], ['zh-CN', '简体中文', '🇨🇳'], ['ru', 'Русский', '🇷🇺'], ['tr', 'Türkçe', '🇹🇷'], ['pt-BR', 'Português (Brasil)', '🇧🇷']]) {
   assert.ok(i18n.includes(`("${code}", "${name}", "${flag}")`), `General offers ${name} with its flag`);
 }
 const project = fs.readFileSync(path.join(IOS, 'project.yml'), 'utf8');
-assert.strictEqual((project.match(/path: TwinDesk\/Core\/I18n\.swift/g) || []).length, 2, 'Share and Broadcast build I18n.swift');
-assert.strictEqual((project.match(/path: TwinDesk\/Lang\b/g) || []).length, 2, 'Share and Broadcast carry the catalogs');
+assert.strictEqual((project.match(/path: BeckScreen\/Core\/I18n\.swift/g) || []).length, 2, 'Share and Broadcast build I18n.swift');
+assert.strictEqual((project.match(/path: BeckScreen\/Lang\b/g) || []).length, 2, 'Share and Broadcast carry the catalogs');
 // Shortcuts, Siri and iOS's own prompts follow the iPhone's language: <lang>.lproj has every title,
 // description, phrase and permission text, so none is left English.
-const intents = fs.readFileSync(path.join(IOS, 'TwinDesk/Core/Intents.swift'), 'utf8');
+const intents = fs.readFileSync(path.join(IOS, 'BeckScreen/Core/Intents.swift'), 'utf8');
 const titles = [...intents.matchAll(/(?:LocalizedStringResource = |IntentDescription\(|@Parameter\(title: )"([^"]+)"/g)].map((m) => m[1]);
 const phrases = [...intents.matchAll(/phrases: \["([^"]+)"\]/g)].map((m) => m[1].replace('\\(.applicationName)', '${applicationName}'));
-const usage = [...fs.readFileSync(path.join(IOS, 'TwinDesk/Info.plist'), 'utf8').matchAll(/<key>(NS\w+UsageDescription)<\/key>/g)].map((m) => m[1]);
+const usage = [...fs.readFileSync(path.join(IOS, 'BeckScreen/Info.plist'), 'utf8').matchAll(/<key>(NS\w+UsageDescription)<\/key>/g)].map((m) => m[1]);
 assert.ok(titles.length >= 10 && phrases.length >= 6 && usage.length >= 6);
 const strings = (f) => Object.fromEntries([...fs.readFileSync(f, 'utf8').matchAll(/^"?([^"=\n]+?)"? = "((?:[^"\\]|\\.)*)";$/gm)].map((m) => [m[1], m[2]]));
 for (const lp of ['zh-Hans', 'ru', 'tr', 'pt-BR']) {
-  const dir = path.join(IOS, `TwinDesk/${lp}.lproj`);
+  const dir = path.join(IOS, `BeckScreen/${lp}.lproj`);
   for (const [file, want] of [['Localizable.strings', titles], ['AppShortcuts.strings', phrases], ['InfoPlist.strings', usage]]) {
     const have = strings(path.join(dir, file));
     assert.deepStrictEqual(want.filter((k) => !have[k]), [], `${lp}/${file} has every text`);

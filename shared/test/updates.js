@@ -1,7 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/updates.js pickAsset: each computer finds its own download among a release's files,
-// with the Mac's disk images named TwinDesk-<version>-<arch>.dmg (mac/build-dmg.sh) and as before.
+// with the Mac's disk images named BeckScreen-<version>-<arch>.dmg (mac/build-dmg.sh) and as before.
 'use strict';
+// BeckScreen turns updates off (shared/updates.js UPDATES_OFF): nothing here applies.
+if (require('../updates.js').UPDATES_OFF) { console.log('skipped: updates are off in BeckScreen'); process.exit(0); }
 
 const assert = require('assert');
 const { Updates, pickAsset, formatReleaseNotes, compare, parse } = require('../updates.js');
@@ -16,48 +18,48 @@ for (const invalid of ['2.4.0junk', '2.4.0-beta..1', '2.4.0-', '2.4.0.1.2', '2.4
 
 const files = (...names) => names.map((name) => ({ name, browser_download_url: 'https://example.invalid/' + name, size: 1 }));
 const pick = (assets, platform, arch, prefer) => (pickAsset(assets, platform, arch, prefer) || {}).name || null;
-const OTHERS = ['TwinDesk-2.3.0-amd64.deb', 'TwinDesk-2.3.0-x86_64.AppImage', 'TwinDesk-2.3.0.apk', 'TwinDesk-2.3.0-full.apk',
-  'TwinDesk-Setup-2.3.0.exe', 'TwinDesk-Setup-2.3.0-arm64.exe'];
+const OTHERS = ['BeckScreen-2.3.0-amd64.deb', 'BeckScreen-2.3.0-x86_64.AppImage', 'BeckScreen-2.3.0.apk', 'BeckScreen-2.3.0-full.apk',
+  'BeckScreen-Setup-2.3.0.exe', 'BeckScreen-Setup-2.3.0-arm64.exe'];
 
 // Versioned, both Macs: each its own.
-const both = files(...OTHERS, 'TwinDesk-2.3.0-arm64.dmg', 'TwinDesk-2.3.0-x64.dmg');
-assert.strictEqual(pick(both, 'mac', 'arm64'), 'TwinDesk-2.3.0-arm64.dmg');
-assert.strictEqual(pick(both, 'mac', 'x64'), 'TwinDesk-2.3.0-x64.dmg');
+const both = files(...OTHERS, 'BeckScreen-2.3.0-arm64.dmg', 'BeckScreen-2.3.0-x64.dmg');
+assert.strictEqual(pick(both, 'mac', 'arm64'), 'BeckScreen-2.3.0-arm64.dmg');
+assert.strictEqual(pick(both, 'mac', 'x64'), 'BeckScreen-2.3.0-x64.dmg');
 // The order on the release doesn't matter.
-assert.strictEqual(pick(both.slice().reverse(), 'mac', 'arm64'), 'TwinDesk-2.3.0-arm64.dmg');
-assert.strictEqual(pick(both.slice().reverse(), 'mac', 'x64'), 'TwinDesk-2.3.0-x64.dmg');
+assert.strictEqual(pick(both.slice().reverse(), 'mac', 'arm64'), 'BeckScreen-2.3.0-arm64.dmg');
+assert.strictEqual(pick(both.slice().reverse(), 'mac', 'x64'), 'BeckScreen-2.3.0-x64.dmg');
 // Only Apple Silicon's on the release yet: an Intel Mac isn't given it (the release page opens instead).
-const armOnly = files(...OTHERS, 'TwinDesk-2.3.0-arm64.dmg');
-assert.strictEqual(pick(armOnly, 'mac', 'arm64'), 'TwinDesk-2.3.0-arm64.dmg');
+const armOnly = files(...OTHERS, 'BeckScreen-2.3.0-arm64.dmg');
+assert.strictEqual(pick(armOnly, 'mac', 'arm64'), 'BeckScreen-2.3.0-arm64.dmg');
 assert.strictEqual(pick(armOnly, 'mac', 'x64'), null);
 // The names up to 2.2.0 still work.
-const old = files(...OTHERS, 'TwinDesk.dmg', 'Twindesk_intel.dmg');
-assert.strictEqual(pick(old, 'mac', 'arm64'), 'TwinDesk.dmg');
-assert.strictEqual(pick(old, 'mac', 'x64'), 'Twindesk_intel.dmg');
+const old = files(...OTHERS, 'BeckScreen.dmg', 'Beckscreen_intel.dmg');
+assert.strictEqual(pick(old, 'mac', 'arm64'), 'BeckScreen.dmg');
+assert.strictEqual(pick(old, 'mac', 'x64'), 'Beckscreen_intel.dmg');
 // The other platforms are unaffected by the Mac's names.
-assert.strictEqual(pick(both, 'win', 'x64'), 'TwinDesk-Setup-2.3.0.exe');
-assert.strictEqual(pick(both, 'win', 'arm64'), 'TwinDesk-Setup-2.3.0-arm64.exe');
-assert.strictEqual(pick(both, 'linux', 'x64'), 'TwinDesk-2.3.0-x86_64.AppImage');
-assert.strictEqual(pick(both, 'linux', 'x64', 'deb'), 'TwinDesk-2.3.0-amd64.deb');
+assert.strictEqual(pick(both, 'win', 'x64'), 'BeckScreen-Setup-2.3.0.exe');
+assert.strictEqual(pick(both, 'win', 'arm64'), 'BeckScreen-Setup-2.3.0-arm64.exe');
+assert.strictEqual(pick(both, 'linux', 'x64'), 'BeckScreen-2.3.0-x86_64.AppImage');
+assert.strictEqual(pick(both, 'linux', 'x64', 'deb'), 'BeckScreen-2.3.0-amd64.deb');
 
 // One release, every edition (3.2.0 on): Full KVM's and Portable's files listed first on purpose.
 const pickE = (assets, platform, arch, prefer, full) => (pickAsset(assets, platform, arch, prefer, full) || {}).name || null;
-const editions = files('TwinDesk-FullKVM-Setup-3.2.0.exe', 'TwinDesk-FullKVM-Setup-3.2.0-arm64.exe', 'TwinDesk-FullKVM-3.2.0-x86_64.AppImage',
-  'TwinDesk-FullKVM-3.2.0-amd64.deb', 'TwinDesk-Portable-3.2.0.exe', 'TwinDesk-Portable-3.2.0-arm64.exe',
-  'TwinDesk-Setup-3.2.0.exe', 'TwinDesk-Setup-3.2.0-arm64.exe', 'TwinDesk-3.2.0-x86_64.AppImage', 'TwinDesk-3.2.0-amd64.deb', 'TwinDesk-3.2.0-arm64.dmg');
-assert.strictEqual(pickE(editions, 'win', 'x64'), 'TwinDesk-Setup-3.2.0.exe');
-assert.strictEqual(pickE(editions, 'win', 'arm64'), 'TwinDesk-Setup-3.2.0-arm64.exe');
-assert.strictEqual(pickE(editions, 'linux', 'x64'), 'TwinDesk-3.2.0-x86_64.AppImage');
-assert.strictEqual(pickE(editions, 'linux', 'x64', 'deb'), 'TwinDesk-3.2.0-amd64.deb');
-assert.strictEqual(pickE(editions, 'win', 'x64', 'portable'), 'TwinDesk-Portable-3.2.0.exe');
-assert.strictEqual(pickE(editions, 'win', 'arm64', 'portable'), 'TwinDesk-Portable-3.2.0-arm64.exe');
-assert.strictEqual(pickE(editions, 'win', 'x64', '', true), 'TwinDesk-FullKVM-Setup-3.2.0.exe');
-assert.strictEqual(pickE(editions, 'win', 'arm64', '', true), 'TwinDesk-FullKVM-Setup-3.2.0-arm64.exe');
-assert.strictEqual(pickE(editions, 'linux', 'x64', '', true), 'TwinDesk-FullKVM-3.2.0-x86_64.AppImage');
-assert.strictEqual(pickE(editions, 'linux', 'x64', 'deb', true), 'TwinDesk-FullKVM-3.2.0-amd64.deb');
+const editions = files('BeckScreen-FullKVM-Setup-3.2.0.exe', 'BeckScreen-FullKVM-Setup-3.2.0-arm64.exe', 'BeckScreen-FullKVM-3.2.0-x86_64.AppImage',
+  'BeckScreen-FullKVM-3.2.0-amd64.deb', 'BeckScreen-Portable-3.2.0.exe', 'BeckScreen-Portable-3.2.0-arm64.exe',
+  'BeckScreen-Setup-3.2.0.exe', 'BeckScreen-Setup-3.2.0-arm64.exe', 'BeckScreen-3.2.0-x86_64.AppImage', 'BeckScreen-3.2.0-amd64.deb', 'BeckScreen-3.2.0-arm64.dmg');
+assert.strictEqual(pickE(editions, 'win', 'x64'), 'BeckScreen-Setup-3.2.0.exe');
+assert.strictEqual(pickE(editions, 'win', 'arm64'), 'BeckScreen-Setup-3.2.0-arm64.exe');
+assert.strictEqual(pickE(editions, 'linux', 'x64'), 'BeckScreen-3.2.0-x86_64.AppImage');
+assert.strictEqual(pickE(editions, 'linux', 'x64', 'deb'), 'BeckScreen-3.2.0-amd64.deb');
+assert.strictEqual(pickE(editions, 'win', 'x64', 'portable'), 'BeckScreen-Portable-3.2.0.exe');
+assert.strictEqual(pickE(editions, 'win', 'arm64', 'portable'), 'BeckScreen-Portable-3.2.0-arm64.exe');
+assert.strictEqual(pickE(editions, 'win', 'x64', '', true), 'BeckScreen-FullKVM-Setup-3.2.0.exe');
+assert.strictEqual(pickE(editions, 'win', 'arm64', '', true), 'BeckScreen-FullKVM-Setup-3.2.0-arm64.exe');
+assert.strictEqual(pickE(editions, 'linux', 'x64', '', true), 'BeckScreen-FullKVM-3.2.0-x86_64.AppImage');
+assert.strictEqual(pickE(editions, 'linux', 'x64', 'deb', true), 'BeckScreen-FullKVM-3.2.0-amd64.deb');
 // A Full KVM build never takes the normal edition's file (a release without Full KVM: no update offered).
 assert.strictEqual(pickE(both, 'win', 'x64', '', true), null);
-assert.strictEqual(pickE(editions, 'mac', 'arm64'), 'TwinDesk-3.2.0-arm64.dmg');
+assert.strictEqual(pickE(editions, 'mac', 'arm64'), 'BeckScreen-3.2.0-arm64.dmg');
 
 // Release notes formatting (Quotio-style markdown parser)
 const notes = `## What's Changed
@@ -110,11 +112,11 @@ const u = new Updates({
     status: 200,
     json: async () => ({
       tag_name: 'v2.4.0',
-      name: 'TwinDesk 2.4.0',
+      name: 'BeckScreen 2.4.0',
       body: notes,
       published_at: '2026-10-27T10:00:00Z',
       html_url: 'https://github.com/InukaAsith/TwinDesk/releases/tag/v2.4.0',
-      assets: [{ name: 'TwinDesk-Setup-2.4.0.exe', browser_download_url: 'https://example.invalid/TwinDesk-Setup-2.4.0.exe', size: 1024 }],
+      assets: [{ name: 'BeckScreen-Setup-2.4.0.exe', browser_download_url: 'https://example.invalid/BeckScreen-Setup-2.4.0.exe', size: 1024 }],
     }),
   }),
 });

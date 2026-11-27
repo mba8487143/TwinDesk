@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Adapted from UxPlay (https://github.com/FDH2/UxPlay, GPL-3.0), lib/fairplay_playfair.c; playfair
 // by EstebanKubata (https://github.com/EstebanKubata/playfair), as UxPlay ships it.
 // FairPlay for the AirPlay receiver: the /fp-setup answers, and the SETUP's ekey unwrapped into the

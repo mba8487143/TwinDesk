@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Clipboard tab: directions, when to sync, privacy and limits, Recent list.
 'use strict';
 
@@ -89,7 +89,7 @@ UI.tab({
       pictures.set(!!c.images);
       // ⇧⌘4 saves a screenshot to a file; with ⌃ it goes on the clipboard, and over.
       picturesRow.setHint(!c.images ? I18n.t('Pictures you copy and screenshots taken with ⌃⇧⌘4, up to 10 MB, both ways')
-        : s.client && !c.peerImages ? I18n.t('Turn on Pictures on {device} too (TwinDesk 2.3 or later there)', { device: s.client.name })
+        : s.client && !c.peerImages ? I18n.t('Turn on Pictures on {device} too (BeckScreen 2.3 or later there)', { device: s.client.name })
           : I18n.t('Pictures you copy and screenshots taken with ⌃⇧⌘4, up to 10 MB, both ways. Not over Bluetooth'));
       concealed.set(c.skipConcealed);
       maxKB.set(c.maxKB);

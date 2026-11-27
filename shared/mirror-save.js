@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The phone window's Screenshot and Record (shared/mirror-rail.js), the app's side: a screenshot is
-// copied and saved in Pictures › TwinDesk; a recording is written to Movies (Videos) › TwinDesk as
+// copied and saved in Pictures › BeckScreen; a recording is written to Movies (Videos) › BeckScreen as
 // its parts come, and shown in the file manager when it ends. One per window at a time.
 //
 //   const saver = new MirrorSave({ electron, popup });
@@ -31,9 +31,9 @@ class MirrorSave {
     const { app } = this.e;
     let base;
     // 'videos' is ~/Movies on a Mac: Electron has no 'movies' (asking for it threw, so recordings
-    // landed in ~/TwinDesk).
+    // landed in ~/BeckScreen).
     try { base = app.getPath(kind === 'shot' ? 'pictures' : 'videos'); } catch (_) { base = app.getPath('home'); }
-    const dir = path.join(base, 'TwinDesk');
+    const dir = path.join(base, 'BeckScreen');
     fs.mkdirSync(dir, { recursive: true });
     return dir;
   }
@@ -64,7 +64,7 @@ class MirrorSave {
     try {
       const file = this._unique(this.folder('shot'), `${this.name()} ${stamp()}`, 'png');
       fs.writeFileSync(file, buf);
-      this.popup('Screenshot copied, and saved in {folder}', { folder: path.basename(path.dirname(path.dirname(file))) + ' › TwinDesk' });
+      this.popup('Screenshot copied, and saved in {folder}', { folder: path.basename(path.dirname(path.dirname(file))) + ' › BeckScreen' });
     } catch (e) {
       this.popup('Screenshot copied (not saved: {error})', { error: e.message });
     }
@@ -98,7 +98,7 @@ class MirrorSave {
     try { fs.closeSync(r.fd); } catch (_) {}
     if (!r.bytes) { try { fs.rmSync(r.file, { force: true }); } catch (_) {} return; }
     if (error) this.popup('Recording stopped: {error}', { error });
-    else this.popup('Recording saved in {folder}', { folder: path.basename(path.dirname(path.dirname(r.file))) + ' › TwinDesk' });
+    else this.popup('Recording saved in {folder}', { folder: path.basename(path.dirname(path.dirname(r.file))) + ' › BeckScreen' });
     try { this.e.shell.showItemInFolder(r.file); } catch (_) {}
   }
 

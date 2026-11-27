@@ -1,11 +1,11 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // General › Local API (Mac, Windows, Linux; off unless switched on): for the person's own scripts
-// and tools on this computer (a Shortcut, a script, a launcher) to use TwinDesk:
+// and tools on this computer (a Shortcut, a script, a launcher) to use BeckScreen:
 //   GET  /v1/status                      → {connected, device}
 //   POST /v1/send       {"paths": [...]} → the files go as Send files does (or wait for the device)
 //   POST /v1/clipboard  {"text": "…"}    → on this computer's clipboard, shared by Clipboard's rules
 // Only this computer: it listens on 127.0.0.1, on a port of its own, and wants the key with every
-// request (Authorization: Bearer <key>). Both are written to local-api.json in TwinDesk's own folder
+// request (Authorization: Bearer <key>). Both are written to local-api.json in BeckScreen's own folder
 // (readable by this user only), and the key is new each time it starts. A web page can't use it:
 // anything a browser sends (an Origin or Sec-Fetch-* header, a Host that isn't 127.0.0.1/localhost)
 // is refused, and requests must be JSON.
@@ -21,7 +21,7 @@ const MAX_BODY = 256 * 1024;
 const FILE = 'local-api.json';
 
 class LocalApi {
-  // dir: TwinDesk's own folder (userData). actions: {status() → {connected, device}, send(paths) →
+  // dir: BeckScreen's own folder (userData). actions: {status() → {connected, device}, send(paths) →
   // 'sent'|'queued'|null, clipboard(text)}.
   constructor({ dir, actions }) {
     this.dir = dir;

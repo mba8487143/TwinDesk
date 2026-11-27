@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Overview tab: this Mac's address and Connect by address on top, the
 // computers nearby (always visible), the two computers, one switch per feature and direction,
 // and everything paired.
@@ -112,7 +112,7 @@ UI.tab({
     const tether = UI.tetherCard ? UI.tetherCard() : null; // Internet over USB (shared/ui-adb.js)
     const qrPair = UI.qrPairCard ? UI.qrPairCard() : null; // pair a phone with a QR code (shared/ui-qrpair.js)
     const pairedList = el('div');
-    const webCard = UI.webConnCard ? UI.webConnCard() : null; // TwinDesk Web's paired devices (shared/ui-web.js)
+    const webCard = UI.webConnCard ? UI.webConnCard() : null; // BeckScreen Web's paired devices (shared/ui-web.js)
     // Devices: every computer and phone of the mesh. Use makes it the one the features talk to.
     const devicesList = el('div');
 
@@ -178,14 +178,14 @@ UI.tab({
       const lost = s.permissions && s.ui && s.ui.setupDone ? PERMS.filter(([, , miss]) => miss(s.permissions)).map(([, label]) => tr(label)) : [];
       permCard.hidden = !lost.length;
       permRow.label.textContent = tr(lost.length > 1 ? '{permissions} aren’t allowed' : '{permissions} isn’t allowed', { permissions: lost.join(', ') });
-      permRow.setHint(tr('TwinDesk needs it to share this Mac with the other computer. After an update, allow it again.'));
+      permRow.setHint(tr('BeckScreen needs it to share this Mac with the other computer. After an update, allow it again.'));
 
       // nearby
       const d = s.discovery || { on: true, localNetwork: true };
       const blocked = !d.on || !d.localNetwork;
       discRow.hidden = !blocked;
       discRow.label.textContent = tr('Can’t look for computers on this network.');
-      discRow.setHint(!d.localNetwork ? tr('Allow Local Network for TwinDesk, or connect by address.') : d.error);
+      discRow.setHint(!d.localNetwork ? tr('Allow Local Network for BeckScreen, or connect by address.') : d.error);
       discFix.hidden = d.localNetwork;
       const pairedIds = new Set([...s.paired.map((x) => x.id), ...g.hosts.map((x) => x.id)]);
       const fk = JSON.stringify([s.found, [...pairedIds], c && c.id, blocked]);
@@ -202,7 +202,7 @@ UI.tab({
           r.classList.add('with-ico');
           return r;
         });
-        if (!rows.length && !blocked) rows.push(UI.row(tr('Looking for computers…'), tr('Open TwinDesk on the other computer.')));
+        if (!rows.length && !blocked) rows.push(UI.row(tr('Looking for computers…'), tr('Open BeckScreen on the other computer.')));
         foundList.replaceChildren(...rows);
       }
 
@@ -220,7 +220,7 @@ UI.tab({
       const bad = s.serverError || (g.status.state === 'identity_changed' && tr(g.status.message || ''));
       status.textContent = bad
         || (c ? tr(WHERE[inp.where] || 'Connected', p)
-          : pairedIds.size ? tr('Open TwinDesk on the other computer to connect.')
+          : pairedIds.size ? tr('Open BeckScreen on the other computer to connect.')
             : tr('Pick a computer above, or connect by address.'));
       // Disconnected (here or by the other side), taken over, or the Mac we connect to is in use.
       const gStopped = !c && g.hosts.length && g.status.state === 'stopped';

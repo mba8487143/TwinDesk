@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/appstart.js: HyperOS gets the app full screen through adb on scrcpy's display; other
 // phones, and any failure, go through scrcpy's start_app (#265).
 'use strict';

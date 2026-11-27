@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The hidden TwinDesk Web capture window's bridge (shared/web/webcap.js).
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The hidden BeckScreen Web capture window's bridge (shared/web/webcap.js).
 'use strict';
 
 const { contextBridge, ipcRenderer } = require('electron');

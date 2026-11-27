@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Full KVM (docs/full-kvm.md), the Full KVM build only: compiled with FULLKVM into
-// macshare-winhelper-agent.exe (build.cmd, TWINDESK_EDITION=full-kvm); the normal helpers have none of it.
+// macshare-winhelper-agent.exe (build.cmd, BECKSCREEN_EDITION=full-kvm); the normal helpers have none of it.
 //
 // "--agent": this helper as the Full KVM service starts it (windows/fullkvm/service): as SYSTEM, in
 // the console session, so its input reaches UAC prompts, the lock screen, Ctrl+Alt+Del's screen,

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Overview of an iPhone or iPad (Mac, PC and Linux), in Overview's place while one is connected;
 // its tile at the top of the sidebar opens it too.
 //   Its picture, battery and link (Wi-Fi, Bluetooth or the USB cable); Show screen (it asks the
@@ -53,7 +53,7 @@
         if (!on) return;
         const p = UI.peer(s);
         const info = ph.info || {};
-        const ctl = ph.ctl || null; // what it can do (deviceDo: Ring), null: an older TwinDesk
+        const ctl = ph.ctl || null; // what it can do (deviceDo: Ring), null: an older BeckScreen
         const ov = (s.ui && s.ui.overview) || {}; // General › Overview: what's left out
 
         // hero
@@ -76,7 +76,7 @@
           [t('Storage'), pi.storageTotal ? t('{used} of {total} GB', { used: pi.storageUsed, total: pi.storageTotal }) : info.storage ? t('{used} of {total} GB', { used: info.storage.used, total: info.storage.total }) : ''],
           [t('Network'), [pi.wifi, pi.cell].filter(Boolean).join(' · ')],
           [t('Link'), via],
-          ['TwinDesk', D.version(ctl)],
+          ['BeckScreen', D.version(ctl)],
         ]);
 
         // shortcuts

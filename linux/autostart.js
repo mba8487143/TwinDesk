@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// "Open at login": an XDG autostart entry, ~/.config/autostart/twindesk.desktop, that
-// starts TwinDesk in the tray (--hidden). It starts the AppImage itself when run from one (its
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// "Open at login": an XDG autostart entry, ~/.config/autostart/beckscreen.desktop, that
+// starts BeckScreen in the tray (--hidden). It starts the AppImage itself when run from one (its
 // path is in $APPIMAGE), else the installed binary, else (development) electron with this folder.
 // Through sh with stdout and stderr to /dev/null: a session start has no terminal, and a pipe nobody
 // reads is what made the console logger loop (#162). refresh() at start rewrites an older entry.
@@ -14,7 +14,7 @@ const os = require('os');
 const path = require('path');
 const { app } = require('electron');
 
-const file = () => path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'autostart', 'twindesk.desktop');
+const file = () => path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'autostart', 'beckscreen.desktop');
 // The Exec key's quoting (a reserved character after a backslash, inside double quotes), then the
 // desktop file's own string escape (a backslash doubled), which a reader undoes first; % is %% (field codes).
 const quote = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : '"' + String(s).replace(/(["`$\\])/g, '\\$1') + '"').replace(/\\/g, '\\\\').replace(/%/g, '%%');
@@ -23,7 +23,7 @@ const shword = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : "'" + String(s).replace(
 const quiet = (cmd) => 'exec ' + cmd.map(shword).join(' ') + ' >/dev/null 2>&1';
 
 function command() {
-  if (process.env.TWINDESK_BIN) return [process.env.TWINDESK_BIN, '--hidden'];
+  if (process.env.BECKSCREEN_BIN) return [process.env.BECKSCREEN_BIN, '--hidden'];
   if (process.env.APPIMAGE) return [process.env.APPIMAGE, '--hidden'];
   if (app.isPackaged) return [process.execPath, '--hidden'];
   return [process.execPath, app.getAppPath(), '--hidden'];
@@ -42,10 +42,10 @@ function entry() {
   return [
     '[Desktop Entry]',
     'Type=Application',
-    'Name=TwinDesk',
+    'Name=BeckScreen',
     'Comment=Share mouse, keyboard, clipboard and screens with your other computer',
     'Exec=' + ['sh', '-c', quiet(command())].map(quote).join(' '),
-    'Icon=twindesk',
+    'Icon=beckscreen',
     'Terminal=false',
     'X-GNOME-Autostart-enabled=true',
     '',

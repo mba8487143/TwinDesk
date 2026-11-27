@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A viewer's fingers (the `touch` command: in.tc, shared/protocol.js P.touchesOf) as a touch screen,
 // on X11 and Wayland alike: a uinput multitouch device (protocol B, INPUT_PROP_DIRECT, 10 slots)
 // that libinput hands the desktop as a touch screen, so a swipe scrolls and a pinch zooms where apps
@@ -57,7 +57,7 @@ static int ready(void) {
   us.id.bustype = BUS_VIRTUAL;
   us.id.vendor = 0x1209;
   us.id.product = 0x7d04;
-  snprintf(us.name, sizeof us.name, "TwinDesk virtual touchscreen"); // "TwinDesk virtual": not read back (wl.c)
+  snprintf(us.name, sizeof us.name, "BeckScreen virtual touchscreen"); // "BeckScreen virtual": not read back (wl.c)
   if (ioctl(fd, UI_DEV_SETUP, &us) < 0) goto fail;
   abs_setup(ABS_X, TMAXV, 200); // libinput needs a size: about 33 cm wide
   abs_setup(ABS_Y, TMAXV, 200);

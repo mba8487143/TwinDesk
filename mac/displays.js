@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The TwinDesk virtual display (via mac-helper), the display list, and which display is shared.
-// settings.sharing.displayId: null = the TwinDesk virtual display (falls back to the main
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The BeckScreen virtual display (via mac-helper), the display list, and which display is shared.
+// settings.sharing.displayId: null = the BeckScreen virtual display (falls back to the main
 // display when it is off), otherwise an Electron display id (= CGDirectDisplayID).
 //
 // Events: 'change' — displays were added/removed/resized or the virtual display changed.
@@ -163,7 +163,7 @@ class Displays extends EventEmitter {
         if (this.virtualId !== null && key === this.virtualKey && screen.getAllDisplays().some((d) => d.id === this.virtualId && this._usable(d))) return;
         if (headless) this.fallbackTries++;
         const r = await this.helper.request('createDisplay', {
-          width: size.width, height: size.height, hiDPI: !!size.hiDPI, hz: v.hz || 60, name: 'TwinDesk',
+          width: size.width, height: size.height, hiDPI: !!size.hiDPI, hz: v.hz || 60, name: 'BeckScreen',
         });
         this.dead.delete(r.displayId);
         this.virtualId = r.displayId;
@@ -224,7 +224,7 @@ class Displays extends EventEmitter {
     const primary = screen.getPrimaryDisplay().id;
     return screen.getAllDisplays().filter((d) => this._usable(d)).map((d) => ({
       id: d.id,
-      label: d.id === this.virtualId ? 'TwinDesk (virtual)' : d.label || (d.internal ? 'Built-in display' : `Display ${d.id}`),
+      label: d.id === this.virtualId ? 'BeckScreen (virtual)' : d.label || (d.internal ? 'Built-in display' : `Display ${d.id}`),
       width: d.size.width,
       height: d.size.height,
       pixelWidth: Math.round(d.size.width * d.scaleFactor),

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Caps Lock follows the input (shared/capsync.js, #131): the side handing its input over sends its
 // Caps Lock; the side getting it turns its own that way, only right after a take it accepted or its
 // input coming home; Linux reads the keyboard light and taps Caps Lock; an older helper changes nothing.

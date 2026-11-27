@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The input lane in the helper (native/tdfast's tdfast.dll, docs/protocol.md), as mac-helper's
 // Lane.swift: Node out of the move path on both ends. Driving: the hook's moves go straight onto the
 // lane (td_move) and nothing is written to stdout; clicks, keys, wheel and gestures carry their event
@@ -71,7 +71,7 @@ namespace MacShare
             inject = move;
             emit = emitter;
             sink = new Sink();
-            if (Environment.GetEnvironmentVariable("TWINDESK_NO_TDFAST") != null) return;
+            if (Environment.GetEnvironmentVariable("BECKSCREEN_NO_TDFAST") != null) return;
             // bin\<arch>\tdfast.dll, loaded by its path: the DllImports below then find it by name.
             // PROCESSOR_ARCHITECTURE is this process's (AnyCPU: ARM64 on Windows on ARM).
             string arch = Environment.GetEnvironmentVariable("PROCESSOR_ARCHITECTURE") == "ARM64" ? "arm64" : "x64";

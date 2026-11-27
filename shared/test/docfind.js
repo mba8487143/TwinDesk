@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume's file finding (shared/docfind.js): browsers' file: addresses, titles with Store apps'
 // marks, VLC's list, the next file of a folder.
 // Run with: node shared/test/docfind.js

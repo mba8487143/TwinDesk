@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Search (⌘K, and the search button): the settings, shortcuts and features, found by what they do
 // — "share pc audio to phone", "phone audio on pc", "send a file", "dark mode". One list for every
 // app: the computers read it here (shared/ui-search.js); the phones get it generated
@@ -92,7 +92,7 @@ const ENTRIES = [
   { t: 'Pick up where you left off', page: 'rezume', k: 'rezume, continue, handoff, resume, tabs, documents' },
   { t: 'A shell on the other computer', page: 'terminal', on: 'desk', k: 'terminal, ssh, command line, shell, console' },
   { t: 'Several devices at once', page: 'multi', on: 'desk', k: 'multi device, mesh, three computers, many phones' },
-  { t: 'TwinDesk Web for any browser', page: 'web', on: 'desk', k: 'iphone browser, ipad, web client, no app' },
+  { t: 'BeckScreen Web for any browser', page: 'web', on: 'desk', k: 'iphone browser, ipad, web client, no app' },
   { t: 'AirPlay to this computer', page: 'airplay', k: 'airplay receiver, cast, smb, files app, iphone' },
   { t: 'Shortcuts on the Overview', page: 'overview', k: 'quick actions, tiles, home buttons, add shortcut, rows' },
   { t: 'Shortcuts app actions', page: 'shortcuts', on: 'ios', k: 'siri, automation, shortcuts app' },
@@ -109,7 +109,7 @@ const ENTRIES = [
   { t: 'Glass or simple look', page: 'general', on: 'desk', k: 'style, glass, transparency, blur, appearance' },
   { t: 'Arrange the pages', page: 'general', k: 'sidebar order, bottom bar, reorder, customize tabs, arrange, move tabs' },
   { t: 'Modules: turn pages off', page: 'general', k: 'modules, hide pages, disable features, lighter' },
-  { t: 'Tour of TwinDesk', page: 'general', on: 'desk', k: 'tutorial, tour, guide, help, getting started, introduction, how to use, what is new, whats new, new features, changelog' },
+  { t: 'Tour of BeckScreen', page: 'general', on: 'desk', k: 'tutorial, tour, guide, help, getting started, introduction, how to use, what is new, whats new, new features, changelog' },
   { t: 'Open at login', page: 'general', on: 'desk', k: 'startup, launch at login, autostart, boot' },
   { t: 'Run in the background', page: 'general', on: 'android', k: 'background, battery, stay connected, keep running' },
   { t: 'Battery and performance', page: 'general', k: 'battery saver, power, prioritize performance, ping, idle' },

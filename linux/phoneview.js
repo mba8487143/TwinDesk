@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The phone in windows on this computer: its screen (mirror, with its sound), and phone apps each in a
 // window of their own on a virtual display of the window's size (scrcpy new_display + flex, so
 // resizing the window resizes the app). One scrcpy session per window (scrcpy.js); the window
@@ -96,7 +96,7 @@ class PhoneViews extends EventEmitter {
 
   // The phone's microphone as a microphone here (Audio › Microphone, Android 11 or later): an
   // audio-only session capturing the phone's mic, in a hidden window that plays it into the
-  // TwinDesk Microphone (Linux) or a virtual audio cable (phoneview-renderer.js picks it).
+  // BeckScreen Microphone (Linux) or a virtual audio cable (phoneview-renderer.js picks it).
   mic(on, out = '') {
     const open = [...this.views.values()].find((v) => v.kind === 'mic' && !v.net);
     if (open && on && open.sink !== out) this.close(open.id); // another output picked: start again
@@ -252,7 +252,7 @@ class PhoneViews extends EventEmitter {
   }
 
   cameraState() {
-    if (!this.cameraOn) return { on: false, facing: null, error: 'Camera is off on this computer: turn it on in TwinDesk’s Camera tab there', virtual: false };
+    if (!this.cameraOn) return { on: false, facing: null, error: 'Camera is off on this computer: turn it on in BeckScreen’s Camera tab there', virtual: false };
     const v = [...this.views.values()].find((x) => x.kind === 'camera' && !x.ending);
     return { on: !!v, facing: v ? v.facing : null, error: v ? v.error || '' : '', virtual: !!(this.vcam && this.vcam.ready) };
   }

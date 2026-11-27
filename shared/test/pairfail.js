@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Tests for shared/pairfail.js: the lockout after repeated failed pairings.
 // Run with: node shared/test/pairfail.js
 'use strict';

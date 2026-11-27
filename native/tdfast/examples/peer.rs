@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A lane peer for shared/test/tdfast-interop.js: the C ABI, driven by JSON lines on stdin, the
 // callbacks as JSON lines on stdout. Commands: {"op":"bind"} {"op":"start","role","key","ip","port"}
 // {"op":"active","on"} {"op":"drive","route"} {"op":"move","dx","dy"} {"op":"event","json"}

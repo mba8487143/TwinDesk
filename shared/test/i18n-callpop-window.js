@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. Fake call state only; no phone or native call operations.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. Fake call state only; no phone or native call operations.
 'use strict';
 if (!process.versions.electron) {
   console.log('i18n-callpop-window: run with Electron');
@@ -11,7 +11,7 @@ const os = require('os');
 const path = require('path');
 const I18n = require('../i18n');
 const ROOT = path.resolve(__dirname, '../..');
-app.setPath('userData', fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-callpop-i18n-')));
+app.setPath('userData', fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-callpop-i18n-')));
 app.commandLine.appendSwitch('disable-gpu');
 app.on('window-all-closed', () => {});
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -65,10 +65,10 @@ async function run(language) {
       assert.equal(await text('who'), t('Unknown number'));
       assert.equal(await text('sub'), t('Incoming call'));
       assert.equal(await read(`Array.from(document.querySelectorAll('button:not([hidden])')).every(button => { const r = button.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; })`), true, 'call buttons fit the real popup size');
-      if (process.env.TWINDESK_I18N_SCREENSHOTS) {
+      if (process.env.BECKSCREEN_I18N_SCREENSHOTS) {
         await delay(100);
-        fs.mkdirSync(process.env.TWINDESK_I18N_SCREENSHOTS, { recursive: true });
-        fs.writeFileSync(path.join(process.env.TWINDESK_I18N_SCREENSHOTS, 'call-popup-' + locale + '.png'), (await win.webContents.capturePage()).toPNG());
+        fs.mkdirSync(process.env.BECKSCREEN_I18N_SCREENSHOTS, { recursive: true });
+        fs.writeFileSync(path.join(process.env.BECKSCREEN_I18N_SCREENSHOTS, 'call-popup-' + locale + '.png'), (await win.webContents.capturePage()).toPNG());
       }
       for (const dir of ['in', 'out']) {
         await update({ ...state, call: { name, number, state: 'active', dir, since: Date.now() }, audio: { state: 'ready', here: true } });

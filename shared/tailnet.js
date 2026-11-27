@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Tailscale (#161): reaching a paired computer away from its network, e.g. a phone on mobile data.
 // Each computer tells the device that dials it its own Tailscale addresses (welcome.tail); the device
 // keeps them with the computer and, when local discovery doesn't see that computer, every other

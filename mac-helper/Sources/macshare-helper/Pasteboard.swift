@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Watches NSPasteboard.changeCount (cheap) so main reads the text only when it changed, and tells
 // whether the item is marked concealed/transient by a password manager (nspasteboard.org types).
 import Cocoa
@@ -17,7 +17,7 @@ final class PasteboardWatch {
     let pb = NSPasteboard.general
     let types = Set((pb.types ?? []).map { $0.rawValue })
     // remote: an item from another Apple device (Universal Clipboard). Its data is fetched from
-    // that device when it is first read, behind macOS's "Pasting from …" dialog (#211), so TwinDesk
+    // that device when it is first read, behind macOS's "Pasting from …" dialog (#211), so BeckScreen
     // doesn't read it on its own. Reading the types fetches nothing.
     return ["changeCount": pb.changeCount, "concealed": !types.isDisjoint(with: privateTypes),
             "remote": types.contains("com.apple.is-remote-clipboard")]

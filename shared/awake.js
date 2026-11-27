@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Awake while file bytes move (#143): Electron's powerSaveBlocker 'prevent-app-suspension' (the
 // computer doesn't go to sleep on its own; the screen can still turn off). touch() as bytes go;
 // it's let go HOLD_MS after the last of them, so a transfer that ends any way at all never keeps

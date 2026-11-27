@@ -1,6 +1,6 @@
 # Capabilities: what a pair of devices can do
 
-Two TwinDesk devices can differ in what they can do: a different version, a different kind of device
+Two BeckScreen devices can differ in what they can do: a different version, a different kind of device
 (a computer, an Android phone, an iPhone, a browser), a different OS, or a setting or permission that
 one side doesn't have. This page lists every capability the apps tell each other today, where each
 one is sent, and what it switches on.
@@ -49,7 +49,7 @@ away (shared/clipqueue.js). Without `queue` nothing is queued for it.
 
 ## Features in dev.state
 
-Each side lists the features that need TwinDesk on both sides in `dev.state` as `app.f`
+Each side lists the features that need BeckScreen on both sides in `dev.state` as `app.f`
 (`shared/appinfo.js`). When the other side lacks one this side has, the app says so once per
 session, naming the feature.
 
@@ -77,7 +77,7 @@ and start only when the other side answers.
 
 | Message | Feature | An app without it |
 |---|---|---|
-| `drive.hello {v: 1}` | TwinDesk Drive ([drive.md](drive.md)), both sides switched on | ignores it, so Drive never starts |
+| `drive.hello {v: 1}` | BeckScreen Drive ([drive.md](drive.md)), both sides switched on | ignores it, so Drive never starts |
 | `tether.state {can: true}` (phone to computer, as its session starts) | Internet over USB (`shared/tether.js`, `Tether.kt`) | an older phone never sends it, so the computer shows no Internet over USB card and never sends `tether`; an older computer ignores it |
 
 ## Phone capabilities
@@ -91,7 +91,7 @@ Richer notifications and messages (3.2.1). Each is a field an older app ignores:
 
 | Message | Field | Meaning | An app without it |
 |---|---|---|---|
-| `notif.policy` (computer to phone) | `rich: true` | This computer shows pictures and live progress (Pop-ups: TwinDesk, one-to-one and Multi-device), so the phone may send them. Pop-ups: System sends `rich: false` | the phone sends neither, and skips ongoing progress notifications as before |
+| `notif.policy` (computer to phone) | `rich: true` | This computer shows pictures and live progress (Pop-ups: BeckScreen, one-to-one and Multi-device), so the phone may send them. Pop-ups: System sends `rich: false` | the phone sends neither, and skips ongoing progress notifications as before |
 | `notif` (phone to computer) | `live: {v, max, ind?, done?}` | A progress bar or timer, updated in place (at most once a second, always when done) | shown once as plain text |
 | `notif` | `pic`, `avatar` | A notification's picture (a JPEG data URL up to 480 px) and the person's or chat's picture (72 px) | not shown |
 | `chat.conv` | `avatar` | The chat's picture in Messages | a letter |
@@ -113,7 +113,7 @@ all of them, and an older iPhone has no `messages`, `fs` or `sound`.
 ## Per-device pages
 
 Pages are chosen by the kind of device in session (`shared/ui-kinds.js`): `computer`, `android` or
-`ios`, plus TwinDesk Web's own pages. A page lists the kinds it's for: Calls, Messages and Mount are
+`ios`, plus BeckScreen Web's own pages. A page lists the kinds it's for: Calls, Messages and Mount are
 `for: ['android']`, because iOS gives no app its calls or texts and Mount goes through adb. On top of that, each page can hide itself when its
 feature can't run (a permission, the OS, wireless debugging).
 
@@ -127,7 +127,7 @@ should show dimmed with the reason, not as on (see What's still to do).
 
 1. Add the field or the id to the right table here, with what it means and what it falls back to.
 2. Send it from every app that has the feature: Mac, Windows and Linux (`shared/`), Android
-   (Kotlin) and iPhone (Swift), and TwinDesk Web where it applies.
+   (Kotlin) and iPhone (Swift), and BeckScreen Web where it applies.
 3. Gate the page, switch or button on both sides having it, and say what's missing when one doesn't.
 4. Keep the old path working for an app that doesn't send it.
 5. Add a test with an older peer (no field) and a newer one.

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/localapi.js: works with the key from its file; refuses no key, a wrong key, anything a
 // browser sends, another Host, non-JSON; off removes the file and the port.
 // Run with: node shared/test/localapi.js

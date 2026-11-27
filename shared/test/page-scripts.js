@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Each control window loads every script its tabs need (#142: the Multi-device pages left out
 // shared/ui-look.js, so General threw on UI.themeRow and stayed blank). Reads each page's real
 // <script> list: every UI.name(…) one of them calls must be defined by one of them (the UI kit's

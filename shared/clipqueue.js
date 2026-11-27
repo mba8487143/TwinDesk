@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Copies made while the other device is away (offline, asleep, out of range), kept in memory and
 // handed over when it's back (clip.queue). They go in its Recent list, not on its clipboard: only
 // a copy made while both are connected changes what the other side pastes. Clipboard › Queue

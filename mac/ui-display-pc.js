@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Display › PC → Mac: the PC's screen in a window on this Mac. Same structure as
 // Mac → PC; the PC picks what it shares (Off / Mirror / Extend), this Mac picks how it shows it.
 'use strict';
@@ -70,7 +70,7 @@ UI.tab({
       rMode.set(rs ? (rs.on ? rs.mode : 'off') : '');
       rMode.disable(!s.client || !rs || !rs.remote);
       rRow.setHint(!s.client ? I18n.t('Connect to choose from here')
-        : !rs ? I18n.t('Update TwinDesk on the other computer to choose from here')
+        : !rs ? I18n.t('Update BeckScreen on the other computer to choose from here')
           : !rs.remote ? I18n.t('The other computer doesn’t allow choosing from here')
             : rs.on ? (rs.mode === 'extend' ? I18n.t('An extra screen for it, shown here') : I18n.t('Its main screen, shown here')) : I18n.t('Pick Mirror or Extend — or just press Open'));
       inputSw.set(r.input);
@@ -79,7 +79,7 @@ UI.tab({
       showBtn.textContent = r.open ? I18n.t('Show') : I18n.t('Open');
       const canStart = r.remote && r.remote.remote;
       winRow.setHint(!s.client ? I18n.t('Waiting for {device}', { device: pc })
-        : r.session ? I18n.t('Showing {device}', { device: pc }) : canStart ? I18n.t('Open starts it on {device}', { device: pc }) : I18n.t('Choose what to share in TwinDesk on {device}', { device: pc }));
+        : r.session ? I18n.t('Showing {device}', { device: pc }) : canStart ? I18n.t('Open starts it on {device}', { device: pc }) : I18n.t('Choose what to share in BeckScreen on {device}', { device: pc }));
       const st = r.stats;
       const isLive = r.status === 'live' && st;
       vals.status.textContent = UI.fill(STATUS[r.status] || r.status);

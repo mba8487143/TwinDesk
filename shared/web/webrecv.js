@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A web device's camera and microphone on this computer (shared/web/webhub.js): one hidden window
 // (webrecv.html), opened with the first offer and closed a minute after the last one stops. One
 // camera and one microphone at a time: a second device's offer takes over from the first.

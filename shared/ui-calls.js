@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Calls page (Mac, PC and Linux): the phone's calls here — the one going on, calling a name or a
 // number, the sound over Bluetooth (this computer as the phone's headset) and the call history.
 'use strict';
@@ -23,7 +23,7 @@
         : 'Connected to {phone}, but calls stay on the phone while a Bluetooth headset is connected to this PC: Windows plays calls only through wired or built-in speakers and a microphone, with no Bluetooth headset connected', { phone: target });
       case 'failed':
         if (u.denied) return u.denial === 'unregistered' ? tr('Windows keeps {phone}’s calls for another app: Forget it below and pair it again', { phone })
-          : u.denial === 'privacy' ? tr('Windows’ privacy settings keep calls from TwinDesk: allow it in Settings › Privacy & security › Phone calls, then Connect') : u.error || '';
+          : u.denial === 'privacy' ? tr('Windows’ privacy settings keep calls from BeckScreen: allow it in Settings › Privacy & security › Phone calls, then Connect') : u.error || '';
         const error = u.error && u.error !== 'stopped' ? u.error : '';
         return tr(u.retrying
           ? error ? 'Couldn’t reach {phone} over Bluetooth ({error}). Trying again soon' : 'Couldn’t reach {phone} over Bluetooth. Trying again soon'
@@ -61,7 +61,7 @@ UI.tab({
     const where = UI.button(tr('Sound here'), () => api.hub({ do: 'audio', a: UI.state.hub.audio && UI.state.hub.audio.here ? 'phone' : 'here' }));
     const end = UI.button(tr('End'), () => act('end'), 'danger');
     // What the phone app can do on the call (call.state can): Silence while it rings; Hold and the
-    // keypad once the phone allowed TwinDesk the calls themselves (over wireless debugging, once).
+    // keypad once the phone allowed BeckScreen the calls themselves (over wireless debugging, once).
     const silence = UI.button(tr('Silence'), () => act('silence'));
     const hold = UI.button(tr('Hold'), () => act('hold', { on: !(UI.state.hub && UI.state.hub.call && UI.state.hub.call.held) }));
     const tonesBtn = UI.button(tr('Keypad'), () => { tones.hidden = !tones.hidden; tonesBtn.classList.toggle('on', !tones.hidden); });
@@ -193,7 +193,7 @@ UI.tab({
     const soundCard = UI.card(tr('Sound'), [audioRow, statusRow, pauseRow]);
 
     // Setting it up: the person pairs the two in the systems' own Bluetooth settings, over classic
-    // Bluetooth (what a call goes through); TwinDesk doesn't pair them itself, only says how, and
+    // Bluetooth (what a call goes through); BeckScreen doesn't pair them itself, only says how, and
     // connects once they are. Forget at the bottom: both forget each other, classic and LE.
     const settingsBtn = UI.button(tr('Open Bluetooth settings'), () => api.hub({ do: 'audio', a: 'settings' }), 'small primary');
     const step1 = UI.row('', '', [], { literal: true });
@@ -309,7 +309,7 @@ UI.tab({
       // Sound
       soundCard.hidden = !h.calls || !h.canAudio;
       storeCard.hidden = !h.calls || !h.audioStore;
-      if (!storeCard.hidden) storeRow.setHint(tr('Talking and listening on {me} over Bluetooth needs the TwinDesk installer from GitHub. Calls sound on {phone}', { phone: UI.phoneName(s), me: UI.fill('{me}') }));
+      if (!storeCard.hidden) storeRow.setHint(tr('Talking and listening on {me} over Bluetooth needs the BeckScreen installer from GitHub. Calls sound on {phone}', { phone: UI.phoneName(s), me: UI.fill('{me}') }));
       audioSw.set(!!h.callAudio);
       pauseSw.set(!!h.callPause);
       audioRow.setHint(tr(h.audioLimit || ''));
@@ -328,7 +328,7 @@ UI.tab({
         else if (bt.le) status = tr('{phone} and {me} are paired over Bluetooth LE only, which can’t carry a call: Forget below, then pair them again in Bluetooth settings', { phone, me: UI.fill('{me}') });
         else if (bt.forget) status = tr('{phone} keeps its old pairing with {me}: forget {me} in Bluetooth settings on {phone} (they opened there), then pair them again in Bluetooth settings', { phone, me: UI.fill('{me}') });
         else if (bt.radio === false) status = tr('Bluetooth is off on {phone}', { phone, me: UI.fill('{me}') });
-        else if (a.state === 'needs-pair') status = tr('Not paired with {phone} over classic Bluetooth: pair them in Bluetooth settings, as below. TwinDesk connects once they are', { phone, me: UI.fill('{me}') });
+        else if (a.state === 'needs-pair') status = tr('Not paired with {phone} over classic Bluetooth: pair them in Bluetooth settings, as below. BeckScreen connects once they are', { phone, me: UI.fill('{me}') });
       }
       statusRow.setHint(status);
       retryBtn.hidden = !(a && ['failed', 'off'].includes(a.state));
@@ -356,8 +356,8 @@ UI.tab({
         step2.setHint(audioPairHow(a) || tr('In {me}’s Bluetooth settings, add a device and pick {phone}', { phone, me: UI.fill('{me}') }));
         settingsBtn.hidden = !h.btSettings;
         step3.setHint(bt && bt.bonding ? tr('Pairing… Confirm it on {phone} and on {me}', { phone, me: UI.fill('{me}') })
-          : h.pairWatch ? tr('Looking for {phone}… TwinDesk connects as soon as they’re paired', { phone, me: UI.fill('{me}') })
-            : tr('TwinDesk connects as soon as they’re paired'));
+          : h.pairWatch ? tr('Looking for {phone}… BeckScreen connects as soon as they’re paired', { phone, me: UI.fill('{me}') })
+            : tr('BeckScreen connects as soon as they’re paired'));
       }
       forgetRow.setHint(tr('{phone} and {me} forget each other, over classic Bluetooth and LE, then pair again from the start', { phone, me: UI.fill('{me}') }));
       if (setupCard.hidden) unsure();

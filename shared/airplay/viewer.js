@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Receive AirPlay on a PC or Linux computer (AirPlay & SMB): the receiver (receiver.js) while the
 // switch is on, and a window with the picture while a device mirrors to it, in the device's shape
 // (turning with it), with its sound (AAC-ELD, decoded in the window); its buttons go full screen,

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Run the app's own PowerShell scripts (windows/scripts/*.ps1, shipped with it): normally, or
 // elevated (one UAC prompt, waits for it to finish), with named arguments. Nothing is written to
 // temp and run from there, and nothing is an encoded or inline command: scripts dropped into temp
@@ -68,7 +68,7 @@ function quote(a) {
 // Elevated through scripts/elevate.ps1: throws if the UAC prompt is declined. The script's errors
 // can't be read back directly, so callers re-check the state afterwards (or read its -Log file).
 function scriptElevated(name, args = {}, timeoutMs = 120000) {
-  const no = require('./portable').refuse(name); // TwinDesk Portable: as administrator only, and never an install
+  const no = require('./portable').refuse(name); // BeckScreen Portable: as administrator only, and never an install
   if (no) return Promise.reject(new Error(no));
   const line = [...BASE, file(name), ...argv(args)].map(quote).join(' ');
   return exec([...BASE, ELEVATE, '-ArgLine', line], timeoutMs);

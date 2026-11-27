@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
 // Check the one-to-one state machine without starting Electron or the native input helper.
 'use strict';
 const assert = require('node:assert/strict');

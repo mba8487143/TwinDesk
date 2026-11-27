@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The switching popup: a small pill at the bottom centre of
 // the screen under the pointer. Click-through, never focused, top-most, excluded from screen
 // capture (setContentProtection = WDA_EXCLUDEFROMCAPTURE), off with General › "Show a popup".

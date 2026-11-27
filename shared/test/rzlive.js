@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume's live documents (shared/rzlive.js): only the shared file and what the app makes next to
 // it while saving can be listed, read or written; a Word-style save lands on the original.
 // Run with: node shared/test/rzlive.js (needs openssl for a test certificate; skipped without it)

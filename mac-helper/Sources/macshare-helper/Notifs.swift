@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Other apps' notifications. macOS has no API for them, so we read the Notification
 // Center database (SQLite, read-only) once a second for records newer than the last one seen.
-// Needs Full Disk Access for the responsible app (TwinDesk). Emits `notif` and `notifState`.
+// Needs Full Disk Access for the responsible app (BeckScreen). Emits `notif` and `notifState`.
 import Cocoa
 import SQLite3
 
@@ -11,7 +11,7 @@ final class NotifWatch {
   private var timer: Timer?
   private var last: Int64 = -1
   private var names: [String: String] = [:]
-  private let own: Set<String> = ["org.macshare.mac", "com.github.Electron"]
+  private let own: Set<String> = ["com.beckscreen.mac", "com.github.Electron"]
 
   private var dbPath: String {
     NSHomeDirectory() + "/Library/Group Containers/group.com.apple.usernoted/db2/db"

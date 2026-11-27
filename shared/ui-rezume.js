@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume tab (Mac, PC and Linux; with a computer or a phone, shared/rezume.js): go on here with
 // the tab, document or phone app in use on the other device, and the other way round. Its switch at
 // the top turns it on (off until then: nothing is looked at, no permission asked). What goes
@@ -118,7 +118,7 @@
       const docRow = UI.row(tr('Documents'), '', [sw.docs.el]);
       const appRow = UI.row(tr('Phone apps'), '', [sw.apps.el]);
       const mirrorRow = UI.row(tr('Open phone apps in a window'), '', [sw.mirror.el]);
-      const liveRow = UI.row(tr('Edit documents in place'), tr('Open the original file on the other computer, so changes are saved where it is stored. When this is off, a copy is opened and removed when TwinDesk quits.'), [sw.live.el]);
+      const liveRow = UI.row(tr('Edit documents in place'), tr('Open the original file on the other computer, so changes are saved where it is stored. When this is off, a copy is opened and removed when BeckScreen quits.'), [sw.live.el]);
       const winRow = UI.row(tr('App windows'), tr('Show an app’s own window from the other computer, for apps without a document or web page'), [sw.windows.el]);
       const what = UI.card(tr('Continue'), [webRow, videoRow, docRow, liveRow, winRow, appRow, mirrorRow]);
 
@@ -207,7 +207,7 @@
         mirrorRow.setHint(!h.mirrorReady ? tr('Needs wireless debugging') : '');
         status.setHint(!h.connected ? tr('Not connected')
           : !h.on ? tr('Off here')
-            : !h.peerKnows ? tr('Update TwinDesk on {name}')
+            : !h.peerKnows ? tr('Update BeckScreen on {name}')
               : !h.peerOn ? tr('Off on {name}')
                 : phone && !h.peerDetects ? (h.mirrorReady ? tr('Ready') : tr('Ready · turn on Accessibility on the phone for its apps'))
                   : tr('Ready'));
@@ -223,7 +223,7 @@
           : h.mesh === 'computer' ? tr('ReZume with a computer needs Multi-device off: turn it off on the Multi-device page and connect the two directly. In Multi-device, ReZume works with one phone.')
           : h.mesh === 'many' ? tr('In Multi-device, ReZume works only while one phone is the only device connected. Disconnect the others, or turn Multi-device off on the Multi-device page for ReZume with a computer.') : '';
         note.set(meshWhy || (h.on ? tr(h.why || '') : ''));
-        const template = h.message === '{name} has no ReZume yet: update TwinDesk there' || h.message === 'ReZume is off on {name}' || h.message === '{name} does not accept this item';
+        const template = h.message === '{name} has no ReZume yet: update BeckScreen there' || h.message === 'ReZume is off on {name}' || h.message === '{name} does not accept this item';
         const message = h.on ? (h.waiting ? tr('Getting {item}…', { item: h.waiting }) : template ? tr(h.message, { name: p.name }) : tr(h.message || '')) : '';
         info.textContent = message;
         info.hidden = !message;

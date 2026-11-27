@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Arrange: the sidebar's pages in the order the person likes (Mac, Windows, Linux). Opened from
 // General › Look › Sidebar order, by holding the sidebar, or with a right click on it. General,
 // About, Multi-device and Full KVM stay at the bottom. The order is this window's own (localStorage), a
@@ -9,7 +9,7 @@
 'use strict';
 
 (function () {
-  const KEY = 'twindesk.navOrder';
+  const KEY = 'beckscreen.navOrder';
   const t = (s, v) => I18n.t(s, v);
   const read = () => {
     try {

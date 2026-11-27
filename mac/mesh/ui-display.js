@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
-// Display › Mac → PC: this Mac's screen on the PC (Monitor 2). Extend/Mirror, which display, the TwinDesk virtual display, stream quality,
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// Display › Mac → PC: this Mac's screen on the PC (Monitor 2). Extend/Mirror, which display, the BeckScreen virtual display, stream quality,
 // input from Monitor 2, live stats.
 'use strict';
 
@@ -28,7 +28,7 @@ UI.tab({
       connecting: I18n.t('Connecting…'), live: I18n.t('Live'), 'no viewer': I18n.t('Ready — starts when {name} opens it'), 'waiting for Wi-Fi': I18n.t('Waiting for Wi-Fi'), 'nothing connected': I18n.t('Waiting for {name}'), 'no display to share': I18n.t('No display to share'), disconnected: I18n.t('Reconnecting…'), failed: I18n.t('Retrying…'), closed: I18n.t('Closed'),
     };
 
-    const helperNote = UI.note('bad', I18n.t('Something went wrong in the background. Restart TwinDesk.'));
+    const helperNote = UI.note('bad', I18n.t('Something went wrong in the background. Restart BeckScreen.'));
 
     const mode = UI.segmented([
       { value: 'extend', label: I18n.t('Extend') },
@@ -46,7 +46,7 @@ UI.tab({
       presetDirty = false;
       api.setVirtual({ enabled: true, width: p.width, height: p.height, hiDPI: p.hiDPI });
     }, 'small');
-    const virtRow = UI.row(I18n.t('TwinDesk virtual display'), '', [virtOn], { literalHint: true });
+    const virtRow = UI.row(I18n.t('BeckScreen virtual display'), '', [virtOn], { literalHint: true });
     const sizeRow = UI.row(I18n.t('Size'), '', [preset, applyBtn]);
 
     const streamSize = UI.select([
@@ -156,10 +156,10 @@ UI.tab({
         if (!targetsBox.hidden) drawTargets(s.stream);
       }
       mode.set(s.displayMode);
-      modeRow.setHint({ extend: I18n.t('Shows the TwinDesk virtual display'), mirror: I18n.t('Shows {me}’s main screen'), custom: '' }[s.displayMode]);
+      modeRow.setHint({ extend: I18n.t('Shows the BeckScreen virtual display'), mirror: I18n.t('Shows {me}’s main screen'), custom: '' }[s.displayMode]);
 
       display.options([
-        { value: 'virtual', label: I18n.t('TwinDesk virtual display') },
+        { value: 'virtual', label: I18n.t('BeckScreen virtual display') },
         ...sh.displays.filter((d) => !d.virtual).map((d) => ({ value: d.id, label: UI.monitorLabel(d.label) + (d.primary ? I18n.t(' (main)') : '') })),
       ]);
       const picked = sh.displays.find((d) => d.id === sh.displayId && !d.virtual);
@@ -190,7 +190,7 @@ UI.tab({
       const p = UI.peer(s);
       statVals.status.textContent = !sh.on ? I18n.t('Off') : !c ? I18n.t('Waiting for {device}', { device: p.name }) : UI.fill(STATUS[st.status] || st.status);
       const shown = sh.displays.find((d) => d.id === sh.targetId);
-      statVals.display.textContent = shown ? `${shown.virtual ? I18n.t('TwinDesk virtual display') : UI.monitorLabel(shown.label)} · ${shown.pixelWidth} × ${shown.pixelHeight}` : '';
+      statVals.display.textContent = shown ? `${shown.virtual ? I18n.t('BeckScreen virtual display') : UI.monitorLabel(shown.label)} · ${shown.pixelWidth} × ${shown.pixelHeight}` : '';
       statVals.picture.textContent = live ? `${st.width} × ${st.height} · ${st.fps} fps` : '';
       statVals.rate.textContent = live ? (st.targetMbps ? I18n.t('{mbps} Mbps of {targetMbps}', { mbps: st.mbps, targetMbps: st.targetMbps }) : `${st.mbps} Mbps`) : '';
       statVals.rtt.textContent = c && c.rttMs != null ? `${c.rttMs} ms` : '';

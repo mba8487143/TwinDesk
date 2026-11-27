@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // The Mac's cursor edges with a computer AND a phone connected at the same time (docs/mesh.md,
 // "Cursor and keyboard"). Real Server, Pairing, LinkManager, Hub and Kvm on loopback. The computer B
 // is a real node (it dials this Mac). The phone is a raw client that is paired on this Mac (its record
@@ -9,7 +9,7 @@
 'use strict';
 
 // These record the k.mm each device's bus gets: input stays on the WSS (the input lane has its own test, kvm-lane.test.js).
-process.env.TWINDESK_NO_IL = '1';
+process.env.BECKSCREEN_NO_IL = '1';
 
 const assert = require('assert');
 const fs = require('fs');
@@ -44,7 +44,7 @@ const store = require('../store.js');
 const { runTests } = require('../../../windows/mesh/test/lib/run.js');
 const { node, close, waitFor, pair, linked, memoryStorage, hello } = require('./lib/mesh.js');
 
-store.init(fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-kvm-edges-')));
+store.init(fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-kvm-edges-')));
 
 const T = P.T;
 const NONE = { left: null, right: null, top: null, bottom: null };

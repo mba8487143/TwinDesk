@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Sound that plays with one device while another is selected (#245): three real hubs on real sockets (A, B,
 // C linked to each other), the real PairSync on A's facade (as mesh/main.js wires it, set() re-applying the
 // sound as ipc.js does) and the real sound engines, windows/sound.js and linux/sound.js, with `electron`
@@ -46,7 +46,7 @@ const electron = {
   session: { defaultSession: { setDisplayMediaRequestHandler() {} } },
   desktopCapturer: { getSources: async () => [] },
 };
-const loopback = { acquire: async () => 'twindesk-test', release() {} };
+const loopback = { acquire: async () => 'beckscreen-test', release() {} };
 const load = Module._load;
 Module._load = function (id, ...args) {
   if (id === 'electron') return electron;

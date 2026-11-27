@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Apps › Move windows in Multi-device (#250, #251): the window goes to the device the pointer went
 // to, and that device's "I take windows" (papp.policy) is known even when it was said while another
 // device was selected.

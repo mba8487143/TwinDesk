@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The Deck page (Mac, PC and Linux windows): the tiles a phone or TwinDesk Web device shows for
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The Deck page (Mac, PC and Linux windows): the tiles a phone or BeckScreen Web device shows for
 // this computer (shared/deck.js), laid out and set up here.
 //   Spaces along the top (tile spaces, and the window space on Mac and Windows); a tile space's
 //   pages under them; the page as the phone shows it, its tiles any size up to 4 × 4: drag one to

@@ -1,8 +1,8 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume here (shared/rezume.js): what is in use in the window in front. The helper's
 // frontActivity (Activity.cs) names its .exe and title and reads a browser's address bar; a browser
 // it can't read goes through its own files (shared/browsertabs.js); a document is the one Windows
-// lists as recently opened under the name the title shows. TwinDesk's own windows and the shell's
+// lists as recently opened under the name the title shows. BeckScreen's own windows and the shell's
 // (the taskbar, Start, File Explorer) are nothing to go on with. Anything else is at least the app
 // itself (kind 'app'), whose window ReZume may send to another computer. A browser showing a local
 // file (a PDF) offers that file as a document; a player or Photos that went on to the next file is

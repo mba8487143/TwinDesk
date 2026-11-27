@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Linux checks for Setup and General: the desktop session, input access on Wayland and the
 // firewall (ufw or firewalld must let 47800/tcp and 47801/udp in). Fixes ask for the password once
 // through pkexec.
@@ -6,7 +6,7 @@
 // Input access (#144): on Wayland the helper reads /dev/input/event* (to see the mouse cross an edge
 // and the hotkey; it grabs the devices only while this computer drives the other) and writes
 // /dev/uinput. Both belong to the `input` group. That group is given to the helper alone, never to
-// the user: Fix installs a root-owned copy of it, setgid `input`, in /usr/local/libexec/twindesk (on
+// the user: Fix installs a root-owned copy of it, setgid `input`, in /usr/local/libexec/beckscreen (on
 // NixOS the module's security.wrappers), and /dev/uinput goes to the `input` group. Other programs
 // the user runs can't read the keyboard. Remove undoes everything Fix (or an older Fix, which added
 // the user to `input`) did.
@@ -43,13 +43,13 @@ function session() {
 async function checkFirewall(fixed) {
   const ufw = await run('systemctl', ['is-active', 'ufw']);
   if (ufw.out === 'active') {
-    return fixed ? { ok: true, tool: 'ufw', message: 'ufw lets TwinDesk in' }
-      : { ok: false, tool: 'ufw', message: 'ufw is on and may block TwinDesk.' };
+    return fixed ? { ok: true, tool: 'ufw', message: 'ufw lets BeckScreen in' }
+      : { ok: false, tool: 'ufw', message: 'ufw is on and may block BeckScreen.' };
   }
   const fwd = await run('firewall-cmd', ['--state']);
   if (fwd.out === 'running') {
     const ok = await firewalldOpen();
-    return { ok, tool: 'firewalld', message: ok ? 'firewalld lets TwinDesk in' : 'firewalld blocks TwinDesk.' };
+    return { ok, tool: 'firewalld', message: ok ? 'firewalld lets BeckScreen in' : 'firewalld blocks BeckScreen.' };
   }
   return { ok: true, tool: '', message: 'No firewall is on' };
 }
@@ -92,7 +92,7 @@ async function firewalldOpen() {
 // Also mDNS (5353/udp): adb finds a phone's wireless debugging with it (phone-bridge.js).
 async function fixFirewall(tool) {
   if (fs.existsSync('/etc/NIXOS')) {
-    throw new Error('On NixOS, add networking.firewall.allowedTCPPorts = [ 47800 ]; and networking.firewall.allowedUDPPorts = [ 47801 5353 ]; in configuration.nix (or enable services.twindesk.enable).');
+    throw new Error('On NixOS, add networking.firewall.allowedTCPPorts = [ 47800 ]; and networking.firewall.allowedUDPPorts = [ 47801 5353 ]; in configuration.nix (or enable services.beckscreen.enable).');
   }
   let script;
   if (tool === 'firewalld') {
@@ -120,9 +120,9 @@ function inputBlocker(s) {
 
 const BIN_DIR = path.join(__dirname, '..', 'linux-helper', 'bin');
 const HELPERS = ['macshare-linuxhelper', 'macshare-linuxhelper-multi'];
-const SCOPED_DIR = '/usr/local/libexec/twindesk'; // Fix's setgid copies
+const SCOPED_DIR = '/usr/local/libexec/beckscreen'; // Fix's setgid copies
 const NIX_WRAPPERS = '/run/wrappers/bin'; // the NixOS module's (flake.nix security.wrappers)
-const NIX_NAMES = { 'macshare-linuxhelper': 'twindesk-linuxhelper', 'macshare-linuxhelper-multi': 'twindesk-linuxhelper-multi' };
+const NIX_NAMES = { 'macshare-linuxhelper': 'beckscreen-linuxhelper', 'macshare-linuxhelper-multi': 'beckscreen-linuxhelper-multi' };
 const UINPUT_RULE = 'KERNEL=="uinput", SUBSYSTEM=="misc", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"';
 const nixos = () => fs.existsSync('/etc/NIXOS');
 
@@ -204,7 +204,7 @@ async function asRoot(script, args = []) {
 // user stays out of the group. Works at once (no logging out).
 async function fixInput() {
   if (nixos()) {
-    throw new Error('On NixOS, set programs.twindesk.enable = true; in configuration.nix (docs/nixos.md): it gives the helper alone the input group.');
+    throw new Error('On NixOS, set programs.beckscreen.enable = true; in configuration.nix (docs/nixos.md): it gives the helper alone the input group.');
   }
   const bins = HELPERS.map((n) => path.join(BIN_DIR, n)).filter((p) => fs.existsSync(p));
   if (!bins.length) throw new Error('the helper isn’t built');
@@ -212,8 +212,8 @@ async function fixInput() {
     'set -e',
     'getent group input >/dev/null || groupadd -r input',
     'modprobe uinput || true',
-    'echo uinput > /etc/modules-load.d/twindesk-uinput.conf',
-    `echo '${UINPUT_RULE}' > /etc/udev/rules.d/70-twindesk-uinput.rules`,
+    'echo uinput > /etc/modules-load.d/beckscreen-uinput.conf',
+    `echo '${UINPUT_RULE}' > /etc/udev/rules.d/70-beckscreen-uinput.rules`,
     'udevadm control --reload-rules || true',
     'udevadm trigger --action=change --sysname-match=uinput || true',
     'udevadm settle --timeout=5 || true',
@@ -233,11 +233,11 @@ async function leaveInputGroup() {
 // Undoes everything: the setgid copies, the uinput rules (Remote › Real gamepad's too: it asks
 // again), loading uinput at boot, and this user in the input group.
 async function removeInput() {
-  if (nixos()) throw new Error('On NixOS, remove programs.twindesk from configuration.nix and rebuild (docs/nixos.md).');
+  if (nixos()) throw new Error('On NixOS, remove programs.beckscreen from configuration.nix and rebuild (docs/nixos.md).');
   await asRoot([
     `rm -f ${HELPERS.map((n) => `${SCOPED_DIR}/${n}`).join(' ')}`,
     `rmdir ${SCOPED_DIR} 2>/dev/null || true`,
-    'rm -f /etc/udev/rules.d/70-twindesk-uinput.rules /etc/udev/rules.d/60-twindesk-uinput.rules /etc/modules-load.d/twindesk-uinput.conf',
+    'rm -f /etc/udev/rules.d/70-beckscreen-uinput.rules /etc/udev/rules.d/60-beckscreen-uinput.rules /etc/modules-load.d/beckscreen-uinput.conf',
     'udevadm control --reload-rules || true',
     'udevadm trigger --action=change --sysname-match=uinput || true',
     '[ -e /dev/uinput ] && chown root:root /dev/uinput && chmod 0600 /dev/uinput || true', // udev leaves the old owner till a reboot

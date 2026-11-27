@@ -1,4 +1,4 @@
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 # Usage: python make-tray.py  → tray / menu bar glyphs, drawn from the dark icon's mark
 # (teindesk-dark.png: a front window, a window behind it, one cursor where they overlap).
 # One colour on transparency: white and black for the Windows taskbar (dark/light), a black

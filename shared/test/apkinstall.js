@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/apkinstall.js (Phone › Apps › Install Apps): .apk files go to adb one by one, the state and
 // popups say how it went, the app list is asked for again; nothing runs without wireless debugging.
 // Run with: node shared/test/apkinstall.js

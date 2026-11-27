@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A phone's notifications here (notifs.js on Mac, PC and Linux) kept in step with the phone
 // (Notifs.kt there):
 //   notif {..., actions?: [title]}   from the phone: its buttons that need no typing (Mark as read…)
@@ -115,9 +115,9 @@ function withMeshPhoneActions(Cls) {
 
 // How a phone's notification is shown here (shared/notifrules.js, shared/notifpop.js), for every
 // notifs.js. Before anything: hidden(n, m) → true for an app set to Hide (not kept either). After
-// it's in the list: present(n, item, m, {from, code, icon}) → 'popup' (TwinDesk's window showed it),
+// it's in the list: present(n, item, m, {from, code, icon}) → 'popup' (BeckScreen's window showed it),
 // 'native' (the caller shows the system's) or 'none' (quiet: the list only). A one-time code goes
-// on the clipboard by itself when that's on. A progress bar's updates fill TwinDesk's window in
+// on the clipboard by itself when that's on. A progress bar's updates fill BeckScreen's window in
 // place; with the system's, only its first one and its end show.
 const rules = () => require('./notifrules.js');
 function hidden(n, m) {
@@ -155,7 +155,7 @@ function present(n, item, m, { from, code, icon } = {}) {
   }
   return 'native';
 }
-// Gone from the phone: its TwinDesk window too.
+// Gone from the phone: its BeckScreen window too.
 function popGone(n, id) {
   if (n.pop) n.pop.gone(id);
 }

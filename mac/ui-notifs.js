@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Notifications tab: this Mac's notifications on the other computer, and theirs here
 // as native notifications. Sending needs Full Disk Access (there is no API for it on macOS).
 'use strict';
@@ -22,7 +22,7 @@ UI.tab({
     const hideSw = UI.switch((v) => api.setNotifs({ hideText: v }), { label: I18n.t('Hide message text') });
     const hideRow = UI.row(I18n.t('Hide message text'), I18n.t('Only the app and the title'), [hideSw]);
     const fdaBtn = UI.button(I18n.t('Allow'), () => api.allowFullDisk(), 'small primary');
-    const fdaRow = UI.row(I18n.t('Allow Full Disk Access'), I18n.t('Click +, or drag TwinDesk into the list'), [fdaBtn]);
+    const fdaRow = UI.row(I18n.t('Allow Full Disk Access'), I18n.t('Click +, or drag BeckScreen into the list'), [fdaBtn]);
     const recvSw = UI.switch((v) => api.setNotifs({ receive: v }), { label: I18n.t('Show notifications here') });
     const recvRow = UI.row(I18n.t('Show {name}’s notifications on {me}'), '', [recvSw]);
     const apps = el('div');
@@ -51,7 +51,7 @@ UI.tab({
       fdaRow.hidden = n.access !== 'noAccess';
       sendRow.setHint(!n.send ? '' : n.access === 'noAccess' ? I18n.t('Needs Full Disk Access')
         : !s.client ? I18n.t('Also switches it on the other computer') : n.sent ? I18n.t('{count} sent', { count: n.sent }) : I18n.t('As native notifications there'));
-      recvRow.setHint(n.receive && n.shown ? I18n.t('{count} shown', { count: n.shown }) : (n.style === 'none' ? I18n.t('In Recent only, no pop-ups') : n.style === 'twindesk' ? I18n.t('In TwinDesk’s own pop-ups') : I18n.t('As native notifications, from TwinDesk')));
+      recvRow.setHint(n.receive && n.shown ? I18n.t('{count} shown', { count: n.shown }) : (n.style === 'none' ? I18n.t('In Recent only, no pop-ups') : n.style === 'beckscreen' ? I18n.t('In BeckScreen’s own pop-ups') : I18n.t('As native notifications, from BeckScreen')));
       void p;
 
       const k = JSON.stringify([n.apps.map((a) => a.app), n.muted]);

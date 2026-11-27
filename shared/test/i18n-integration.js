@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -47,7 +47,7 @@ for (const mode of ['windows', 'windows/mesh']) {
 const source = fs.readFileSync(path.join(ROOT, 'windows/installer/build.js'), 'utf8');
 const copyCode = source.slice(source.indexOf('function copy('), source.indexOf('// Runtime dependencies'));
 assert.ok(copyCode.startsWith('function copy('), 'found the actual staging copy function');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-i18n-stage-'));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-i18n-stage-'));
 try {
   const context = vm.createContext({ fs, path });
   vm.runInContext(copyCode, context);

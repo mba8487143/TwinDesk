@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The session through Bluetooth LE, for two devices that aren't on one network (P.BLE). The native
 // helper does the radio; this joins it to the session as a plain byte pipe, so TLS, the pinned
 // certificate, the token and every message work exactly as over the network:
@@ -82,7 +82,7 @@ class BleHost extends EventEmitter {
   // info() -> this device's beacon {id, name, os, port, fp}; server: ours (server.blePorts is set here);
   // accept({id, name, os}) -> false: that guest is turned away (Linux: Bluetooth with computers off).
   // hold() -> true while not enabled(): quiet, but the links that are up stay (the Mac helper's bleHold:
-  // no advertising, a slow interval; an iPhone's link, which wakes TwinDesk there). Helpers without it: off.
+  // no advertising, a slow interval; an iPhone's link, which wakes BeckScreen there). Helpers without it: off.
   // holdAds() -> true: held, but still advertising (an iPhone in the session isn't linked yet: without
   // it, any other device's link kept this computer silent and the iPhone never found it).
   constructor({ helper, server, info, enabled = () => true, accept = () => true, hold = () => false, holdAds = () => false }) {

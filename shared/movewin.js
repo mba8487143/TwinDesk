@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Apps › Move windows (#18): a window grabbed with the move key (the helper) crossed to
 // the other computer with the pointer. It is streamed there as one of the PC apps' windows (papp.*,
 // `moved: true`) and parked out of sight here, so it is in one place at a time; it comes back when

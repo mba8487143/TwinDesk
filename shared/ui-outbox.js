@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Files waiting to go (shared/outbox.js) on the File Sharing page (Mac, Windows, Linux): what was
 // sent while nothing was connected, paused or cut off, with Resume and Remove, and how long it's kept.
 //   const box = UI.outboxCard(api); body.append(box.card); box.update(s.files);

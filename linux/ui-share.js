@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Share screen (copy of windows/ui-share.js): this computer's screen in a window on the
 // other computer, controlled from there. Mirror shows an existing monitor; Extend adds an extra
 // (virtual) screen (vdd.js: Mutter's on GNOME Wayland, a spare output on X11, which needs the
@@ -72,11 +72,11 @@ UI.tab({
     // X11: Extend's screen is a spare output switched on through a small root helper (vdd.js).
     const installBtn = UI.button(t('Install'), () => api.installVdd(), 'small primary');
     const removeBtn = UI.button(t('Remove'), () => api.removeVdd(), 'small');
-    const driver = UI.row(t('TwinDesk virtual display'), '', [installBtn, removeBtn]);
+    const driver = UI.row(t('BeckScreen virtual display'), '', [installBtn, removeBtn]);
     const driverCard = UI.card('', [driver], { cls: 'keep-on' });
     // KDE Plasma on Wayland (#69): KWin makes virtual screens only for its own tools, so Extend can't
     // add one here. KDE's krfb-virtualmonitor can, and Mirror then shares it: the workaround, spelled out.
-    const KDE_CMD = 'krfb-virtualmonitor --name TwinDesk --resolution 1920x1080 --password CHANGE-ME --port 5901';
+    const KDE_CMD = 'krfb-virtualmonitor --name BeckScreen --resolution 1920x1080 --password CHANGE-ME --port 5901';
     const kdeCard = UI.card(t('Extend on KDE Plasma'), [
       UI.row(t('1. Install krfb'), t('From Discover, or in a terminal: {command}', { command: 'sudo apt install krfb  ·  sudo dnf install krfb  ·  sudo pacman -S krfb' }), []),
       UI.row(t('2. Make the extra screen'), t('Run {command} and leave it running: the screen lasts as long as it does. It also starts a VNC server on that port, so pick your own password and keep the port closed to other networks. Use the other computer’s resolution.', { command: KDE_CMD }), []),

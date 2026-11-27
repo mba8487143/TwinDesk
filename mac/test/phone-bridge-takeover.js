@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A second Android phone takes the Mac session. The real PhoneBridge, with fake services and no
 // device: the first phone's control session has to stop, and a lookup that then fails for that
 // phone must not be recorded against the phone that replaced it (#263).
@@ -12,7 +12,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-phone-bridge-'));
+const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-phone-bridge-'));
 const realLoad = Module._load;
 Module._load = function (request, parent, isMain) {
   if (request === 'electron') return { app: { getPath: () => userData } };

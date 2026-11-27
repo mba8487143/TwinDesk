@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Full KVM (docs/full-kvm.md): the app's end of the service's kvm pipe. The service (Linux
-// linux/fullkvm/service.js, Windows TwinDeskService) runs the helper with the rights the lock screen,
+// linux/fullkvm/service.js, Windows BeckScreenService) runs the helper with the rights the lock screen,
 // UAC and the login screen need; this speaks the helper's JSON lines to it, like ../../linux/helper.js
 // to a helper of its own: send(), request(), sendMove(), events 'ready', 'event' (name, msg), 'exit'.
 // Only the mouse-and-keyboard commands go through (KVM); the service refuses the rest.

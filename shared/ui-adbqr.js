@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Connection › Wireless debugging › Pair with a QR code (Mac, PC and Linux): next to the 6-digit
 // code, which stays. Show QR Code starts it here (api.adbQr, shared/adbqr.js) and draws the code for
 // the phone's Developer options › Wireless debugging › Pair device with QR code.
@@ -17,7 +17,7 @@ UI.adbQr = () => {
   const note = el('div', { class: 'hint', attrs: { 'data-literal': '' } });
   const box = el('div', { class: 'qr-box' }, [img, el('div', { class: 'qr-text' }, [
     el('strong', { text: t('Scan with the phone') }),
-    el('ol', {}, [t('Settings › Developer options › Wireless debugging.'), t('Tap Pair device with QR code.'), t('Scan this code. TwinDesk connects by itself.')].map((t) => el('li', { text: t }))),
+    el('ol', {}, [t('Settings › Developer options › Wireless debugging.'), t('Tap Pair device with QR code.'), t('Scan this code. BeckScreen connects by itself.')].map((t) => el('li', { text: t }))),
     note,
   ])]);
   box.hidden = true;

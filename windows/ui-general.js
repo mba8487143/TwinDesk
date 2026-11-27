@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // General tab, in sections: Startup (start with Windows, received files), Appearance (the switching
 // popup, the phone's wallpaper, media controls), Overview (what it shows), Network and Bluetooth,
 // Permissions (firewall self-check + Fix, Bluetooth, Location) and This computer (its name, the
@@ -35,7 +35,7 @@ UI.tab({
     // (as the Mac): wake is a switch; Send to sends files from Explorer.
     const wakeSw = UI.switch((v) => api.setWake(v), { label: t('Wake from the network') });
     const wakeRow = UI.row(t('Let the other computer wake {me}'), '', [wakeSw]);
-    const sendToRow = UI.row(t('TwinDesk in Send to'), '', [], { literal: true });
+    const sendToRow = UI.row(t('BeckScreen in Send to'), '', [], { literal: true });
     const helperPill = el('span', { class: 'pill' });
     const helperRow = UI.row(t('Mouse and keyboard helper'), '', [helperPill]);
     const vddPill = el('span', { class: 'pill' });
@@ -52,7 +52,7 @@ UI.tab({
     const tailSw = UI.switch((v) => api.setNet({ tailscale: v }), { label: t('Connect through Tailscale') });
     const tailRow = UI.row(t('Connect through Tailscale'), '', [tailSw]);
     const tailHere = UI.row(t('This computer on Tailscale'), '', []);
-    const tailHow = UI.row(t('How to set it up'), t('To connect away from home, also from a phone on mobile data: install Tailscale on both devices and sign in to the same account. Pair them once on the same network, or with Connect by address and the other one’s Tailscale address (100.x.y.z). Afterwards, while Tailscale is on, TwinDesk reconnects through it when the other device isn’t on this network.'), []);
+    const tailHow = UI.row(t('How to set it up'), t('To connect away from home, also from a phone on mobile data: install Tailscale on both devices and sign in to the same account. Pair them once on the same network, or with Connect by address and the other one’s Tailscale address (100.x.y.z). Afterwards, while Tailscale is on, BeckScreen reconnects through it when the other device isn’t on this network.'), []);
     const bleWifiSw = UI.switch((v) => api.setNet({ bleWifiOff: v }), { label: t('Turn off Bluetooth on Wi-Fi connections') });
     const bleWifiRow = UI.row(t('Turn off Bluetooth on Wi-Fi connections'), '', [bleWifiSw]);
     // What Windows has to allow, in one place (each is also asked for where a feature needs it).
@@ -65,7 +65,7 @@ UI.tab({
 
     // Appearance: the phone's wallpaper behind it here (settings.phone.wallpaper, was on the Phone page).
     const wallSw = UI.switch((v) => api.setPhone({ wallpaper: v }), { label: t('Show the phone’s wallpaper') });
-    const wallRow = UI.row(t('Show the phone’s wallpaper'), t('On its tile and Overview. TwinDesk on the phone reads it once wireless debugging is set up'), [wallSw]);
+    const wallRow = UI.row(t('Show the phone’s wallpaper'), t('On its tile and Overview. BeckScreen on the phone reads it once wireless debugging is set up'), [wallSw]);
     // Overview: what it shows (settings.ui.overview).
     const parts = [['media', t('Now playing'), t('What plays on the phone, with its controls')], ['qs', t('Quick actions'), t('Wi-Fi, Bluetooth, torch, Do not disturb and more, with volume and ringer')],
       ['notifs', t('Latest notifications'), t('The newest few, with Copy for one-time codes')], ['apps', t('Most used apps'), t('The phone’s most used apps this week')],
@@ -104,12 +104,12 @@ UI.tab({
     const apiRow = UI.row(t('Local API'), '', [apiSw], { literalHint: true });
     const engines = UI.enginesRows(); // Engines in use, while connected (shared/ui-engines.js)
     const modules = UI.modulesCard ? UI.modulesCard() : { card: null, update() {} }; // General › Modules (shared/ui-modules.js; not in Multi-device)
-    const portable = UI.portableCard ? UI.portableCard() : { card: null, update() {} }; // TwinDesk Portable (shared/ui-portable.js)
+    const portable = UI.portableCard ? UI.portableCard() : { card: null, update() {} }; // BeckScreen Portable (shared/ui-portable.js)
     const sections = UI.sections([
       ...(portable.card ? [portable.card] : []),
       UI.card(t('Permissions'), [fwRow, btRow, locRow]),
       UI.card(t('Startup'), [
-        UI.row(t('Start with Windows'), t('TwinDesk waits in the tray'), [startup]),
+        UI.row(t('Start with Windows'), t('BeckScreen waits in the tray'), [startup]),
         recvRow,
         UI.row(t('Keep the display awake'), t('While connected'), [awakeSw]),
       ]),
@@ -123,10 +123,10 @@ UI.tab({
         media.el,
       ]),
       UI.card(t('Language'), [
-        UI.row(t('Language'), t('Some pages are still in English. Changing the language restarts TwinDesk.'), [language]),
+        UI.row(t('Language'), t('Some pages are still in English. Changing the language restarts BeckScreen.'), [language]),
       ]),
       UI.card(t('Tutorial'), [
-        UI.row(t('Tour of TwinDesk'), t('How to install TwinDesk on your other device, connect it, and what each page does.'), [UI.button(t('Show the tour'), () => window.Tour && Tour.start(), 'small')]),
+        UI.row(t('Tour of BeckScreen'), t('How to install BeckScreen on your other device, connect it, and what each page does.'), [UI.button(t('Show the tour'), () => window.Tour && Tour.start(), 'small')]),
         UI.row(t('What’s new'), t('What came in this version.'), [UI.button(t('Show'), () => window.Tour && Tour.news(), 'small')]),
       ]),
       UI.card(t('Overview'), partRows),
@@ -192,7 +192,7 @@ UI.tab({
       wakeRow.setHint(w.error ? t(w.error) : w.busy ? t('Changing…') : !w.checked ? t('Checking…')
         : w.on == null ? t('No network adapter here can wake {me}')
           : t('Its network adapter wakes {me} on a magic packet. Asks for administrator rights to change it'));
-      sendToRow.setHint(s.peer ? t('Right-click files › Send to › {device} (TwinDesk)', { device: s.peer.name }) : t('Shows up once a computer is paired'));
+      sendToRow.setHint(s.peer ? t('Right-click files › Send to › {device} (BeckScreen)', { device: s.peer.name }) : t('Shows up once a computer is paired'));
       const h = s.kvmState.helper;
       helperPill.textContent = h ? (h === 'starting' ? t('Starting…') : t('Not running')) : t('Running');
       helperPill.className = 'pill ' + (h ? (h === 'starting' ? 'muted' : 'bad') : 'good');
@@ -213,7 +213,7 @@ UI.tab({
       blePcSw.set(n.blePc === true);
       bleWifiSw.set(n.bleWifiOff !== false);
       tailSw.set(n.tailscale !== false);
-      tailRow.setHint(n.tailscale === false ? t('Off: only this network, Bluetooth and the cable') : t('When the other device isn’t on this network, TwinDesk tries its Tailscale address'));
+      tailRow.setHint(n.tailscale === false ? t('Off: only this network, Bluetooth and the cable') : t('When the other device isn’t on this network, BeckScreen tries its Tailscale address'));
       tailHere.setHint((n.tailnet || []).length ? n.tailnet.join(' · ') : t('Not on Tailscale now'));
       if (relayCard) relayCard.update(n.relay);
       bleWifiRow.setHint(n.bleWifiOff === false ? t('Bluetooth stays on beside the Wi-Fi, the way back if it drops')

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Audio › Microphone with a phone: each phoneview.js opens one hidden audio-only session capturing
 // the phone's microphone (scrcpy audio_source=mic) while it's on and wireless debugging is up,
 // starts again when another output is picked, closes when off, and keeps it out of the windows list;
@@ -58,7 +58,7 @@ for (const p of ['windows', 'mac', 'linux']) {
   assert.deepStrictEqual(list.map((x) => x.kind), ['screen'], p + ': not listed');
   // the renderer plays it into a microphone
   const r = fs.readFileSync(path.join(root, p, 'phoneview-renderer.js'), 'utf8');
-  assert.ok(/kind !== 'mic'/.test(r) && /setSinkId/.test(r) && /TwinDesk\.Microphone\.output/.test(r), p + ': renderer routes the phone microphone');
+  assert.ok(/kind !== 'mic'/.test(r) && /setSinkId/.test(r) && /BeckScreen\.Microphone\.output/.test(r), p + ': renderer routes the phone microphone');
 }
 Module._load = load;
 

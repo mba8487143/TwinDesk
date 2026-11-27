@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Network folders (port of windows/smb.js): this computer shares one folder with the other one
 // through Samba, and the other computer's shared folder is connected here through GVFS.
 // Sharing: one password prompt (pkexec) installs Samba if it's missing, makes `macshare`, a
 // system account that can't log in, with a random Samba password, and the [MacShare] share in
-// /etc/samba/twindesk.conf (included from smb.conf). Files written through it belong to this
+// /etc/samba/beckscreen.conf (included from smb.conf). Files written through it belong to this
 // user (force user). The firewall (ufw / firewalld) lets Samba in; SELinux labels the folder.
 // Connecting: `gio mount smb://WORKGROUP;user@address/share` with the password on stdin, so the
 // folder shows in the file manager's sidebar like any network place; no root needed.
@@ -20,7 +20,7 @@ const P = require('../shared/protocol.js');
 const T = P.T;
 const SHARE = 'MacShare';
 const USER = 'macshare';
-const CONF = '/etc/samba/twindesk.conf';
+const CONF = '/etc/samba/beckscreen.conf';
 const q = (s) => "'" + String(s).replace(/'/g, "'\\''") + "'"; // POSIX shell quoting
 
 function run(cmd, args, opts = {}) {
@@ -142,12 +142,12 @@ if ! command -v smbd >/dev/null 2>&1; then
   elif command -v pacman >/dev/null 2>&1; then pacman -S --noconfirm --needed samba >/dev/null
   else echo "Install Samba first (no package manager found)" >&2; exit 3; fi
 fi
-id ${USER} >/dev/null 2>&1 || useradd -r -M -d /nonexistent -s "$(command -v nologin || echo /bin/false)" -c 'TwinDesk file sharing (network only)' ${USER}
+id ${USER} >/dev/null 2>&1 || useradd -r -M -d /nonexistent -s "$(command -v nologin || echo /bin/false)" -c 'BeckScreen file sharing (network only)' ${USER}
 printf '%s\\n%s\\n' "$PW" "$PW" | smbpasswd -s -a ${USER} >/dev/null
 smbpasswd -e ${USER} >/dev/null
 mkdir -p /etc/samba
 [ -f /etc/samba/smb.conf ] || printf '[global]\\n   workgroup = WORKGROUP\\n' > /etc/samba/smb.conf
-printf '# TwinDesk: the folder shared with the other computer (managed by TwinDesk)\\n[${SHARE}]\\n   comment = TwinDesk\\n   path = %s\\n   valid users = ${USER}\\n   force user = %s\\n   read only = no\\n   browseable = no\\n   create mask = 0644\\n   directory mask = 0755\\n' ${q(folder)} ${q(me)} > ${CONF}
+printf '# BeckScreen: the folder shared with the other computer (managed by BeckScreen)\\n[${SHARE}]\\n   comment = BeckScreen\\n   path = %s\\n   valid users = ${USER}\\n   force user = %s\\n   read only = no\\n   browseable = no\\n   create mask = 0644\\n   directory mask = 0755\\n' ${q(folder)} ${q(me)} > ${CONF}
 grep -qxF 'include = ${CONF}' /etc/samba/smb.conf || printf '\\ninclude = ${CONF}\\n' >> /etc/samba/smb.conf
 if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then chcon -R -t samba_share_t ${q(folder)} || true; setsebool -P samba_enable_home_dirs on || true; fi
 if systemctl is-active -q ufw 2>/dev/null; then ufw allow samba >/dev/null 2>&1 || ufw allow 445/tcp >/dev/null; fi

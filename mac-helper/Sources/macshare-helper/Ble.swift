@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Bluetooth LE for when the other device isn't on this Mac's network: this Mac (the host) is a
-// GATT peripheral that advertises the TwinDesk service. A guest (the phone, a PC) connects, reads
+// GATT peripheral that advertises the BeckScreen service. A guest (the phone, a PC) connects, reads
 // INFO (this Mac's beacon), says who it is on CTRL, and opens a byte pipe: it writes UP, we notify
 // DOWN. main pipes that to the session server on 127.0.0.1 (shared/blepipe.js), so the session runs
 // through Bluetooth exactly as over the network: the same TLS, pinned certificate and token.
@@ -112,7 +112,7 @@ final class BlePeripheral: NSObject, CBPeripheralManagerDelegate {
 
   private func advertise() {
     guard let pm = pm, pm.state == .poweredOn, added, !pm.isAdvertising else { return }
-    pm.startAdvertising([CBAdvertisementDataServiceUUIDsKey: [Self.serviceId], CBAdvertisementDataLocalNameKey: "TwinDesk"])
+    pm.startAdvertising([CBAdvertisementDataServiceUUIDsKey: [Self.serviceId], CBAdvertisementDataLocalNameKey: "BeckScreen"])
   }
 
   // Idle links held through Wi-Fi: the slowest interval, so they cost the radio (and Wi-Fi) next to nothing.

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/layout-world.js: the mesh's monitor map (#225). Run: node shared/test/layout-world.js
 'use strict';
 const assert = require('assert');

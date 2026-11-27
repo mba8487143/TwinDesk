@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// Stands in for the TwinDesk phone app inside its own screen viewer and remote pages
-// (android/app/src/main/assets/web: viewer.html, remote.html), which TwinDesk Web shows in a frame:
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// Stands in for the BeckScreen phone app inside its own screen viewer and remote pages
+// (android/app/src/main/assets/web: viewer.html, remote.html), which BeckScreen Web shows in a frame:
 // what they ask the app (window.TD) goes to the page around them (window.parent.TDHost), and what the
 // app would tell them (window.tdRecv) comes from it. Loaded before their own script.
 'use strict';

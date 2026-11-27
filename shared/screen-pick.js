@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Which real Mac display a viewer may mirror (screen.state / screen.ctl).
 // Extend stays the virtual display. A message with no displayId keeps today's Mirror/Extend path.
 // An id this computer is not offering is refused and must change nothing.

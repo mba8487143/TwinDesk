@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/adbtrack.js: adb's host:track-devices feed — the request, OKAY, length-prefixed lists in
 // pieces, a list that changes, and null (fall back to `adb devices`) once the server goes.
 // Run with: node shared/test/adbtrack.js

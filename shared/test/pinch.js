@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/pinch.js: a zoom gesture becomes two fingers on the phone. Run: node shared/test/pinch.js
 'use strict';
 const assert = require('assert');

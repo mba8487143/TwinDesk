@@ -1,8 +1,8 @@
 {
   "name": "macshare-win",
-  "productName": "TwinDesk",
+  "productName": "BeckScreen",
   "version": "3.2.1",
-  "description": "TwinDesk for Windows: pair with a Mac, view its screen, share mouse, keyboard and clipboard.",
+  "description": "BeckScreen for Windows: pair with a Mac, view its screen, share mouse, keyboard and clipboard.",
   "license": "GPL-3.0",
   "private": true,
   "main": "main.js",

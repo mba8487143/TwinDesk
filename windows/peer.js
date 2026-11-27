@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The one session this PC has, whichever side opened it:
 //   guest — we connected to a Mac or another computer (link.js), the usual case;
 //   host  — another PC or a Linux computer connected to our server (server.js + hostpair.js).
@@ -82,7 +82,7 @@ class Peer {
     if (this.il) server.ilOffer = (ctx) => (ctx.ilOn = this.il.offer(ctx.ilWanted, ctx.address));
     server.https.on('request', (req, res) => {
       if (this.fx.request(req, res)) return;
-      if (this.drive && this.drive(req, res)) return; // TwinDesk Drive, while it's on (shared/drive-link.js)
+      if (this.drive && this.drive(req, res)) return; // BeckScreen Drive, while it's on (shared/drive-link.js)
       if (require('../shared/nativescreen.js').NativeScreen.request(req, res)) return; // a phone's own screen (Mirroring › Native)
       res.writeHead(404);
       res.end();
@@ -90,7 +90,7 @@ class Peer {
     server.on('listening', () => { this.host = { on: true, error: '' }; this._changed(); });
     server.on('listenError', (err) => {
       console.error('[server]', err.code || err.message);
-      this.host = { on: false, error: err.code === 'EADDRINUSE' || err.code === 'EACCES' ? 'Port ' + P.PORT + ' is in use by another program (another copy of TwinDesk, or one in WSL). Trying again…' : err.code || err.message };
+      this.host = { on: false, error: err.code === 'EADDRINUSE' || err.code === 'EACCES' ? 'Port ' + P.PORT + ' is in use by another program (another copy of BeckScreen, or one in WSL). Trying again…' : err.code || err.message };
       this._changed();
     });
     server.on('client', (ctx) => {

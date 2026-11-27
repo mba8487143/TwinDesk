@@ -1,11 +1,11 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Camera tab (Mac, PC and Linux): its switch at the top turns Camera on (off: nothing of it is
 // loaded or runs, and nothing is shared); Start runs the other device's camera here. A
 // phone's, back or front, through wireless debugging (phoneview.js openCamera, Android 12 or later;
 // the phone's own Camera page starts it too); the other computer's, which it shares only with
 // "Let … see this camera" on there (camshare.js). Its picture shows on the page (turned with
 // Rotate), in a window with Window (or a click on the picture), and with Virtual camera on, in a
-// camera every app here can pick ("TwinDesk Camera", shared/vcam.js), installed the first time
+// camera every app here can pick ("BeckScreen Camera", shared/vcam.js), installed the first time
 // it's turned on. This computer's own camera goes to the other one the same way.
 'use strict';
 
@@ -116,7 +116,7 @@
       const virtual = UI.switch((v) => cam({ do: 'virtual', on: v }), { label: tr('Virtual camera') });
       const vRemove = UI.button(tr('Remove'), () => cam({ do: 'vcamRemove' }));
       const vRow = UI.row(tr('Virtual camera'), '', [vRemove, virtual], { literal: true });
-      // Which camera it feeds, where there's a choice (the Mac: TwinDesk Camera or OBS Virtual Camera).
+      // Which camera it feeds, where there's a choice (the Mac: BeckScreen Camera or OBS Virtual Camera).
       const vTarget = UI.select([], (t) => cam({ do: 'vcamTarget', target: t }));
       const vTargetRow = UI.row(tr('Send to'), tr('The camera other apps pick'), [vTarget]);
       const vCard = UI.card(tr('Virtual camera'), [vTargetRow, vRow]);
@@ -146,7 +146,7 @@
         const v = s.vcam || {};
         const phone = adbPhone(s);
         const on = running(s);
-        const vName = `“${v.name || 'TwinDesk Camera'}”`;
+        const vName = `“${v.name || 'BeckScreen Camera'}”`;
         const w = phone ? phoneCam(s) : null;
         if (w && w.facing && w.facing !== facing) {
           facing = w.facing; // started or switched elsewhere (the phone's Camera page)
@@ -206,7 +206,7 @@
                 : v.ready && v.live ? tr('Sharing now: in Zoom, Teams, the browser…, choose only {camera} as the camera', { camera: vName })
                   : v.ready ? tr('Ready: the camera running here goes to {camera}. Choose only that one in the app you call from', { camera: vName })
                     : v.on ? tr(v.message || 'Not installed')
-                      : tr(v.message || '') || tr('Off: the picture stays in TwinDesk. On: it’s also {camera}, a camera other apps can pick', { camera: vName }));
+                      : tr(v.message || '') || tr('Off: the picture stays in BeckScreen. On: it’s also {camera}, a camera other apps can pick', { camera: vName }));
 
         // This computer's own camera (not with a phone).
         ourCard.hidden = phone;

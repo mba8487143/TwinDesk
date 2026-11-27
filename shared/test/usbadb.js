@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/usbadb.js with a helper that watches (the Mac's usbWatch): present() answers from its word,
 // a change is heard at once, and without a helper (or after it exits) the system is asked again.
 'use strict';

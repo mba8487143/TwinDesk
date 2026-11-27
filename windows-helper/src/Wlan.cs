@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Wi-Fi low-latency mode: while the cursor is shared or a screen is shown,
 // Windows' media streaming mode is on and its background scans are off on every connected Wi-Fi
 // adapter. A background scan takes the radio off the channel for tens of milliseconds, which is

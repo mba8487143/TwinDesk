@@ -1,7 +1,7 @@
-# Translating TwinDesk
+# Translating BeckScreen
 
-TwinDesk speaks five languages on every app: the computers (Windows, macOS, Linux), Android,
-iPhone and iPad, and TwinDesk Web. New languages and fixes to existing ones are welcome.
+BeckScreen speaks five languages on every app: the computers (Windows, macOS, Linux), Android,
+iPhone and iPad, and BeckScreen Web. New languages and fixes to existing ones are welcome.
 
 | Language | Code | Desktop | Android | iPhone | Web | Translated by |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,8 +20,8 @@ shows in English, so a partial translation never breaks anything.
 | --- | --- |
 | Computers | `shared/lang/<code>.js` (English: `shared/lang/en.js`) |
 | Android | `android/app/src/main/assets/i18n/<code>.json`; what Android itself shows in `res/values-<code>/strings.xml` |
-| iPhone and iPad | `ios/TwinDesk/Lang/<code>.json`; what iOS shows in `<code>.lproj` (`Localizable.strings`, `AppShortcuts.strings`, `InfoPlist.strings`) |
-| TwinDesk Web | `web/lang/<code>.js` |
+| iPhone and iPad | `ios/BeckScreen/Lang/<code>.json`; what iOS shows in `<code>.lproj` (`Localizable.strings`, `AppShortcuts.strings`, `InfoPlist.strings`) |
+| BeckScreen Web | `web/lang/<code>.js` |
 
 The English text is the key. Translate the value, never the key:
 
@@ -37,7 +37,7 @@ The English text is the key. Translate the value, never the key:
 - **Keys with a `|`** (`camera|Back`) give one English word a different meaning in one place.
   Translate only the meaning.
 - **Leave these in English:** device names, file paths, protocol names, setting values and product
-  names (TwinDesk, ReZume, AirPlay, Tailscale, ADB).
+  names (BeckScreen, ReZume, AirPlay, Tailscale, ADB).
 - **Menu paths** (`Phone › Settings › …`) should match the names the pages show in your language.
 - **Keep it short** where English is short: labels sit on switches and buttons.
 

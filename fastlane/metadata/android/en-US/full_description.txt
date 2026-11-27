@@ -1,4 +1,4 @@
-TwinDesk joins your phone with your Mac, Windows and Linux computers so they work as one desk.
+BeckScreen joins your phone with your Mac, Windows and Linux computers so they work as one desk.
 
 <ul>
 <li><b>Screens and apps</b>: see and use the computer's screen on the phone, and the phone's screen and apps on the computer.</li>
@@ -10,6 +10,6 @@ TwinDesk joins your phone with your Mac, Windows and Linux computers so they wor
 
 No account and no cloud: devices find each other on the same network, over USB, Bluetooth or Wi-Fi Direct, and talk directly, encrypted.
 
-The TwinDesk desktop app (free, from the website or GitHub) is needed on the computer.
+The BeckScreen desktop app (free, from the website or GitHub) is needed on the computer.
 
 This build from F-Droid includes notification access, Messages and the Accessibility service for input. Each is off until you switch it on. Scan QR code opens the Camera app to read the pairing code.

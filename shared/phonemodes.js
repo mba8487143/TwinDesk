@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ADB or Native, for each thing a computer does with a phone (phone-bridge.js on Mac, PC and Linux):
-//   input   the mouse and keyboard: scrcpy's control (ADB) or TwinDesk's Accessibility service there
+//   input   the mouse and keyboard: scrcpy's control (ADB) or BeckScreen's Accessibility service there
 //           (Native). Kept as settings.phone.input 'adb' | 'phone' + inputPicked, as before.
 //   mirror  the phone's screen in a window: scrcpy (ADB) or the phone's own screen capture
 //           (Native, shared/nativescreen.js). settings.phone.mirror.

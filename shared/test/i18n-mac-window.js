@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Real Mac renderer/preload/IPC with simulated devices, no native helpers or network discovery.
 'use strict';
 if (!process.versions.electron) {
@@ -13,13 +13,13 @@ const path = require('path');
 const vm = require('vm');
 const I18n = require('../i18n');
 const ROOT = path.resolve(__dirname, '../..');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-mac-window-'));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-mac-window-'));
 app.setPath('userData', temp);
 app.commandLine.appendSwitch('disable-gpu');
 app.on('window-all-closed', () => {});
 process.on('uncaughtException', (e) => { console.error(e); app.exit(1); });
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
-const screenshots = process.env.TWINDESK_I18N_SCREENSHOTS;
+const screenshots = process.env.BECKSCREEN_I18N_SCREENSHOTS;
 const watchdog = setTimeout(() => { console.error('Mac renderer test timed out'); app.exit(1); }, 45000);
 
 async function testMode(mode) {
@@ -43,7 +43,7 @@ async function testMode(mode) {
     papps: { ...settings.papps, apps: [], windows: [], launch: {} }, apps: { ...settings.apps, list: [], launched: [] },
     terminal: { ...settings.terminal, toPc: {} }, files: { ...settings.files, clip: {}, incoming: [], sending: [], receiving: [], recent: [], sent: [], defaultFolder: '/Users/test/Downloads' },
     notifs: { ...settings.notifs, history: [], apps: [] }, smb: { ...settings.smb },
-    about: { app: { name: 'TwinDesk', version: '2.5.0-beta.1' }, pc: {} },
+    about: { app: { name: 'BeckScreen', version: '2.5.0-beta.1' }, pc: {} },
     hub: { ...settings.hub, connected: false }, updates: {}, net: { ...settings.net, radio: 'on' },
     mount: { ...settings.mount, state: 'idle' }, wake: { peers: {} }, mesh: {}, peers: [],
   };
@@ -58,7 +58,7 @@ async function testMode(mode) {
   const push = () => win.webContents.send('state', state);
   const source = fs.readFileSync(path.join(dir, 'main.js'), 'utf8');
   const reloadCode = source.slice(source.indexOf('function changeLanguage()'), source.indexOf('function createWindow()'));
-  // A new language restarts TwinDesk: the real handler relaunches and quits; the "restarted" app
+  // A new language restarts BeckScreen: the real handler relaunches and quits; the "restarted" app
   // opens the settings window in the saved language, as startup does.
   const reload = vm.createContext({ app: { relaunch() {}, quit: () => win.loadFile(path.join(dir, 'control.html'), { query: { language: settings.ui.language } }) } });
   require(path.join(dir, 'ipc')).setupIpc({ settings, state, pushState: push,
@@ -83,7 +83,7 @@ async function testMode(mode) {
   const inspect = async (kind) => {
     const ids = await read('UI.tabs.filter(d => !d.hidden || !d.hidden(UI.state)).map(d => d.id)');
     for (const id of ids) {
-      if (process.env.TWINDESK_I18N_DEBUG) console.log(mode, kind, id);
+      if (process.env.BECKSCREEN_I18N_DEBUG) console.log(mode, kind, id);
       win.webContents.send('go', id); await delay(45);
       const selector = '#page-' + id;
       if (!await read(`document.querySelector(${JSON.stringify(selector)}) && !document.querySelector(${JSON.stringify(selector)}).hidden`)) continue;
@@ -97,7 +97,7 @@ async function testMode(mode) {
         const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         for (let n = walk.nextNode(); n; n = walk.nextNode()) {
           const e = n.parentElement, text = n.nodeValue.trim();
-          if (e && e.getClientRects().length && !e.closest('svg,kbd,code,pre,[data-literal]') && text && TwinDeskLanguages.en[text] && TwinDeskLanguages['zh-CN'][text] !== text) texts.push(text);
+          if (e && e.getClientRects().length && !e.closest('svg,kbd,code,pre,[data-literal]') && text && BeckScreenLanguages.en[text] && BeckScreenLanguages['zh-CN'][text] !== text) texts.push(text);
         }
         return [...new Set(texts)];
       })()`);

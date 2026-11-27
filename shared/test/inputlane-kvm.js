@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The input lane end to end through two real kvm.js state machines (windows/kvm.js; mac/ and linux/
 // use the same glue): real lanes on 127.0.0.1 losing 30% of their packets, and a slow WSS (TCP, in
 // order). Every click and key lands where the moves before it took the pointer, once, in order;
@@ -96,9 +96,9 @@ const keepAlive = setInterval(() => {}, 1000);
 
   // ---- both with the lane, 30% loss on it ----
   for (let run = 0; run < 3; run++) {
-    process.env.TWINDESK_LANE_LOSS = '0.3';
+    process.env.BECKSCREEN_LANE_LOSS = '0.3';
     const { a, b } = pair(true, true);
-    delete process.env.TWINDESK_LANE_LOSS;
+    delete process.env.BECKSCREEN_LANE_LOSS;
     await a.link.il.bind();
     await b.link.il.bind();
     assert.ok(b.link.il.accept(a.link.il.offer(b.link.il.helloField(), '127.0.0.1'), '127.0.0.1'));

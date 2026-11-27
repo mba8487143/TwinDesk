@@ -3131,7 +3131,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "twindesk-ios-signer"
+name = "beckscreen-ios-signer"
 version = "3.0.0"
 dependencies = [
  "base64 0.22.1",

@@ -1,15 +1,15 @@
 # Known limitations
 
-What TwinDesk can't do yet, or can't do because of the operating system. Each line links to its
+What BeckScreen can't do yet, or can't do because of the operating system. Each line links to its
 issue when there is one.
 
 ## Every platform
 
-- **Not code-signed.** macOS and Windows ask once before opening TwinDesk (see
+- **Not code-signed.** macOS and Windows ask once before opening BeckScreen (see
   [Getting started](getting-started.md#2-first-launch)), and some antivirus engines flag the
   unsigned installer (#12).
 - **Away from home needs Tailscale.** Off the local network, devices reach each other over a
-  Tailscale tailnet, Bluetooth, Wi-Fi Direct or a cable. There's no TwinDesk relay server.
+  Tailscale tailnet, Bluetooth, Wi-Fi Direct or a cable. There's no BeckScreen relay server.
 - **Pairing tokens are files** protected by your account's file permissions, not the keychain
   ([SECURITY.md](../../SECURITY.md#known-limitations)).
 
@@ -44,12 +44,12 @@ issue when there is one.
 
 ## iPhone and iPad
 
-- **No App Store version.** The IPA is installed with AltStore, SideStore or the computer's TwinDesk
+- **No App Store version.** The IPA is installed with AltStore, SideStore or the computer's BeckScreen
   iPhone page, and a free Apple ID's signature lasts 7 days, so it's refreshed by itself.
 - **No calls, texts or the phone's storage.** iOS gives no app access to them.
 - **The computer's mouse doesn't cross onto an iPhone.** iOS doesn't allow input from other apps.
 - **In the background**, the session moves to Bluetooth, and screens and big files wait until
-  TwinDesk is open again.
+  BeckScreen is open again.
 
 ## Multi-device (Mesh)
 
@@ -59,5 +59,5 @@ issue when there is one.
   in place are one-to-one only.
 - **Mouse and keyboard over Bluetooth** works between Macs and Windows PCs. A session the Mac dialled
   has no Bluetooth path, and Linux joins other computers over the network only.
-- **TwinDesk iPhone** signs one iPhone at a time.
+- **BeckScreen iPhone** signs one iPhone at a time.
 - With only two devices, keep Multi-device off: one-to-one has everything, with less to set up.

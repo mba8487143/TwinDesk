@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, pengusto. GPL-3.0, see LICENSE.
 // Hold a key to cross (kvmConfig crossingModifier, #230) and the emergency return shortcut
 // (kvmConfig emergencyKeys, #178), as the Mac and Windows helpers have them, for both backends.
 // Crossing bits (k.mod flags, the edge's crossingFlags): 1 Super, 2 Control, 4 Alt, 8 Shift.

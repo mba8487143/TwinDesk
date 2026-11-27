@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Terminal's host side (linux/sshd.js; windows/sshd.js does the same, its admin file through
 // scripts/sshd-key.ps1 -All): switching Terminal off, or forgetting the device, leaves no key of
 // ours in authorized_keys, even one added before a restart, and never touches the user's own keys.

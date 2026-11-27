@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Messages' chat apps (Mac, PC and Linux): WhatsApp, Instagram, Telegram, Messenger and Signal
 // conversations from a phone, kept here per phone so they're there after a restart.
 //   chat.want {on}                      to the phone: send them (Messages › Chat apps in Messages)
@@ -12,7 +12,7 @@
 //                                       data: URL), through the Reply where it takes one, else the app
 //                                       opens on that conversation with it attached, to send there
 //   chat.picd {ref, ok, opened, error?} from the phone: how that went (opened: waiting on the phone)
-// A phone without them (an older TwinDesk) never sends chat.conv: Messages then builds the chats
+// A phone without them (an older BeckScreen) never sends chat.conv: Messages then builds the chats
 // from the notifications (shared/ui-messages.js), as before.
 // link: on('welcome' | 'closed' | type, fn), send(msg), current?: {deviceId}; want(): the switch.
 'use strict';

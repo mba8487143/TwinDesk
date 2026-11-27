@@ -1,5 +1,5 @@
 #!/bin/sh
-# TwinDesk — GPL-3.0. Builds playfair.wasm (FairPlay's key unwrap for the AirPlay receiver,
+# BeckScreen — GPL-3.0. Builds playfair.wasm (FairPlay's key unwrap for the AirPlay receiver,
 # shared/airplay/fairplay.js) from the playfair sources here (UxPlay lib/playfair, unchanged).
 # Needs a clang with the WebAssembly target (Homebrew llvm) and a wasm linker (rust-lld from any
 # Rust toolchain, or wasm-ld). The .wasm is committed: building the app doesn't need this.

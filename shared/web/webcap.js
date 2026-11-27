@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Web's screen and sound for one web device at a time (shared/web/webhub.js): a hidden
-// window of its own (webcap.html) in a session of its own, so it runs beside the TwinDesk session's
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Web's screen and sound for one web device at a time (shared/web/webhub.js): a hidden
+// window of its own (webcap.html) in a session of its own, so it runs beside the BeckScreen session's
 // capture (a computer watching this screen) without touching it.
 //
 // new WebCap({audio: 'loopback'|'helper'|'source', hub?: {acquire(name, webContents), release(name)},
@@ -16,7 +16,7 @@ const path = require('path');
 const { EventEmitter } = require('events');
 const { BrowserWindow, ipcMain, session, desktopCapturer, screen } = require('electron');
 
-const PARTITION = 'twindesk-webcap';
+const PARTITION = 'beckscreen-webcap';
 
 class WebCap extends EventEmitter {
   constructor({ audio = 'loopback', hub = null, source = null, worklet, display = null, release = null, muteLoopback = null }) {

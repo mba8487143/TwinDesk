@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The window's look (General › Appearance), in the main process of each app: the style (Glass, the
 // default, or Simple; shared/ui-glass.css), the theme (System, Light, Dark) and the accent colour.
 // settings.ui.style, settings.ui.theme and settings.ui.accent; an empty accent

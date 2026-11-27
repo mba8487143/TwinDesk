@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026. GPL-3.0, see LICENSE.
 // Run with: node --test mac/test/displays-headless.js
 'use strict';
 const { test } = require('node:test');

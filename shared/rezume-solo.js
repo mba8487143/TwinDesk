@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume in Multi-device (mac|windows|linux/mesh): ReZume is between two devices, so here it works
 // with ONE of them at a time, its partner.
 //

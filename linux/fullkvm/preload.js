@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Full KVM build's session preload (manager.js registers it, next to each window's own): the
 // Full KVM tab's two calls. The normal build never registers it, so its pages have no tdFullKvm.
 'use strict';

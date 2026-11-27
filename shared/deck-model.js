@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Deck's layout: pure data, the same on the computer (which keeps it, settings.deck), on its
 // Deck page and in tests. Every layout from a file, the window or a device goes through
 // normalize(), so nothing out of shape is kept or run.
@@ -35,7 +35,7 @@
 //     url    {url}: http(s) opened in the default browser
 //     open   {path}: a file or folder on this computer
 //     script {path}: a script file saved on this computer, opened the way a double-click opens it
-//            (TwinDesk never builds or runs a command line itself)
+//            (BeckScreen never builds or runs a command line itself)
 //     sys    {what: lock|sleep|screenoff|desktop|switcher|overview|screenshot|shotarea|darkmode|dnd}
 //     win    {what: left|right|top|bottom|max|center|min|full|tl|tr|bl|br|third1|third2|third3|nextdisplay|close}:
 //            the window in front

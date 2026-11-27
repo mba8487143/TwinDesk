@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The input lane in the helper (docs/protocol.md): what shared/inputlane.js's InputLane, MoveTotals,
 // MoveApply and LaneDriven do for moves, with the same timings, so a native peer and a JS peer behave
 // alike. One thread: recv with a 1 ms timeout drives the throttle, the tail resends and the pings while
@@ -97,7 +97,7 @@ fn now_us(epoch: Instant) -> u64 {
 
 impl Lane {
     fn new() -> Self {
-        let loss = std::env::var("TWINDESK_LANE_LOSS").ok().and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
+        let loss = std::env::var("BECKSCREEN_LANE_LOSS").ok().and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
         Lane {
             sock: None, sock4: None, v6: true, port: 0, active: false, sess: None, sink: None, loss,
             rng: 0x9E3779B97F4A7C15 ^ (std::process::id() as u64), epoch: Instant::now(), sent: 0, received: 0, closed: false,

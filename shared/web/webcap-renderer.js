@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Web's capture window: this computer's screen and/or sound to one web device over WebRTC
-// (we offer; the page answers). As the TwinDesk session's capture (capture.js) does it, with what a
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Web's capture window: this computer's screen and/or sound to one web device over WebRTC
+// (we offer; the page answers). As the BeckScreen session's capture (capture.js) does it, with what a
 // phone's browser plays: H.264 first (Safari decodes it in hardware), Opus stereo.
 // start {session, video, audio: 'loopback'|'helper'|'source'|false, label (audio 'source'), maxH, fps, mbps, worklet}
 'use strict';
@@ -25,7 +25,7 @@ function tune(sdp, mbps) {
   const lines = sdp.split('\r\n');
   for (const l of lines) {
     if (l.startsWith('m=')) inVideo = l.startsWith('m=video');
-    const m = inVideo && window.TwinDeskScreenCodec.RTPMAP.exec(l);
+    const m = inVideo && window.BeckScreenScreenCodec.RTPMAP.exec(l);
     if (m) video.add(m[1]);
   }
   const opus = (/a=rtpmap:(\d+) opus\/48000\/2/i.exec(sdp) || [])[1];
@@ -89,7 +89,7 @@ async function start(o) {
       vt.contentHint = 'motion';
       vt.onended = () => say('error: capture ended');
       tr = pc.addTransceiver(vt, { direction: 'sendonly', streams: [me.stream] });
-      try { tr.setCodecPreferences(window.TwinDeskScreenCodec.order(RTCRtpSender.getCapabilities('video').codecs, 'h264')); } catch (_) {}
+      try { tr.setCodecPreferences(window.BeckScreenScreenCodec.order(RTCRtpSender.getCapabilities('video').codecs, 'h264')); } catch (_) {}
     }
     let at = me.stream ? me.stream.getAudioTracks()[0] : null;
     if (!at && o.audio === 'source' && o.label) at = await sourceTrack(o.label).catch((e) => { console.warn('sound: ' + e.message); return null; });

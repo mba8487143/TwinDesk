@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Ported from Apple's ALAC decoder (https://github.com/macosforge/alac, Apache-2.0; ALACDecoder.cpp,
 // ag_dec.c, dp_dec.c, matrix_dec.c), which UxPlay plays AirPlay's music stream with. See
 // THIRD_PARTY_NOTICES.

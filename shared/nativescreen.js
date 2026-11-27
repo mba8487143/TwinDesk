@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The phone's screen without wireless debugging (Mirroring › Native, shared/phonemodes.js): the
 // phone captures it itself (Mirror.kt: Android's screen capture, Start tapped there once for the
 // screen and its sound) and sends H.264 to this computer. A NativeScreen does what a scrcpy Session
 // does for a phone window (phoneview.js): the same events ('size', 'video', 'closed') and the same
-// input calls, which go to the phone as phone.in (TwinDesk's Accessibility service there applies
+// input calls, which go to the phone as phone.in (BeckScreen's Accessibility service there applies
 // them, as for the mouse and keyboard without wireless debugging: shared/phoneinput.js).
 //
 //   phone.mirror.want {on, key, maxSize, bitrate, fps}  computer -> phone: share it (key: a secret
@@ -17,7 +17,7 @@
 //   phone.mirror.state {on, waiting, error, w, h, sw, sh}  phone -> computer: sharing, waiting for
 //                                                       Start there, or why not; the picture's
 //                                                       size, and the screen's (phone.in's pixels)
-//   POST /twindesk/mirror (x-twindesk-mirror: key)      phone -> computer, on the session's HTTPS
+//   POST /beckscreen/mirror (x-beckscreen-mirror: key)      phone -> computer, on the session's HTTPS
 //                                                       port: the picture, in scrcpy's packets
 //                                                       (12-byte headers: a session packet, top
 //                                                       bit set, with w and h; or pts+flags u64 and
@@ -31,8 +31,8 @@ const P = require('./protocol.js');
 const { PhoneInput } = require('./phoneinput.js');
 
 const T = P.T;
-const PATH = '/twindesk/mirror';
-const HEADER = 'x-twindesk-mirror';
+const PATH = '/beckscreen/mirror';
+const HEADER = 'x-beckscreen-mirror';
 const START_MS = 120000; // how long Start on the phone may take
 const MAX_FRAME = 8 * 1024 * 1024;
 const ACTION = { DOWN: 0, UP: 1, MOVE: 2, HOVER_MOVE: 7, HOVER_EXIT: 10 };
@@ -42,7 +42,7 @@ const KEYCODE_NOTIFICATION = 83;
 const live = new Map(); // key -> NativeScreen, while it waits for or takes its stream
 
 // The AirPlay receiver an iPhone or iPad can mirror to instead: () → its name ('' for none), turning
-// it on. A PC or Linux computer sets it (its web.js: TwinDesk's receiver); the Mac's is its own
+// it on. A PC or Linux computer sets it (its web.js: BeckScreen's receiver); the Mac's is its own
 // (System Settings › AirDrop & Handoff › AirPlay Receiver, listed under the Mac's name), opened
 // there when it's off, and the phone says to turn it on (want.airplayOff).
 let macAir = null;

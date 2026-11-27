@@ -1,14 +1,14 @@
 ---
 name: Feature request
-about: Suggest something new for TwinDesk
+about: Suggest something new for BeckScreen
 labels: enhancement
 ---
 
 > [!IMPORTANT]
-> TwinDesk is **maintained by a single person**. Requests are read,
+> BeckScreen is **maintained by a single person**. Requests are read,
 > but there is no guarantee a feature will be added, or when. Bug and performance reports come first.
 
-**What you'd like TwinDesk to do:**
+**What you'd like BeckScreen to do:**
 
 **Why it matters to you (what you're trying to do):**
 

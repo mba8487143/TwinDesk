@@ -1,4 +1,4 @@
-// TwinDesk Drive in Multi-device (shared/drive-host.js createMesh): this computer hosts two computers
+// BeckScreen Drive in Multi-device (shared/drive-host.js createMesh): this computer hosts two computers
 // and a phone. Each computer gets a link of its own, a file from one reaches the other through here,
 // the HTTPS requests go to the link of the token they carry, and a phone never gets a link.
 'use strict';
@@ -124,18 +124,18 @@ const wait = async (fn, ms = 8000) => {
 
   // Requests: each token reaches its own link; another computer's token, or none, is refused.
   const status = (headers, p = 'from-a.txt') => new Promise((resolve) => {
-    const req = https.request({ host: '127.0.0.1', port, path: '/twindesk/drive/f?p=' + p + '&h=' + 'a'.repeat(64), rejectUnauthorized: false, headers }, (res) => { res.resume(); resolve(res.statusCode); });
+    const req = https.request({ host: '127.0.0.1', port, path: '/beckscreen/drive/f?p=' + p + '&h=' + 'a'.repeat(64), rejectUnauthorized: false, headers }, (res) => { res.resume(); resolve(res.statusCode); });
     req.on('error', () => resolve(0));
     req.end();
   });
   assert.strictEqual(await status({}), 403);
-  assert.strictEqual(await status({ 'x-twindesk-drive': 'f'.repeat(32) }), 403);
-  assert.strictEqual(await status({ 'x-twindesk-drive': tokens.phone }), 403, 'the phone has no link');
-  assert.strictEqual(await status({ 'x-twindesk-drive': tokens.B }), 404); // B's link: not a version it has
+  assert.strictEqual(await status({ 'x-beckscreen-drive': 'f'.repeat(32) }), 403);
+  assert.strictEqual(await status({ 'x-beckscreen-drive': tokens.phone }), 403, 'the phone has no link');
+  assert.strictEqual(await status({ 'x-beckscreen-drive': tokens.B }), 404); // B's link: not a version it has
 
   // B leaves: its link goes, and its token with it.
   down('B');
-  assert.strictEqual(await status({ 'x-twindesk-drive': tokens.B }), 403);
+  assert.strictEqual(await status({ 'x-beckscreen-drive': tokens.B }), 403);
   assert.deepStrictEqual(A.view().peer, 'C');
 
   // Off: nothing hooked, no links.

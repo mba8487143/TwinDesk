@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Photos › Save and Files › Save come back as an ordinary Send (file.offer drop:'send').
 // Take files can be off, so that one transfer is allowed only for the authenticated socket
 // that was asked: the same physical socket, one batch, and only until it finishes, is stopped,

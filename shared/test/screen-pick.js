@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // A phone picks which real Mac display to mirror. Run with: node shared/test/screen-pick.js
 'use strict';
 
@@ -8,7 +8,7 @@ const Pick = require('../screen-pick.js');
 const MAC = [
   { id: 1, label: 'Built-in Display', pixelWidth: 3024, pixelHeight: 1964, virtual: false, primary: true },
   { id: 2, label: 'LG UltraFine', pixelWidth: 1920, pixelHeight: 1080, virtual: false, primary: false },
-  { id: 9, label: 'TwinDesk (virtual)', pixelWidth: 1920, pixelHeight: 1080, virtual: true, primary: false },
+  { id: 9, label: 'BeckScreen (virtual)', pixelWidth: 1920, pixelHeight: 1080, virtual: true, primary: false },
 ];
 
 // Main path: a phone selects the second real display while legacy and Extend controls stay unchanged.

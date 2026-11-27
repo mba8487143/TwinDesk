@@ -5,5 +5,5 @@ cd "$(dirname "$0")/.."
 cargo build -q
 OUT=$(mktemp -d)
 trap 'rm -rf "$OUT"' EXIT
-swiftc -O ../ios/TwinDesk/Core/Signer.swift test/main.swift -o "$OUT/sealtest"
-"$OUT/sealtest" target/debug/twindesk-ios-signer
+swiftc -O ../ios/BeckScreen/Core/Signer.swift test/main.swift -o "$OUT/sealtest"
+"$OUT/sealtest" target/debug/beckscreen-ios-signer

@@ -24,5 +24,5 @@ original), followed closely and rewritten in JavaScript, and from the projects U
 Test: `node shared/test/airplay.js` (a sender's side over loopback). Rebuild the wasm:
 `playfair/build.sh`.
 
-AirPlay, Apple TV, iPhone, iPad and Mac are trademarks of Apple Inc. TwinDesk is not affiliated
+AirPlay, Apple TV, iPhone, iPad and Mac are trademarks of Apple Inc. BeckScreen is not affiliated
 with or endorsed by Apple.

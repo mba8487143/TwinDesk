@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Quiet links (shared/quiet.js, #143) in each session server (Mac, Windows, Linux): an older client
 // that never says `idle` is pinged every second as before; a new one that is idle goes quiet (no pings
 // but the safety one), input shared brings the second pings back, a message out while quiet gets a

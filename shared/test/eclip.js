@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/eclip.js: the clipboard's formats, a picture on it and a password manager's secret, the
 // same through Electron before 44 (availableFormats/readBuffer) and from 44 (read() of ClipboardItems).
 // Run with: node shared/test/eclip.js

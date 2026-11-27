@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The control window's look, in the renderer of each app (after its UI kit):
 //   UI.look(state.look): the accent colour into --accent (and --accent-soft, from it in the CSS), and
 //     Glass or Simple as html.glass (shared/ui-glass.css; shared/look-early.js set it before the first paint).

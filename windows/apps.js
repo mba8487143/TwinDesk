@@ -1,10 +1,10 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Mac apps on the PC, main-process side: the app list and launching
 // for the Apps tab, and the per-app windows. Those windows are opened by the Monitor 2 renderer
 // (window.open, so they can show the same video stream, cropped); here they get the app's title,
 // icon and their own AppUserModelID, so each Mac app has its own taskbar button.
-// Each Mac app gets a Start menu shortcut (folder "TwinDesk Apps") that starts
-// `TwinDesk.exe --mac-app=<id>`, and its windows carry the same AppUserModelID and relaunch
+// Each Mac app gets a Start menu shortcut (folder "BeckScreen Apps") that starts
+// `BeckScreen.exe --mac-app=<id>`, and its windows carry the same AppUserModelID and relaunch
 // command, so Pin to Start / Pin to taskbar work. Its windows never go full screen or past 1:1.
 const { app, BrowserWindow, nativeImage, shell, screen: displays } = require('electron');
 const crypto = require('crypto');
@@ -102,17 +102,17 @@ class Apps {
   // ---- pinning ----
 
   static aumid(id) {
-    return 'org.macshare.macapp.' + crypto.createHash('sha1').update(id).digest('hex').slice(0, 10);
+    return 'com.beckscreen.macapp.' + crypto.createHash('sha1').update(id).digest('hex').slice(0, 10);
   }
 
-  // How this copy of TwinDesk opens one Mac app: "TwinDesk.exe --mac-app=<id>".
+  // How this copy of BeckScreen opens one Mac app: "BeckScreen.exe --mac-app=<id>".
   static relaunch(id) {
     const args = (app.isPackaged ? [] : [app.getAppPath()]).concat('--mac-app=' + id);
     return { target: launcher(), args: args.map((x) => (/\s/.test(x) ? '"' + x + '"' : x)).join(' ') };
   }
 
   get startDir() {
-    return path.join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'TwinDesk Apps');
+    return path.join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'BeckScreen Apps');
   }
 
   _lnk(name) {
@@ -142,7 +142,7 @@ class Apps {
     try {
       fs.mkdirSync(this.startDir, { recursive: true });
       const ok = shell.writeShortcutLink(file, fs.existsSync(file) ? 'replace' : 'create', {
-        target: r.target, args: r.args, description: a.name + ' on ' + this.peerName() + ' (TwinDesk)', appUserModelId: Apps.aumid(id),
+        target: r.target, args: r.args, description: a.name + ' on ' + this.peerName() + ' (BeckScreen)', appUserModelId: Apps.aumid(id),
         ...(ico ? { icon: ico, iconIndex: 0 } : {}),
       });
       if (!ok) throw new Error('Windows refused the shortcut');
@@ -152,7 +152,7 @@ class Apps {
       return false;
     }
     if (tell) {
-      this.message = a.name + ' is in Start › TwinDesk Apps. Right-click it there to pin it to Start or the taskbar.';
+      this.message = a.name + ' is in Start › BeckScreen Apps. Right-click it there to pin it to Start or the taskbar.';
       this.onChange();
     }
     return true;

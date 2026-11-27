@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Remote page (RemoteActivity): this device as the computer's touchpad and keyboard, or a
 // gamepad whose sticks and buttons press the computer's keys. Everything goes out as remote.*
 // (relative, like the computers' own mouse and keyboard sharing); the computer answers
@@ -14,7 +14,7 @@
 //   present   Next / Previous (Page Down / Page Up, which every slideshow app takes; Android's volume
 //             keys too) · Start, Black screen, End · Hold to point: the pointer follows the phone
 // The phone's motion: the app's own sensors (TD.motion → window.tdMotion), or the browser's
-// (devicemotion and deviceorientation) where there's no app (TwinDesk Web).
+// (devicemotion and deviceorientation) where there's no app (BeckScreen Web).
 'use strict';
 
 (() => {
@@ -85,15 +85,15 @@
     if (voice) voiceStatus();
     motionWant(air || present);
     const note = game && opts.bt ? ''
-      : !opts.connected ? t('Not connected to {name}. Connect from TwinDesk’s Overview.', { name })
+      : !opts.connected ? t('Not connected to {name}. Connect from BeckScreen’s Overview.', { name })
       : air && motionNone ? t('This device has no gyroscope, which the air mouse needs. Use the touchpad instead.')
       : present && motionNone ? t('This device has no gyroscope, so Hold to point doesn’t move the pointer. Next and Previous work.')
-      : voice && keyboardOff() ? t('Keyboard is off on {name}: voice typing types there with it. Turn it on in TwinDesk’s Keyboard page there, or here.', { name })
+      : voice && keyboardOff() ? t('Keyboard is off on {name}: voice typing types there with it. Turn it on in BeckScreen’s Keyboard page there, or here.', { name })
       : voice && voiceOk === false ? (voiceWhy || t('Not typing on {name}.', { name }))
       : voice && voiceOk === true ? ''
       : allowed === false && off ? t('Remote is off on {name}.', { name })
-      : allowed === false ? (why || t('{name} doesn’t take input from {me}. On {name}, turn on Remote in TwinDesk.', { name, me }))
-        : allowed === null && (opts.os === 'mac' || opts.os === 'linux') ? t('{name} doesn’t answer the remote: update TwinDesk there.', { name })
+      : allowed === false ? (why || t('{name} doesn’t take input from {me}. On {name}, turn on Remote in BeckScreen.', { name, me }))
+        : allowed === null && (opts.os === 'mac' || opts.os === 'linux') ? t('{name} doesn’t answer the remote: update BeckScreen there.', { name })
           : '';
     $('note-text').textContent = note;
     $('note').hidden = !note;
@@ -102,9 +102,9 @@
     $('note-on').hidden = !(note && turnOn && opts.connected);
     // A real controller: what the computer sees it as.
     const sees = !game ? ''
-      : opts.bt ? t('{name} sees {me} as “TwinDesk Gamepad”, a Bluetooth game controller', { name: opts.btName || t('The computer'), me })
+      : opts.bt ? t('{name} sees {me} as “BeckScreen Gamepad”, a Bluetooth game controller', { name: opts.btName || t('The computer'), me })
         : real && opts.os === 'win' ? t('Windows sees it as an Xbox 360 Controller: games take it as one (joy.cpl lists it under Game Controllers)')
-          : real && opts.os === 'linux' ? t('{name} sees it as “TwinDesk Gamepad”, an Xbox 360 controller', { name })
+          : real && opts.os === 'linux' ? t('{name} sees it as “BeckScreen Gamepad”, an Xbox 360 controller', { name })
             : real ? t('{name} sees it as a game controller', { name }) : '';
     $('pad-note').textContent = sees;
     $('pad-note').hidden = !sees;

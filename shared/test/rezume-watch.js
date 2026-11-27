@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume (shared/rezume.js) with a watch (the Mac's frontWatch): it looks when told of a change, at
 // most every POLL_MS, and again once what it saw is stable, so the offer comes as with the poll; the
 // slow safety tick instead of the poll; the poll again when the watch can't (no Accessibility).

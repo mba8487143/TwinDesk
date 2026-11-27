@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // History › Keep history (the Clipboard and Notifications pages, Mac, Windows and Linux): the
 // clipboard's Recent items and the phone's notifications kept across restarts, encrypted
 // (shared/histkeep.js), for as long as chosen. Off at first.
@@ -6,7 +6,7 @@
 // It sits beside each app's own clipboard (its history and _remember) and notifications (its
 // history list): new items are sealed as they come, which needs no keychain; the kept ones come
 // back only when a history is looked at (unlock, from the page), the one time the system's safe
-// storage is read — so TwinDesk never asks for the keychain when it opens.
+// storage is read — so BeckScreen never asks for the keychain when it opens.
 //
 // new HistoryKeeper({dir, clip, notifs, changed}) · view() · act({do: 'set', save, days} |
 // {do: 'unlock', what: 'clip'|'notifs'} | {do: 'clear'})

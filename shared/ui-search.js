@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Search (Mac, Windows, Linux): ⌘K (Ctrl+K), or the magnifier at the window's top right. Finds the
 // settings, shortcuts and features by what they do (shared/search-index.js) and the pages by
 // name; Enter or a click opens that page. ↑ ↓ move, Esc closes.

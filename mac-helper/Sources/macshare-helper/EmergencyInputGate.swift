@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
 // After an emergency, old input stays blocked until the app ends that session and starts another.
 struct EmergencyInputGate {
   private enum State { case open, waitingForEnd, waitingForNewSession }

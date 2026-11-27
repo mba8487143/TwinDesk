@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Portions adapted from Beamer (https://github.com/kalkman-code/beamer), Copyright (C) Kalkman Code,
 // GPL-3.0. Changed: C# port of the SendInput absolute-move and scan-code key approach.
 // SendInput injection of k.* events. Every input carries
@@ -197,7 +197,7 @@ namespace MacShare
         [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
         [DllImport("user32.dll")] static extern IntPtr SendMessageTimeout(IntPtr h, uint msg, IntPtr w, IntPtr l, uint flags, uint timeout, out IntPtr result);
 
-        static uint appPid; // TwinDesk's main process (our parent), 0 until known
+        static uint appPid; // BeckScreen's main process (our parent), 0 until known
         static uint AppPid()
         {
             if (appPid == 0)
@@ -208,7 +208,7 @@ namespace MacShare
             return appPid;
         }
 
-        // The pointer is on the minimize, maximize, close or help button of one of TwinDesk's own windows.
+        // The pointer is on the minimize, maximize, close or help button of one of BeckScreen's own windows.
         static bool OnOwnCaptionButton()
         {
             Native.POINT p;

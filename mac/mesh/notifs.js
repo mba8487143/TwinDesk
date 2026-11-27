@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Notifications across every connected device (docs/mesh.md, one pool): this Mac's notifications go
 // to every device that accepts them (`notif.policy`); the other devices' show here as native
-// notifications from TwinDesk. Reading needs Full Disk Access (the helper reads the Notification
+// notifications from BeckScreen. Reading needs Full Disk Access (the helper reads the Notification
 // Center database). Port of windows/notifs.js; the Mac keeps the subtitle line.
 //
 // Events: 'change' — this.view changed; 'click' ({app, appName, originId}) — one of the others' was clicked.
@@ -54,7 +54,7 @@ class Notifs extends EventEmitter {
     this.peerName = opts.peerName;
     this.Notification = opts.Notification || require('electron').Notification;
     this.iconsOut = new IconsOut(); // our app icons go with the first notification of each app per device session
-    this.iconsIn = new IconsIn(require('electron').nativeImage); // none: macOS shows TwinDesk's icon with every notification
+    this.iconsIn = new IconsIn(require('electron').nativeImage); // none: macOS shows BeckScreen's icon with every notification
     this.pool = new Pool({ name: 'notif', selfId: this.mesh.selfId, peers: () => notifPeers(this.mesh, this) });
     this.access = 'unknown'; // 'ok' | 'noAccess' (Full Disk Access) | 'unknown'
     this.apps = new Map(); // app -> {app, appName, at} seen here (newest first in the view)
@@ -118,7 +118,7 @@ class Notifs extends EventEmitter {
   }
 
   _sendPolicy(id) {
-    this.bus.send(id, { t: T.NOTIF_POLICY, accept: !!this.cfg.receive, rich: require('../../shared/notifpop.js').popupOn(this.cfg) }); // rich: pictures and live progress, only for TwinDesk's pop-ups
+    this.bus.send(id, { t: T.NOTIF_POLICY, accept: !!this.cfg.receive, rich: require('../../shared/notifpop.js').popupOn(this.cfg) }); // rich: pictures and live progress, only for BeckScreen's pop-ups
   }
 
   applySettings() {
@@ -162,7 +162,7 @@ class Notifs extends EventEmitter {
     this.emit('change');
   }
 
-  // TwinDesk Web's devices that show this Mac's notifications (shared/web/webhub.js notifSource).
+  // BeckScreen Web's devices that show this Mac's notifications (shared/web/webhub.js notifSource).
   want(on) {
     if (!!on === !!this.webWant) return;
     this.webWant = !!on;
@@ -177,7 +177,7 @@ class Notifs extends EventEmitter {
     const now = Date.now();
     this.echoes = this.echoes.filter((e) => e.until > now);
     if (this.echoes.some((e) => e.title === str(ev.title, 200) && str(ev.body).includes(e.body))) return;
-    if (isOwn(app, ev.appName)) return; // TwinDesk's own toasts are never forwarded
+    if (isOwn(app, ev.appName)) return; // BeckScreen's own toasts are never forwarded
     if (this.guard.repeat('out', app, ev.title, ev.body)) return;
     this.apps.set(app, { app, appName: str(ev.appName, 100) || app, at: Date.now() });
     if (this.webWant && !(this.cfg.muted || []).includes(app)) {
@@ -207,7 +207,7 @@ class Notifs extends EventEmitter {
     const item = this.remember(m, { from, origin: r.msg.o || from, on: origin, direct: !r.msg.o || r.msg.o === from });
     const title = item.title;
     const body = str(m.body);
-    // TwinDesk's window (Reply, buttons, picture, progress), the system's, or none (quiet).
+    // BeckScreen's window (Reply, buttons, picture, progress), the system's, or none (quiet).
     const how = present(this, item, m, { from: origin, code: require('../../shared/otp.js').otpOf([title, body].join(' ')), icon: m.icon || (this.historyIcons && this.historyIcons.get(item.app)) });
     if (how !== 'native') {
       if (how === 'popup') this.shown++;

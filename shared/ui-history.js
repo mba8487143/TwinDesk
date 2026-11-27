@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // History on the Clipboard and Notifications pages (Mac, Windows, Linux): Keep history (off at
 // first) and for how long, the kept items encrypted on this computer (shared/histkeeper.js).
 // UI.historyCard(what, {list}) → {el, update(state)}; what: 'clip' | 'notifs'. The kept history is
 // opened (the system's safe storage read, the one time a session) when this page is first shown
-// with Keep history on — never when TwinDesk starts. list: the notifications themselves too (a
+// with Keep history on — never when BeckScreen starts. list: the notifications themselves too (a
 // page that has no list of its own).
 'use strict';
 
@@ -33,7 +33,7 @@
         keep.set(h.save);
         days.set(String(h.days));
         daysRow.hidden = !h.save;
-        keepRow.setHint(h.save ? t('Encrypted on this computer, and opened only when you look at it') : t('Off: forgotten when TwinDesk quits'));
+        keepRow.setHint(h.save ? t('Encrypted on this computer, and opened only when you look at it') : t('Off: forgotten when BeckScreen quits'));
         err.set(h.error || '');
         // Looked at with Keep history on: the kept ones come back (once a session).
         if (h.save && h.open && !h.open[what] && !asked && card.isConnected && card.offsetParent !== null) {

@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Discovery v2: one UDP socket on DISCOVERY_PORT that sends our
 // beacon to every broadcast address, answers probes, sends probes, takes invites, and keeps the
-// list of other TwinDesk computers nearby (Macs, PCs, Linux).
+// list of other BeckScreen computers nearby (Macs, PCs, Linux).
 //
 // Events: 'change' (found list or status changed); 'invite' (device): a Mac asked us to connect.
 'use strict';
@@ -219,7 +219,7 @@ class Discovery extends EventEmitter {
       // EACCES / EADDRINUSE: another program holds the port for itself (one in WSL with mirrored
       // networking, #124). Tried again below.
       this._setStatus(false, err.code === 'EACCES' || err.code === 'EADDRINUSE'
-        ? 'Port ' + P.DISCOVERY_PORT + ' is in use by another program (another copy of TwinDesk, or one in WSL)'
+        ? 'Port ' + P.DISCOVERY_PORT + ' is in use by another program (another copy of BeckScreen, or one in WSL)'
         : 'Can’t listen (' + (err.code || err.message) + ')');
       this.bindTimer = setTimeout(() => this._bind(), RETRY_BIND_MS);
     });

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The files engine for Multi-device: shared/fx2-engine.js as it is, for many sessions at once
 // (shared/meshfx2.js starts it in place of that one). The one-to-one engine is left untouched.
 //
@@ -51,7 +51,7 @@ class MeshEngine extends Engine {
     return super.handle(m);
   }
 
-  // A request under the key of its token: /twindesk/fx2/<id> becomes /twindesk/fx2/<key>~<id>.
+  // A request under the key of its token: /beckscreen/fx2/<id> becomes /beckscreen/fx2/<key>~<id>.
   _request(req, res, plain = false) {
     const e = plain ? null : this.keyed.find((x) => same(req.headers[HEADER], x.token));
     if (!e || !req.url.startsWith(PATH)) {

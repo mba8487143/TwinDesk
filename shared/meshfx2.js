@@ -1,10 +1,10 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Fast files v2 in Multi-device: one files engine (shared/meshfx2-engine.js, through shared/fx2.js)
 // for every session, and per session a view of it that shared/fastfile.js takes as its fx2. A view
 // puts its key before every file id it gives the engine and gets back only its own files' events;
 // its tokens, reset and cancel are its session's alone. No unencrypted transfers here.
 //
-//   const m = MeshFx2.make({ tls })   null with TWINDESK_NO_FX2
+//   const m = MeshFx2.make({ tls })   null with BECKSCREEN_NO_FX2
 //   m.listen(tls)                       our server's identity, when the server comes
 //   m.port                              the engine's port (0: not up)
 //   m.view()                            → a session's fx2 for FastFiles; view.need(on) while it's up

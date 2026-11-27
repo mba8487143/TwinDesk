@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Copy and paste files between the computers with two global shortcuts (default
 // ⌃⌥C / ⌃⌥V, Files tab). Copy announces the files selected in Finder (else the files on the
 // clipboard) with `fclip.offer`; paste on the other computer asks for them with `fclip.paste` and
@@ -206,7 +206,7 @@ class FileClip extends EventEmitter {
     try {
       const src = await this.helper.request('fileSource');
       if (src.front === 'com.apple.finder') dir = await finderFolder();
-      else if (src.front && !src.front.startsWith('org.macshare.')) into = true;
+      else if (src.front && !src.front.startsWith('com.beckscreen.')) into = true;
     } catch { /* Desktop */ }
     const paths = l.paths.filter((p) => fs.existsSync(p));
     const done = { key: paths.length === 1 ? 'Pasted {count} file' : 'Pasted {count} files', vars: { count: paths.length } };
@@ -233,8 +233,8 @@ class FileClip extends EventEmitter {
     try {
       const src = await this.helper.request('fileSource');
       if (src.front === 'com.apple.finder') dir = await finderFolder();
-      // An app in front (not Finder, nor TwinDesk and its windows): the files go into it.
-      else if (src.front && !src.front.startsWith('org.macshare.')) into = { app: src.front };
+      // An app in front (not Finder, nor BeckScreen and its windows): the files go into it.
+      else if (src.front && !src.front.startsWith('com.beckscreen.')) into = { app: src.front };
     } catch { /* Desktop */ }
     if (into) dir = pastefiles.pasteDir();
     dir = dir && fs.existsSync(dir) ? dir.replace(/\/$/, '') : DESKTOP;

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The input lane (shared/inputlane.js, docs/protocol.md) in the multi-device app: two computers with
 // real Server, Pairing, LinkManager, Mesh, Hub, LayoutSync and Kvm (fake helpers), paired on real
 // sockets. A drives B: moves go over B's lane (not the bus), clicks and keys come in order and once,
@@ -6,7 +6,7 @@
 // Run with: node linux/mesh/test/kvm-lane.test.js  (NODE_PATH as in CI)
 'use strict';
 
-process.env.TWINDESK_LANE_LOSS = '0.3'; // every packet A or B sends: 30% lost
+process.env.BECKSCREEN_LANE_LOSS = '0.3'; // every packet A or B sends: 30% lost
 
 const assert = require('assert');
 const crypto = require('crypto');

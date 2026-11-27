@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The monitor with Windows' own pointer (its accessibility size included), as native BGRA textures
 // shared with Electron, without resizing. Windows 11: Windows Graphics Capture without its border.
 // Windows 10 draws a yellow border around every WGC capture and no app can turn it off, so there it

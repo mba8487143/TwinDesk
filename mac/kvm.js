@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Shared cursor + keyboard: the state machine for both roles.
 //   driving: this Mac's input goes to the PC (owner)
 //   driven:  the PC's input drives this Mac
@@ -425,7 +425,7 @@ class Kvm extends EventEmitter {
 
   _setMode(mode, message) {
     const prev = this.mode;
-    if (process.env.TWINDESK_DEBUG_KVM && prev !== mode) console.log(`[kvm] ${prev} -> ${mode}${message ? ` (${message})` : ''}`);
+    if (process.env.BECKSCREEN_DEBUG_KVM && prev !== mode) console.log(`[kvm] ${prev} -> ${mode}${message ? ` (${message})` : ''}`);
     this.mode = mode;
     require('../shared/quiet.js').hold('kvm', mode !== 'home'); // input shared either way: the session pings every second (#143)
     if (mode === 'home') { clearInterval(this.ticker); this.ticker = null; this.portalReturn = null; }

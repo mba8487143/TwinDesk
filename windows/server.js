@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Host role (PC ↔ PC): HTTPS + WebSocket server on PORT: sessions, liveness, routing
 // of authenticated messages. Port of mac/server.js; the certificate comes from identity.js (PKCS#12).
 //
@@ -41,7 +41,7 @@ class Server extends EventEmitter {
     this.wss.on('error', () => {}); // ws repeats the server's errors here; listenError below reports them
     this.port = LISTEN_PORT;
     // The port taken (another copy, or a program in WSL with mirrored networking, #124): tried again
-    // every 10 s, so TwinDesk starts listening once it's free, without a restart.
+    // every 10 s, so BeckScreen starts listening once it's free, without a restart.
     this.https.on('error', (err) => {
       this.emit('listenError', err);
       if ((err.code === 'EADDRINUSE' || err.code === 'EACCES') && !this.https.listening && !this.closed) {

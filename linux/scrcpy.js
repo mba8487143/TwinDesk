@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A scrcpy-server session on the phone (scrcpy 5.0.1, Apache-2.0, vendor/scrcpy-server), spoken
 // directly: push the server, forward its abstract socket, start it, then up to three sockets in
 // order — video, audio, control. Several sessions may run at once (each its own scid): one
@@ -29,8 +29,8 @@ const { Duplex } = require('stream');
 const { EventEmitter } = require('events');
 
 const VERSION = '5.0.1';
-const DEVICE_JAR = '/data/local/tmp/twindesk-scrcpy-server.jar';
-const RELAY_JAR = '/data/local/tmp/twindesk-relay.jar';
+const DEVICE_JAR = '/data/local/tmp/beckscreen-scrcpy-server.jar';
+const RELAY_JAR = '/data/local/tmp/beckscreen-relay.jar';
 const CODEC = { h264: 0x68323634, h265: 0x68323635, av1: 0x00617631, opus: 0x6f707573, aac: 0x00616163, flac: 0x666c6163, raw: 0x00726177 };
 const TYPE = {
   INJECT_KEYCODE: 0, INJECT_TEXT: 1, INJECT_TOUCH: 2, INJECT_SCROLL: 3, BACK_OR_SCREEN_ON: 4,
@@ -79,7 +79,7 @@ class Session extends EventEmitter {
       throw localError('Couldn’t copy the screen helper to the phone ({error})', { error: r.err.trim() || r.out.trim() });
     }
     // Each session runs its own copy: a second app_process on a jar another one is running aborts.
-    this.jar = `/data/local/tmp/twindesk-scrcpy-${this.scid}.jar`;
+    this.jar = `/data/local/tmp/beckscreen-scrcpy-${this.scid}.jar`;
     const cp = await adb.shell(serial, `cp ${DEVICE_JAR} ${this.jar}`, { timeout: 8000 });
     if (cp.code !== 0) throw localError('Couldn’t prepare the screen helper ({error})', { error: cp.err.trim() || cp.out.trim() });
     const kinds = [opts.video && 'video', opts.audio && 'audio', opts.control && 'control'].filter(Boolean);
@@ -155,8 +155,8 @@ class Session extends EventEmitter {
   async _startRelay(host, count) {
     const { adb, serial } = this;
     const fs = require('fs');
-    const local = [adb.server && path.join(path.dirname(adb.server), 'twindesk-relay.jar'), path.join(__dirname, 'vendor', 'twindesk-relay.jar'),
-      path.join(__dirname, '..', 'mac', 'vendor', 'twindesk-relay.jar')].find((p) => p && fs.existsSync(p));
+    const local = [adb.server && path.join(path.dirname(adb.server), 'beckscreen-relay.jar'), path.join(__dirname, 'vendor', 'beckscreen-relay.jar'),
+      path.join(__dirname, '..', 'mac', 'vendor', 'beckscreen-relay.jar')].find((p) => p && fs.existsSync(p));
     if (!local) throw new Error('no relay in this build');
     if (!relayPushed.has(serial)) relayPushed.set(serial, adb.push(serial, local, RELAY_JAR));
     const r = await relayPushed.get(serial);

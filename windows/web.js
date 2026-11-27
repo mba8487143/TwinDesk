@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Web on this PC (shared/web/webwire.js), for main.js and Multi-device's mesh/main.js alike:
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Web on this PC (shared/web/webwire.js), for main.js and Multi-device's mesh/main.js alike:
 // this PC's screen (and the virtual monitor for Extend), its sound (Windows' loopback), input through
 // the helper, the Remote page, notifications, the shared folder, media keys, the virtual camera and
 // the file-paste shortcut.

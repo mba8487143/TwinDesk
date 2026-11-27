@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Settings › General › Modules (Mac, PC and Linux): a switch per module (shared/modules.js). Off:
 // the page's own switch goes off first (so whatever it ran stops, through the page's usual path),
 // then after a restart its scripts aren't loaded and its page is gone. On again: after the restart

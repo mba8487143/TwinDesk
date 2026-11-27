@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Fetches adb for Windows (Android platform-tools: adb.exe and its two DLLs) into a folder,
 // windows/vendor/adb by default. installer/build.js runs it for the installer; run it once
 // (`npm run fetch-adb`) for a dev copy that has no Android SDK. Needs tar (Windows 10 and later,
@@ -39,7 +39,7 @@ function download(url, to, hops = 5) {
 
 async function fetchAdb(dest = path.join(__dirname, '..', 'vendor', 'adb')) {
   if (FILES.every((f) => fs.existsSync(path.join(dest, f)))) return dest;
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-adb-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-adb-'));
   try {
     const zip = path.join(tmp, 'platform-tools.zip');
     console.log('Downloading adb (Android platform-tools)…');

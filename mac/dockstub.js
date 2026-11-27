@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // One Dock icon per PC app. A tiny generated bundle (`~/Applications/MacShare Apps/<name>.app`:
 // the app's name, a per-app bundle id, its icon; mac-helper's macshare-dockstub as the executable,
 // ad-hoc signed) runs while that app has windows here. Its events: activate / focus <i> / quit.
 // It lives in ~/Applications so it shows in Launchpad and Spotlight and can be kept in
-// the Dock; opened on its own it asks TwinDesk (macshare://pc-app/<id>) to open the PC app.
+// the Dock; opened on its own it asks BeckScreen (macshare://pc-app/<id>) to open the PC app.
 'use strict';
 
 const fs = require('fs');
@@ -51,7 +51,7 @@ async function bundle({ id, name, icon }) {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>dockstub</string>
-<key>CFBundleIdentifier</key><string>org.macshare.pcapp.${hash}</string>
+<key>CFBundleIdentifier</key><string>com.beckscreen.pcapp.${hash}</string>
 <key>CFBundleName</key><string>${xml(safe)}</string>
 <key>CFBundleDisplayName</key><string>${xml(safe)}</string>
 <key>CFBundlePackageType</key><string>APPL</string>

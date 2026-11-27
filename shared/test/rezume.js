@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume (shared/rezume.js) between two sides joined back to back, and the browser files it falls
 // back on (shared/browsertabs.js): what's offered, when, to whom, and what opening does.
 // Run with: node shared/test/rezume.js
@@ -223,7 +223,7 @@ const start = (p, a, b) => {
     start(p, a, b);
     a.now = { kind: 'web', url: 'https://example.com/again', title: 'Again' };
     await tick(a);
-    a.now = null; // the tab isn't in front any more (TwinDesk's own window is)
+    a.now = null; // the tab isn't in front any more (BeckScreen's own window is)
     p.bus.up = false;
     p.bus.a.emit('closed');
     p.bus.b.emit('closed');
@@ -425,7 +425,7 @@ const start = (p, a, b) => {
     fs.mkdirSync(cache, { recursive: true });
     fs.writeFileSync(path.join(cache, 'plan.docx'), 'copy');
     b.shutdown(); a.shutdown();
-    assert.ok(!fs.existsSync(cache), 'copies removed when TwinDesk quits');
+    assert.ok(!fs.existsSync(cache), 'copies removed when BeckScreen quits');
     fs.rmSync(dir, { recursive: true, force: true });
   }
 

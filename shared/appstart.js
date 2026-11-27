@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // An app window's app, started on its virtual display. scrcpy's start_app only names the display,
 // and HyperOS/MIUI then opens the app as a small floating (freeform) window in the middle of it,
 // which the phone window can't make bigger (#265). There it's started through adb with full-screen

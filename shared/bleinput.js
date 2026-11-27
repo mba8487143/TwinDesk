@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Cursor › Mouse and keyboard over Bluetooth (#158, settings.net.bleInput, off by default): for
 // crowded Wi-Fi where the pointer stutters, the pointer and keys ride the session's Bluetooth socket
 // while everything else (screens, files, clipboard) stays on Wi-Fi.

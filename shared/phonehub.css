@@ -1,4 +1,4 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
    Calls, Messages, Photos and Phone Files pages (ui-calls.js, ui-messages.js, ui-media.js,
    ui-pfiles.js) on the Mac, PC and Linux, with the app's own colours (control.css / app.css); then the call window (callpop.html),
    which has none of its own. Also: pages that need Wi-Fi, over Bluetooth (the shells' wifiOnly). */
@@ -269,7 +269,7 @@ body.callpop.missed .cp-sub { color: var(--bad); }
 /* General's media rows (UI.mediaControlsRow): two rows in a box, lined as the card's own. */
 .row + .np-rows > .row:first-child::before, .np-rows + .row::before { content: ""; position: absolute; top: 0; left: 14px; right: 0; height: 1px; background: var(--row-line); }
 
-/* ---------- a phone's notification in TwinDesk's window (notifpop.js) ---------- */
+/* ---------- a phone's notification in BeckScreen's window (notifpop.js) ---------- */
 body.notifpop {
   --text: #1d1d1f; --muted: #6e6e73; --card: #ffffff; --line: rgba(0, 0, 0, 0.08); --track-off: rgba(0, 0, 0, 0.1);
   --accent: #14a89a; --control: #f2f2f5;

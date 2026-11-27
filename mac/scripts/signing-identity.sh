@@ -1,20 +1,20 @@
 #!/bin/sh
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-# The certificate build-app.sh signs TwinDesk.app with. macOS keeps Screen Recording, Accessibility
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# The certificate build-app.sh signs BeckScreen.app with. macOS keeps Screen Recording, Accessibility
 # and Input Monitoring per app by its signature's designated requirement: ad-hoc, that is the
 # build's hash, so every update looked like a new app (the switches stayed on in System Settings
 # but did nothing). Signed with one certificate, it's "this bundle id, this certificate", the same
 # for every build, and permissions carry over updates.
 #
-# Made once per build machine in its own keychain (~/.twindesk-signing), never committed: anyone
-# with the private key could sign an app macOS treats as TwinDesk. Keep a backup of that folder;
+# Made once per build machine in its own keychain (~/.beckscreen-signing), never committed: anyone
+# with the private key could sign an app macOS treats as BeckScreen. Keep a backup of that folder;
 # a new certificate means people allow everything once more after that update.
-# Prints the keychain path; build-app.sh signs with: codesign --keychain <it> --sign "TwinDesk Self-Signed".
+# Prints the keychain path; build-app.sh signs with: codesign --keychain <it> --sign "BeckScreen Self-Signed".
 set -e
-NAME="TwinDesk Self-Signed"
-DIR="$HOME/.twindesk-signing"
+NAME="BeckScreen Self-Signed"
+DIR="$HOME/.beckscreen-signing"
 KC="$DIR/signing.keychain-db"
-PW=twindesk # the keychain only holds this certificate; the file's permissions guard it
+PW=beckscreen # the keychain only holds this certificate; the file's permissions guard it
 
 if [ ! -f "$KC" ]; then
   mkdir -p "$DIR" && chmod 700 "$DIR"

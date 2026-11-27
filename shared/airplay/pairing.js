@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Adapted from UxPlay (https://github.com/FDH2/UxPlay, GPL-3.0), lib/pairing.c.
 // AirPlay's legacy pairing (UxPlay lib/pairing.c): /pair-setup trades Ed25519 public keys, and
 // /pair-verify agrees an X25519 secret, each side signing both ECDH keys. The secret later hashes the

@@ -1,4 +1,4 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
 /* The Deck page (shared/ui-deck.js), loaded with it. Colours from the page's own variables. */
 .deck-where { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
 

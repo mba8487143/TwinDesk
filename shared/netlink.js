@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Wi-Fi for a session that runs through Bluetooth: files and screens need more than Bluetooth
 // carries, so one side hosts a network for a while and the other joins it. Once both are on it,
 // discovery sees the host there and the guest moves the session onto it (hello {resume}): nothing
@@ -18,7 +18,7 @@
 // Sent files wait (holdOut) until the session is on Wi-Fi, or go through Bluetooth when it can't be.
 //
 // An iPhone or iPad hosts and joins nothing: it moves the session onto the network both are on itself
-// (hello {resume}) once TwinDesk is open there. Asked with net.need, it shows a notification when it's
+// (hello {resume}) once BeckScreen is open there. Asked with net.need, it shows a notification when it's
 // off screen; files wait for it up to OPEN_TIMEOUT_MS, then go through Bluetooth.
 //
 // Events: 'change' — view changed; 'dropped' — Back to Bluetooth on the other side.
@@ -34,7 +34,7 @@ const T = P.T;
 const GROUP_NETS = ['192.168.49.', '10.42.', '192.168.137.', '192.168.43.', '172.20.10.'];
 const ASK_TIMEOUT_MS = 60000; // the network up, joined and the session moved onto it, by then
 const HOTSPOT_TIMEOUT_MS = 180000; // the person switches the hotspot on and types its password
-const OPEN_TIMEOUT_MS = 300000; // an iPhone: the person opens TwinDesk there (its notification)
+const OPEN_TIMEOUT_MS = 300000; // an iPhone: the person opens BeckScreen there (its notification)
 const LINGER_MS = 15000; // nobody needs it: wait this long before taking it down (another file)
 const FILES_IDLE_MS = 20000; // 'files' is needed while files move, and this long after
 const HOLD = new Set([T.FILE_OFFER, T.DRAG_START]); // these wait for Wi-Fi; what follows them comes after

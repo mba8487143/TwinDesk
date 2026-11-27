@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Mirroring of an iPhone or iPad (Mac, PC and Linux), in Mirroring's place while one is connected.
 // iOS lets no app give its screen or take input, so the iPhone shares it itself: Show asks it
 // (phone.mirror.want), Start Broadcast there starts its Share Screen (a broadcast extension), and

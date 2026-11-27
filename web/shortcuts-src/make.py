@@ -1,5 +1,5 @@
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-# Builds TwinDesk's iOS shortcuts (web/shortcuts/*.shortcut). Each asks for its link when it is added
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# Builds BeckScreen's iOS shortcuts (web/shortcuts/*.shortcut). Each asks for its link when it is added
 # (an import question): the page copies that device's link first, so adding one is a tap and a paste.
 # Unsigned output here; sign them on a Mac (sign.sh) before shipping: iOS only imports signed ones.
 import plistlib, uuid, sys, os
@@ -13,7 +13,7 @@ def act(ident, params):
 
 def url_action(uid):
     return act('is.workflow.actions.url', {'UUID': uid, 'WFURLActionURL': 'https://'})
-QUESTION = 'Paste the link TwinDesk copied for you (TwinDesk › Shortcuts).'
+QUESTION = 'Paste the link BeckScreen copied for you (BeckScreen › Shortcuts).'
 
 def workflow(actions, url_index, color, glyph, share=None):
     w = {
@@ -26,7 +26,7 @@ def workflow(actions, url_index, color, glyph, share=None):
     return w
 
 def notify(uid, name):
-    return act('is.workflow.actions.notification', {'WFNotificationActionBody': tok(uid, name), 'WFNotificationActionTitle': 'TwinDesk'})
+    return act('is.workflow.actions.notification', {'WFNotificationActionBody': tok(uid, name), 'WFNotificationActionTitle': 'BeckScreen'})
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
@@ -44,7 +44,7 @@ send_clip = workflow([act('is.workflow.actions.getclipboard', {'UUID': c2}), url
 # Send to the computer, from the share sheet: files and photos to its Downloads.
 u3, d3 = U(), U()
 ext = {'Value': {'Type': 'ExtensionInput'}, 'WFSerializationType': 'WFTextTokenAttachment'}
-send_files = workflow([url_action(u3), act('is.workflow.actions.downloadurl', {'UUID': d3, 'WFURL': tok(u3, 'URL'), 'WFHTTPMethod': 'POST', 'WFHTTPBodyType': 'File', 'WFRequestVariable': ext}), act('is.workflow.actions.notification', {'WFNotificationActionBody': 'Sent', 'WFNotificationActionTitle': 'TwinDesk'})], 0, 4271458815, 59511,
+send_files = workflow([url_action(u3), act('is.workflow.actions.downloadurl', {'UUID': d3, 'WFURL': tok(u3, 'URL'), 'WFHTTPMethod': 'POST', 'WFHTTPBodyType': 'File', 'WFRequestVariable': ext}), act('is.workflow.actions.notification', {'WFNotificationActionBody': 'Sent', 'WFNotificationActionTitle': 'BeckScreen'})], 0, 4271458815, 59511,
     share=['WFImageContentItem', 'WFGenericFileContentItem', 'WFPDFContentItem', 'WFAVAssetContentItem', 'WFPhotoMediaContentItem'])
 
 # Send to Drop, from the share sheet: links and text as a message.

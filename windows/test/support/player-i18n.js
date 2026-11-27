@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // For renderer tests run in a vm: window.PlayerI18n (shared/player-i18n.js) in English, without a
 // page: t() fills {vars}, text()/literal() set an element's text, translate() and onChange() do nothing.
 'use strict';

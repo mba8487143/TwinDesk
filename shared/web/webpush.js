@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Web Push from this computer to a web device's browser, with no server of our own: the browser's push
 // service (Apple's for an iPhone's Home Screen app, Google's for Chrome, Mozilla's for Firefox) takes
 // the message and wakes the page's service worker (web/sw.js), even when the page is closed.

@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Drive over one session (docs/drive.md): shared/drive.js's engine on each side, this in
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Drive over one session (docs/drive.md): shared/drive.js's engine on each side, this in
 // between. Loaded only while Drive is on.
 //
 // Messages, on the session (an app without Drive ignores them, so it never starts):
@@ -26,8 +26,8 @@ const { pipeline } = require('stream');
 const P = require('./protocol.js');
 
 const T = P.T;
-const PATH = '/twindesk/drive/';
-const HEADER = 'x-twindesk-drive';
+const PATH = '/beckscreen/drive/';
+const HEADER = 'x-beckscreen-drive';
 const PART = 1000; // entries per message
 const PARALLEL = 4;
 const WANT_MS = 60000; // a PUT the guest doesn't start by then: given up (tried again later)

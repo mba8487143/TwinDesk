@@ -45,7 +45,7 @@ jobs:
           DEVELOPER_ID_CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
         run: |
           if [ -n "$DEVELOPER_ID_CERTIFICATE_BASE64" ]; then
-            KEYCHAIN_PATH="${RUNNER_TEMP}/twindesk-signing.keychain-db"
+            KEYCHAIN_PATH="${RUNNER_TEMP}/beckscreen-signing.keychain-db"
             KEYCHAIN_PASSWORD="$(openssl rand -hex 24)"
             CERT_PATH="${RUNNER_TEMP}/certificate.p12"
 
@@ -80,7 +80,7 @@ jobs:
             fi
           fi
           if [ -z "$ID" ]; then
-            echo "::notice title=Not notarized::No Developer ID certificate: this build is signed with TwinDesk's own certificate, not notarized. Gatekeeper asks once (or brew install --cask inukaasith/twindesk/twindesk clears it)."
+            echo "::notice title=Not notarized::No Developer ID certificate: this build is signed with BeckScreen's own certificate, not notarized. Gatekeeper asks once (or brew install --cask inukaasith/twindesk/beckscreen clears it)."
           fi
 
       # iPhone app signing's helper (ios-signer/build.sh, from build-app.sh) is Rust, built for each
@@ -122,7 +122,7 @@ jobs:
       - name: Upload DMG artifact
         uses: actions/upload-artifact@v4
         with:
-          name: twindesk-macos-dmg
+          name: beckscreen-macos-dmg
           path: mac/dist/*.dmg
 
       # Straight onto the release, no download and re-upload.

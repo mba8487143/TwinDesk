@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The small API the main window gets from the main process.
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
@@ -19,7 +19,7 @@ contextBridge.exposeInMainWorld('macshare', {
   refreshFound: call('refreshFound'),
   copyText: call('copyText'),
   deviceDo: call('deviceDo'),
-  iosSign: call('iosSign'), iosSignIpa: call('iosSignIpa'), // TwinDesk iPhone (shared/iossign.js)
+  iosSign: call('iosSign'), iosSignIpa: call('iosSignIpa'), // BeckScreen iPhone (shared/iossign.js)
   setOverview: call('setOverview'),
   setChats: call('setChats'), // Messages: chat apps in one inbox // General › Overview: what it shows
   qrPair: call('qrPair'),
@@ -76,7 +76,7 @@ contextBridge.exposeInMainWorld('macshare', {
   openTerminal: call('openTerminal'),
   setupSshd: call('setupSshd'),
   setFiles: call('setFiles'),
-  setDrive: call('setDrive'), // File Sharing › TwinDesk Drive
+  setDrive: call('setDrive'), // File Sharing › BeckScreen Drive
   pickDriveFolder: call('pickDriveFolder'),
   resetDriveFolder: call('resetDriveFolder'),
   openDriveFolder: call('openDriveFolder'),
@@ -136,7 +136,7 @@ contextBridge.exposeInMainWorld('macshare', {
   muteNotifApp: call('muteNotifApp'),
   clearNotifHistory: call('clearNotifHistory'),
   openNotifiedApp: call('openNotifiedApp'),
-  // TwinDesk Web (shared/web/webwire.js)
+  // BeckScreen Web (shared/web/webwire.js)
   webSet: call('webSet'),
   webNewCode: call('webNewCode'),
   webAllow: call('webAllow'),

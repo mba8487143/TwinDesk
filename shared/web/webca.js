@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Web's certificates, kept in <userData>/web: the local authority (made once; the phone
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Web's certificates, kept in <userData>/web: the local authority (made once; the phone
 // trusts it once, from the profile the page offers) and the server certificate it signs for this
 // computer's .local name and its current addresses. The server certificate is made again when an
 // address it doesn't name shows up, or a month before it runs out; the authority stays, so a phone
@@ -31,7 +31,7 @@ function load(dir, host, aliases) {
   let caKey = read(f('ca.key'));
   let caCert = read(f('ca.pem'));
   if (!caKey || !caCert) {
-    const ca = makeCa({ cn: `TwinDesk on ${host.replace(/\.local$/, '')}` });
+    const ca = makeCa({ cn: `BeckScreen on ${host.replace(/\.local$/, '')}` });
     write(f('ca.key'), ca.keyPem, true);
     write(f('ca.pem'), ca.certPem);
     caKey = ca.keyPem;
@@ -87,19 +87,19 @@ function mobileconfig(certPem, name) {
   <key>PayloadContent</key>
   <array>
     <dict>
-      <key>PayloadCertificateFileName</key><string>twindesk.cer</string>
+      <key>PayloadCertificateFileName</key><string>beckscreen.cer</string>
       <key>PayloadContent</key><data>${der}</data>
-      <key>PayloadDescription</key><string>Lets this device open TwinDesk on ${xml(name)} securely.</string>
-      <key>PayloadDisplayName</key><string>TwinDesk on ${xml(name)}</string>
-      <key>PayloadIdentifier</key><string>app.twindesk.web.ca.${fp.slice(0, 12)}</string>
+      <key>PayloadDescription</key><string>Lets this device open BeckScreen on ${xml(name)} securely.</string>
+      <key>PayloadDisplayName</key><string>BeckScreen on ${xml(name)}</string>
+      <key>PayloadIdentifier</key><string>app.beckscreen.web.ca.${fp.slice(0, 12)}</string>
       <key>PayloadType</key><string>com.apple.security.root</string>
       <key>PayloadUUID</key><string>${uuid('cert' + fp)}</string>
       <key>PayloadVersion</key><integer>1</integer>
     </dict>
   </array>
-  <key>PayloadDescription</key><string>TwinDesk's certificate for ${xml(name)}. It is only good for names ending in .local and addresses on home networks.</string>
-  <key>PayloadDisplayName</key><string>TwinDesk on ${xml(name)}</string>
-  <key>PayloadIdentifier</key><string>app.twindesk.web.${fp.slice(0, 12)}</string>
+  <key>PayloadDescription</key><string>BeckScreen's certificate for ${xml(name)}. It is only good for names ending in .local and addresses on home networks.</string>
+  <key>PayloadDisplayName</key><string>BeckScreen on ${xml(name)}</string>
+  <key>PayloadIdentifier</key><string>app.beckscreen.web.${fp.slice(0, 12)}</string>
   <key>PayloadRemovalDisallowed</key><false/>
   <key>PayloadType</key><string>Configuration</string>
   <key>PayloadUUID</key><string>${uuid('profile' + fp)}</string>

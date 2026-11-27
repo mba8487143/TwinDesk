@@ -1,10 +1,10 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The phone's end of Mirroring › Skip adbd (mac/scrcpy.js). adb starts it beside scrcpy-server as
 // the shell user, and it passes the server's sockets straight to the computer over the Wi-Fi, so the
 // picture, sound and input no longer go through adbd and the computer's adb server (and no longer
 // wait behind a file being pushed on the same adb connection).
 //
-//   CLASSPATH=twindesk-relay.jar app_process / com.twindesk.relay.Relay <abstract socket> <count>
+//   CLASSPATH=beckscreen-relay.jar app_process / com.twindesk.relay.Relay <abstract socket> <count>
 //
 // stdin: the session's key (32 hex digits, one line), then held open: when it closes (the computer's
 // adb shell ended) the relay ends. stdout: "TDRELAY <port>" once it listens on a TCP port of its own.

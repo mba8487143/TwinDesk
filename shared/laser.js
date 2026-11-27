@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The presentation remote's laser (remote.laser {on}): a glowing red dot on this computer's screen
 // that follows the pointer while the phone points. A transparent window the size of the display the
 // pointer is on, above everything (a slideshow in full screen too), that clicks go through; the dot

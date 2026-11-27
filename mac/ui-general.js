@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // General tab: permissions, app behaviour.
 'use strict';
 
@@ -60,16 +60,16 @@ UI.tab({
     const tailSw = UI.switch((v) => api.setNet({ tailscale: v }), { label: t('Connect through Tailscale') });
     const tailRow = UI.row(t('Connect through Tailscale'), '', [tailSw]);
     const tailHere = UI.row(t('This computer on Tailscale'), '', []);
-    const tailHow = UI.row(t('How to set it up'), t('To connect away from home, also from a phone on mobile data: install Tailscale on both devices and sign in to the same account. Pair them once on the same network, or with Connect by address and the other one’s Tailscale address (100.x.y.z). Afterwards, while Tailscale is on, TwinDesk reconnects through it when the other device isn’t on this network.'), []);
+    const tailHow = UI.row(t('How to set it up'), t('To connect away from home, also from a phone on mobile data: install Tailscale on both devices and sign in to the same account. Pair them once on the same network, or with Connect by address and the other one’s Tailscale address (100.x.y.z). Afterwards, while Tailscale is on, BeckScreen reconnects through it when the other device isn’t on this network.'), []);
     const bleWifiSw = UI.switch((v) => api.setNet({ bleWifiOff: v }), { label: t('Turn off Bluetooth on Wi-Fi connections') });
     const bleWifiRow = UI.row(t('Turn off Bluetooth on Wi-Fi connections'), '', [bleWifiSw]);
-    const shareRow = UI.row(t('TwinDesk in the Share menu'), t('Share › TwinDesk sends files to the other computer'),
+    const shareRow = UI.row(t('BeckScreen in the Share menu'), t('Share › BeckScreen sends files to the other computer'),
       [UI.button(t('Extensions…'), () => api.openSettings('extensions'), 'small')]);
 
     const media = UI.mediaControlsRow(); // a phone's media controls on the Phone page (shared/ui-nowplaying.js)
     // Appearance: the phone's wallpaper (settings.phone.wallpaper, was on the Phone page).
     const wallSw = UI.switch((v) => api.setPhone({ wallpaper: v }), { label: t('Show the phone’s wallpaper') });
-    const wallRow = UI.row(t('Show the phone’s wallpaper'), t('On its tile and Overview. TwinDesk on the phone reads it once wireless debugging is set up'), [wallSw]);
+    const wallRow = UI.row(t('Show the phone’s wallpaper'), t('On its tile and Overview. BeckScreen on the phone reads it once wireless debugging is set up'), [wallSw]);
     // Overview: what it shows (settings.ui.overview).
     const parts = [['media', t('Now playing'), t('What plays on the phone, with its controls')], ['qs', t('Quick actions'), t('Wi-Fi, Bluetooth, torch, Do not disturb and more, with volume and ringer')],
       ['notifs', t('Latest notifications'), t('The newest few, with Copy for one-time codes')], ['apps', t('Most used apps'), t('The phone’s most used apps this week')],
@@ -122,10 +122,10 @@ UI.tab({
         media.el,
       ]),
       UI.card(t('Language'), [
-        UI.row(t('Language'), t('Changing the language restarts TwinDesk.'), [language]),
+        UI.row(t('Language'), t('Changing the language restarts BeckScreen.'), [language]),
       ]),
       UI.card(t('Tutorial'), [
-        UI.row(t('Tour of TwinDesk'), t('How to install TwinDesk on your other device, connect it, and what each page does.'), [UI.button(t('Show the tour'), () => window.Tour && Tour.start(), 'small')]),
+        UI.row(t('Tour of BeckScreen'), t('How to install BeckScreen on your other device, connect it, and what each page does.'), [UI.button(t('Show the tour'), () => window.Tour && Tour.start(), 'small')]),
         UI.row(t('What’s new'), t('What came in this version.'), [UI.button(t('Show'), () => window.Tour && Tour.news(), 'small')]),
       ]),
       UI.card(t('Overview'), partRows),
@@ -164,7 +164,7 @@ UI.tab({
         setRequest(request);
         button.textContent = t(request ? 'Allow' : 'Open');
         pill.className = `pill ${unknown ? 'muted' : ok ? 'good' : 'bad'}`;
-        // macOS counts Accessibility as enough for TwinDesk's keyboard tap: Input Monitoring reads
+        // macOS counts Accessibility as enough for BeckScreen's keyboard tap: Input Monitoring reads
         // as allowed then, with its own switch in System Settings still off (that's fine).
         const viaAx = p.kind === 'inputMonitoring' && ok && s.permissions.accessibility === true;
         pill.hidden = unknown && !!p.state; // macOS doesn't tell: Open shows it
@@ -190,13 +190,13 @@ UI.tab({
         blePcSw.set(s.net.blePc === true);
         bleWifiSw.set(s.net.bleWifiOff !== false);
         tailSw.set(s.net.tailscale !== false);
-        tailRow.setHint(s.net.tailscale === false ? t('Off: only this network, Bluetooth and the cable') : t('When the other device isn’t on this network, TwinDesk tries its Tailscale address'));
+        tailRow.setHint(s.net.tailscale === false ? t('Off: only this network, Bluetooth and the cable') : t('When the other device isn’t on this network, BeckScreen tries its Tailscale address'));
         tailHere.setHint((s.net.tailnet || []).length ? s.net.tailnet.join(' · ') : t('Not on Tailscale now'));
         if (relayCard) relayCard.update(s.net.relay);
         bleWifiRow.setHint(s.net.bleWifiOff === false ? t('Bluetooth stays on beside the Wi-Fi, the way back if it drops')
           : s.net.bleOff ? t('Off now: the session is on the same Wi-Fi. Bluetooth comes back when it ends')
             : t('On the same Wi-Fi network (not Wi-Fi Direct), Bluetooth goes off until the session ends. With a computer, phones can’t find this one meanwhile'));
-        const RADIO = { off: t('Bluetooth is off'), unauthorized: t('Allow TwinDesk in System Settings › Privacy & Security › Bluetooth'), unsupported: t('This Mac can’t advertise over Bluetooth') };
+        const RADIO = { off: t('Bluetooth is off'), unauthorized: t('Allow BeckScreen in System Settings › Privacy & Security › Bluetooth'), unsupported: t('This Mac can’t advertise over Bluetooth') };
         bleRow.setHint(!s.net.ble ? t('Only phones on this network or a USB cable connect')
           : RADIO[s.net.radio] || t('Phones nearby connect over Bluetooth. Files and screens move to a direct Wi-Fi link for a while'));
         blePcRow.setHint(s.net.blePc !== true ? t('Only computers on this network connect')

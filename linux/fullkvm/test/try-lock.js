@@ -1,7 +1,7 @@
 // Dev check (not shipped in any build's flow): types through the Full KVM service like the mesh does.
 // node linux/fullkvm/test/try-lock.js KeyA,KeyB,...   (as the seat's user, while nothing else holds the socket)
 const net = require('net');
-const s = net.connect(process.env.TWINDESK_KVM_SOCK || '/run/twindesk/kvm.sock');
+const s = net.connect(process.env.BECKSCREEN_KVM_SOCK || '/run/beckscreen/kvm.sock');
 const keys = (process.argv[2] || 'KeyT,KeyW,KeyI,KeyN').split(',');
 const send = (o) => s.write(JSON.stringify(o) + '\n');
 let buf = '';

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Wayland backend: on Wayland no client may read or inject global input,
 // so the helper goes under the compositor instead: it reads the keyboards, mice and touchpads
 // from /dev/input (the `input` group, set up once from Setup), grabs them (EVIOCGRAB) while this
@@ -31,7 +31,7 @@
 #define input_event_usec time.tv_usec
 #endif
 
-#define NAME_PREFIX "TwinDesk virtual"
+#define NAME_PREFIX "BeckScreen virtual"
 #define ABS_MAXV 65535
 #define MAX_IN 32
 
@@ -289,16 +289,16 @@ static void abs_in(double x, double y, int bx, int by, int bw, int bh) {
 // meant that monitor's edge and the next monitor was never reached. There the position is told
 // within the cursor's monitor, and going to another one is first a step across their border with
 // the relative device (a relative move lands on whichever monitor it reaches, as a mouse's does),
-// then the place on the new one. TWINDESK_POINTER=output|box sets it on any desktop.
+// then the place on the new one. BECKSCREEN_POINTER=output|box sets it on any desktop.
 static int per_output = -1;
 static double lastX = -1, lastY = -1; // where the last move put the cursor
 
 static int abs_per_output(void) {
   if (per_output < 0) {
-    const char *e = getenv("TWINDESK_POINTER");
+    const char *e = getenv("BECKSCREEN_POINTER");
     const char *d = getenv("XDG_CURRENT_DESKTOP");
     per_output = e && *e ? !strcmp(e, "output") : (d && (strstr(d, "COSMIC") || strstr(d, "cosmic")));
-    if (per_output) fprintf(stderr, "[wl] pointer: placed within the cursor's monitor (%s)\n", e && *e ? "TWINDESK_POINTER" : "COSMIC");
+    if (per_output) fprintf(stderr, "[wl] pointer: placed within the cursor's monitor (%s)\n", e && *e ? "BECKSCREEN_POINTER" : "COSMIC");
   }
   return per_output;
 }

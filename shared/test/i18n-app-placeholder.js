@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. No application is launched or pinned.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. No application is launched or pinned.
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -92,7 +92,7 @@ async function run() {
 }
 
 if (electron) {
-  electron.app.setPath('userData', fs.mkdtempSync(path.join(require('os').tmpdir(), 'twindesk-placeholder-i18n-')));
+  electron.app.setPath('userData', fs.mkdtempSync(path.join(require('os').tmpdir(), 'beckscreen-placeholder-i18n-')));
   electron.app.commandLine.appendSwitch('disable-gpu');
   electron.app.on('window-all-closed', () => {});
   const watchdog = setTimeout(() => { console.error('Placeholder test timed out'); electron.app.exit(1); }, 30000);

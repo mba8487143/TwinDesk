@@ -46,8 +46,8 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: TwinDesk-iOS
-          path: ios/dist/TwinDesk.ipa
+          name: BeckScreen-iOS
+          path: ios/dist/BeckScreen.ipa
           if-no-files-found: error
 
       - name: Release
@@ -56,4 +56,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "${{ inputs.tag }}" >/dev/null 2>&1 || gh release create "${{ inputs.tag }}" --draft --title "${{ inputs.tag }}" --notes ""
-          gh release upload "${{ inputs.tag }}" ios/dist/TwinDesk.ipa --clobber
+          gh release upload "${{ inputs.tag }}" ios/dist/BeckScreen.ipa --clobber

@@ -1,8 +1,8 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Player text updates are independent of the running media session.
 (function () {
   'use strict';
-  let current = window.TwinDeskI18n.create(new URLSearchParams(location.search).get('language'));
+  let current = window.BeckScreenI18n.create(new URLSearchParams(location.search).get('language'));
   const bindings = new Map();
   const listeners = new Set();
   const t = (key, vars) => current.t(key, vars);
@@ -35,8 +35,8 @@
   }
 
   function change(language) {
-    if (!window.TwinDeskI18n.savedLanguage(language) || language === current.locale) return;
-    current = window.TwinDeskI18n.create(language);
+    if (!window.BeckScreenI18n.savedLanguage(language) || language === current.locale) return;
+    current = window.BeckScreenI18n.create(language);
     document.documentElement.lang = current.locale;
     translate();
     for (const [element, binding] of bindings) element.textContent = t(binding.key, binding.vars);

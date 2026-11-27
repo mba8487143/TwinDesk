@@ -1,4 +1,4 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE. */
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE. */
 /* Page-specific pieces: overview hero, layout picker, clipboard history, roadmap pages. */
 
 /* Overview hero */
@@ -181,7 +181,7 @@ body.setup #sidebar { display: none; }
   .about-icon { background-image: image-set(url(../assets/sidebar-icon@2x.png) 1x, url(../assets/sidebar-icon@4x.png) 2x); }
 }
 
-/* From ../control.css and ../control-pages.css: TwinDesk iPhone (iOS signing), ReZume icons, history thumbnails, the
+/* From ../control.css and ../control-pages.css: BeckScreen iPhone (iOS signing), ReZume icons, history thumbnails, the
    spinner, code hints and the Multi-device popup, which this window loads too. */
 .side-drag { height: 46px; margin: 0 -10px; -webkit-app-region: drag; }
 

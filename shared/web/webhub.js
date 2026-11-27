@@ -1,11 +1,11 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Web: this computer as a web page for phones that can't run the TwinDesk app (an iPhone,
-// an iPad, any browser). Its own server, beside the TwinDesk session: a computer or an Android phone
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Web: this computer as a web page for phones that can't run the BeckScreen app (an iPhone,
+// an iPad, any browser). Its own server, beside the BeckScreen session: a computer or an Android phone
 // stays connected while web devices come and go, and each web device is a device of its own in the
 // sidebar.
 //
-// Reached at https://twindesk-xxxxxx.local:<port> (shared/web/mdnshost.js: the same name whatever
-// address this computer gets), with a certificate from TwinDesk's own local authority
+// Reached at https://beckscreen-xxxxxx.local:<port> (shared/web/mdnshost.js: the same name whatever
+// address this computer gets), with a certificate from BeckScreen's own local authority
 // (shared/web/webca.js; the phone installs it once from the page). Plain http on <port>+1 for the
 // first visit (the QR code), the certificate, and phones that never install it.
 //
@@ -34,7 +34,7 @@
 //     scr.answer/scr.ice/scr.state
 // HTTP (the token from welcome/paired as ?t=): POST /api/up?name= (a file, the body as it is),
 // GET /api/f/<id> (a file sent to the phone), GET /api/ping (CORS: the page checks which way works).
-// For Shortcuts on an iPhone (or curl anywhere; the token also as the X-TwinDesk-Token header):
+// For Shortcuts on an iPhone (or curl anywhere; the token also as the X-BeckScreen-Token header):
 // GET /api/clip (this computer's clipboard, as text), POST /api/clip (the body onto it),
 // POST /api/drop (the body as a message in the Drop). POST /share-target: what Android's share menu
 // sends an installed page (web/sw.js takes it first; here only when it didn't).
@@ -71,7 +71,7 @@ if (!WS) WS = require.main.require('ws');
 const DEFAULT_PORT = 47870;
 // The short name to type (no port): http on 80 and https on 443 when they're free, forwarding to the
 // page at its own address (an installed page keeps that one, whichever computer has the short name).
-const ALIAS = 'twindesk.local';
+const ALIAS = 'beckscreen.local';
 const CHAT_KEEP = 300;
 const NOTIF_KEEP = 100;
 const CLIP_POLL_MS = 700;
@@ -200,7 +200,7 @@ class WebHub extends EventEmitter {
 
   get host() {
     const id = String(this.self().id || '').replace(/[^0-9a-f]/gi, '').slice(0, 6).toLowerCase() || 'pc';
-    return `twindesk-${id}.local`;
+    return `beckscreen-${id}.local`;
   }
 
   _secret() {
@@ -220,7 +220,7 @@ class WebHub extends EventEmitter {
   }
 
   _byToken(t) {
-    if (t && typeof t === 'object') t = t.headers['x-twindesk-token'] || new URL(t.url, 'http://x').searchParams.get('t');
+    if (t && typeof t === 'object') t = t.headers['x-beckscreen-token'] || new URL(t.url, 'http://x').searchParams.get('t');
     if (typeof t !== 'string' || t.length !== 40) return null;
     return this.devices.find((d) => crypto.timingSafeEqual(Buffer.from(this._token(d)), Buffer.from(t))) || null;
   }
@@ -243,7 +243,7 @@ class WebHub extends EventEmitter {
     }
     this.mdns = new MdnsHost(this.host, ALIAS);
     this.mdns.onAlias = () => this.emit('change');
-    // What the other TwinDesk Web computers list for this one (their pages' computer picker).
+    // What the other BeckScreen Web computers list for this one (their pages' computer picker).
     this.mdns.txt = () => ({ id: String(this.self().id || '').slice(0, 40), name: String(this.self().name || '').slice(0, 80), os: this.self().os || '', port: this.port, short: this.mdns.aliasHeld ? 1 : 0 });
     this.mdns.start();
     const handler = (secure) => (req, res) => this._http(req, res, secure).catch((e) => {
@@ -332,7 +332,7 @@ class WebHub extends EventEmitter {
   }
 
   // ---- HTTP ----
-  // http://twindesk.local (and https://): to the page at its own address, the path kept. Plain http
+  // http://beckscreen.local (and https://): to the page at its own address, the path kept. Plain http
   // goes to the address the request came in on (it works before the certificate is trusted, and on
   // phones that don't resolve .local names for pages); the page moves itself to the secure name.
   _forward(req, res, secure) {
@@ -354,17 +354,17 @@ class WebHub extends EventEmitter {
       res.writeHead(200, { ...head, 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
       return res.end(JSON.stringify({ ok: true, id: this.self().id, name: this.self().name, os: this.self().os, version: this.self().version || '', secure, host: this.host, port: this.port, ip: this.links().ip }));
     }
-    // The TwinDesk Web computers on this network, this one first: the page's computer picker.
+    // The BeckScreen Web computers on this network, this one first: the page's computer picker.
     if (p === '/api/peers') {
       res.writeHead(200, { ...head, 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
       return res.end(JSON.stringify(this.peers(req)));
     }
-    if (p === '/twindesk.mobileconfig') {
-      res.writeHead(200, { ...head, 'Content-Type': 'application/x-apple-aspen-config', 'Content-Disposition': 'attachment; filename="TwinDesk.mobileconfig"' });
+    if (p === '/beckscreen.mobileconfig') {
+      res.writeHead(200, { ...head, 'Content-Type': 'application/x-apple-aspen-config', 'Content-Disposition': 'attachment; filename="BeckScreen.mobileconfig"' });
       return res.end(webca.mobileconfig(this.certs.ca.certPem, this.self().name));
     }
-    if (p === '/twindesk.cer') {
-      res.writeHead(200, { ...head, 'Content-Type': 'application/x-x509-ca-cert', 'Content-Disposition': 'attachment; filename="TwinDesk.cer"' });
+    if (p === '/beckscreen.cer') {
+      res.writeHead(200, { ...head, 'Content-Type': 'application/x-x509-ca-cert', 'Content-Disposition': 'attachment; filename="BeckScreen.cer"' });
       return res.end(require('./x509.js').derOf(this.certs.ca.certPem));
     }
     if (p === '/api/up' && req.method === 'POST') return this._upload(req, res, u);
@@ -375,10 +375,10 @@ class WebHub extends EventEmitter {
       // start_url carries what the page had after its #: an app added to the Home Screen opens paired.
       res.writeHead(200, { ...head, 'Content-Type': MIME['.webmanifest'] });
       return res.end(JSON.stringify({
-        id: '/', name: `TwinDesk · ${this.self().name}`, short_name: 'TwinDesk', display: 'standalone', background_color: '#0b0d12', theme_color: '#0b0d12',
+        id: '/', name: `BeckScreen · ${this.self().name}`, short_name: 'BeckScreen', display: 'standalone', background_color: '#0b0d12', theme_color: '#0b0d12',
         start_url: '/' + (u.searchParams.get('h') ? '#' + u.searchParams.get('h') : ''), scope: '/',
         icons: [{ src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' }],
-        // Android: TwinDesk in the share menu (web/sw.js takes what's shared) and on a long press of the icon.
+        // Android: BeckScreen in the share menu (web/sw.js takes what's shared) and on a long press of the icon.
         share_target: { action: '/share-target', method: 'POST', enctype: 'multipart/form-data', params: { title: 'title', text: 'text', url: 'url', files: [{ name: 'files', accept: ['*/*'] }] } },
         shortcuts: [
           { name: 'Send files', url: '/?go=files', icons: [{ src: '/icon.png', sizes: '512x512' }] },
@@ -419,7 +419,7 @@ class WebHub extends EventEmitter {
     if (!dev) { res.writeHead(401); return res.end(); }
     if (!this.allow(dev).files) { res.writeHead(403, { 'Content-Type': 'text/plain' }); return res.end(`Files from ${dev.name} are off on ${this.self().name}`); }
     // Files: the received files folder (or this device's own). Drop: a conversation's files, kept by
-    // TwinDesk (Save puts one where it should go).
+    // BeckScreen (Save puts one where it should go).
     const drop = u.searchParams.get('to') === 'drop';
     const dir = drop ? this._dropDir(dev.id) : this.allow(dev).folder || this.receivedDir();
     try { fs.mkdirSync(dir, { recursive: true }); } catch (_) {}
@@ -428,7 +428,7 @@ class WebHub extends EventEmitter {
     const type = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
     if (!path.extname(name) && EXT[type]) name = (name || `From ${dev.name} ${new Date().toISOString().slice(0, 19).replace(/[T:]/g, '-')}`) + EXT[type];
     const dest = freeName(dir, name);
-    const part = dest + '.twindesk-part';
+    const part = dest + '.beckscreen-part';
     // Large chunks: the hub shares Electron's main thread; fewer, bigger writes keep it near the link's speed.
     const out = fs.createWriteStream(part, { highWaterMark: 4 << 20 });
     let size = 0;
@@ -509,7 +509,7 @@ class WebHub extends EventEmitter {
   // Shortcuts (an iPhone's Back Tap, its share sheet) and scripts: the clipboard and the Drop.
   _shortcut(req, res, p) {
     const dev = this._byToken(req);
-    if (!dev) { res.writeHead(401, { 'Content-Type': 'text/plain' }); return res.end('Not paired: copy the link again from TwinDesk Web › Shortcuts'); }
+    if (!dev) { res.writeHead(401, { 'Content-Type': 'text/plain' }); return res.end('Not paired: copy the link again from BeckScreen Web › Shortcuts'); }
     dev.lastSeen = Date.now();
     if (p === '/api/clip' && (req.method === 'GET' || req.method === 'HEAD')) {
       if (!this.allow(dev).clipOut) { res.writeHead(403, { 'Content-Type': 'text/plain' }); return res.end(`Clipboard to ${dev.name} is off on ${this.self().name}`); }
@@ -679,7 +679,7 @@ class WebHub extends EventEmitter {
         this.devices.push(dev);
         this._rotate(); // each code (and its QR code) pairs one device: the window shows the next one
         this._saveDevices();
-        this.say(`${dev.name} is paired`, 'It can open TwinDesk on this computer from now on.');
+        this.say(`${dev.name} is paired`, 'It can open BeckScreen on this computer from now on.');
         return this._welcome(ws, dev, { ...m, key });
       }
       return;
@@ -707,7 +707,7 @@ class WebHub extends EventEmitter {
     }
     if (t === 'push.off') { delete dev.push; this._saveDevices(); this._send(dev.id, this._alertsMsg(dev)); return this.emit('change'); }
     if (t === 'alerts') { dev.alerts = this._cleanAlerts(m.alerts); this._saveDevices(); this._send(dev.id, this._alertsMsg(dev)); return this._wantNotifs(); }
-    if (t === 'push.test') return this._alert(dev, 'test', { title: `${this.self().name}`, body: 'Notifications from TwinDesk work on this device.' }, ws);
+    if (t === 'push.test') return this._alert(dev, 'test', { title: `${this.self().name}`, body: 'Notifications from BeckScreen work on this device.' }, ws);
     if (t === 'dev.get') return this.devLocal && this._devState().then((x) => this._sendWs(ws, x));
     if (t === 'dev.do') {
       if (!this.devLocal) return;
@@ -943,7 +943,7 @@ class WebHub extends EventEmitter {
       if (kind !== 'test') dev.unread = (dev.unread || 0) + 1;
       const msg = {
         kind, tag: kind === 'clip' ? 'clip' : kind === 'test' ? 'test' : `${kind}-${Date.now()}`,
-        title: str(title, 120), body: a.preview || kind === 'test' ? str(body, 400) : kind === 'clip' ? 'Open TwinDesk to copy it' : 'Open TwinDesk to see it',
+        title: str(title, 120), body: a.preview || kind === 'test' ? str(body, 400) : kind === 'clip' ? 'Open BeckScreen to copy it' : 'Open BeckScreen to see it',
         go: go || '', badge: a.badge ? dev.unread || 0 : 0, pc: this.self().name,
       };
       if (dev.push && this.push) {
@@ -1176,7 +1176,7 @@ class WebHub extends EventEmitter {
       secure: `https://${this.host}:${this.port}/`,
       plain: `http://${ip}:${this.port + 1}/`,
       ip, host: this.host, port: this.port, all: ips.map((i) => i.address),
-      // The address to type, when this computer has the name and the port: http://twindesk.local
+      // The address to type, when this computer has the name and the port: http://beckscreen.local
       short: this.mdns && this.mdns.aliasHeld && this.short && this.short.http ? ALIAS : '',
     };
   }

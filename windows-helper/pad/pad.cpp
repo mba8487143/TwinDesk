@@ -1,10 +1,10 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// twindesk-pad.exe (windows/gamepad.js): the phone's gamepad as a real Xbox 360 controller, through
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// beckscreen-pad.exe (windows/gamepad.js): the phone's gamepad as a real Xbox 360 controller, through
 // the ViGEmBus driver (ViGEmClient, MIT, in vigem\). Spawned only while Real gamepad is on.
-//   twindesk-pad status   prints {"bus":true|false}: whether ViGEmBus is there
-//   twindesk-pad feed ds4 the same as a PlayStation DualShock 4 (#266): A B X Y are Cross Circle
+//   beckscreen-pad status   prints {"bus":true|false}: whether ViGEmBus is there
+//   beckscreen-pad feed ds4 the same as a PlayStation DualShock 4 (#266): A B X Y are Cross Circle
 //                         Square Triangle, Back Share, Start Options
-//   twindesk-pad feed     plugs in the controller, then reads pad states from stdin (12 bytes each,
+//   beckscreen-pad feed     plugs in the controller, then reads pad states from stdin (12 bytes each,
 //                         little-endian: u16 buttons, i16 lx ly rx ry with y down, u8 lt rt; the
 //                         buttons A B X Y LB RB Back Start L3 R3 Up Down Left Right are bits 0..13)
 //                         until stdin closes, then unplugs it. Exit 2: no ViGEmBus; 3: not plugged in.
@@ -43,7 +43,7 @@ int main(int argc, char** argv) {
     vigem_free(client);
     return 0;
   }
-  if (strcmp(cmd, "feed") != 0) { fprintf(stderr, "usage: twindesk-pad status|feed\n"); return 1; }
+  if (strcmp(cmd, "feed") != 0) { fprintf(stderr, "usage: beckscreen-pad status|feed\n"); return 1; }
   if (!bus) { vigem_free(client); return 2; }
 
   const bool ds4 = argc > 2 && strcmp(argv[2], "ds4") == 0;

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Screen sharing: hidden capture window (getDisplayMedia + RTCPeerConnection, the offerer),
 // session numbering, rtc.* relay between the capture window and the Windows client, stats.
 // We capture only while a viewer is open on the other side (its `screen.policy
@@ -96,7 +96,7 @@ class Stream extends EventEmitter {
 
     ipcMain.on('capture:out', (e, msg) => {
       if (!this._fromCapture(e) || !this.active || msg.session !== this.active.session) return;
-      if (msg.t === P.T.RTC_OFFER && process.env.TWINDESK_DEBUG_STREAM) console.log(`[stream] offer #${msg.session} -> ${server.current ? server.current.name : 'nobody'}`);
+      if (msg.t === P.T.RTC_OFFER && process.env.BECKSCREEN_DEBUG_STREAM) console.log(`[stream] offer #${msg.session} -> ${server.current ? server.current.name : 'nobody'}`);
       if (msg.t === P.T.RTC_OFFER || msg.t === P.T.RTC_ICE) server.sendToClient(msg);
     });
     ipcMain.on('capture:stats', (e, s) => {

@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A phone on a USB cable: the whole session goes through it, no Wi-Fi needed, and pairing too.
-//   - adb sees a phone over USB (USB debugging allowed for this computer) with TwinDesk on it:
+//   - adb sees a phone over USB (USB debugging allowed for this computer) with BeckScreen on it:
 //     `adb reverse` makes the phone's 127.0.0.1:<port> this server, and 127.0.0.1:<TURN_PORT> the
 //     relay (shared/turn.js), or other ports where the phone's own connections hold those; a
 //     broadcast only adb's shell may send (WiredReceiver) tells the app to connect there. Its pinned certificate and token work as over Wi-Fi.
@@ -23,14 +23,14 @@ const { TurnThread } = require('../shared/turn.js');
 const P = require('../shared/protocol.js');
 const usbadb = require('../shared/usbadb.js');
 
-const APP_ID = 'com.twindesk.android';
+const APP_ID = 'com.beckscreen.android';
 const TURN_PORT = 47802;
 const POLL_MS = 2000;
-const RETRY_MS = 15000; // a phone without TwinDesk (or not answering yet) is looked at again after this
+const RETRY_MS = 15000; // a phone without BeckScreen (or not answering yet) is looked at again after this
 const TCPIP_PORT = 5555; // adb's TCP mode, where phone-bridge.js reaches the phone on a direct Wi-Fi link
 
-// TWINDESK_EMULATOR=1 (development): this computer's Android emulator counts as a phone on a cable.
-const EMU = process.env.TWINDESK_EMULATOR === '1';
+// BECKSCREEN_EMULATOR=1 (development): this computer's Android emulator counts as a phone on a cable.
+const EMU = process.env.BECKSCREEN_EMULATOR === '1';
 const isUsb = (serial) => !/[:]/.test(serial) && (EMU || !serial.startsWith('emulator-')) && !serial.includes('._adb-tls');
 const isLoopback = (a) => a === '127.0.0.1' || a === '::1';
 

@@ -64,11 +64,11 @@ jobs:
             f=windows-helper/bin/$a/tdfast.dll
             if [ ! -s "$f" ]; then echo "::error::$f is missing: tdfast didn't build for $a"; exit 1; fi
           done
-          ls -l windows/dist/TwinDesk-Store-*.msix
+          ls -l windows/dist/BeckScreen-Store-*.msix
 
       - name: Keep the packages with the run
         uses: actions/upload-artifact@v4
         with:
-          name: twindesk-store-msix
-          path: windows/dist/TwinDesk-Store-*.msix
+          name: beckscreen-store-msix
+          path: windows/dist/BeckScreen-Store-*.msix
           if-no-files-found: error

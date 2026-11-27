@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/movewin.js (Apps › Move windows): a grabbed window goes over (listed `moved`,
 // parked here), comes back where it was or under the pointer, and is forgotten when it closes; with
 // the switch off nothing moves. Run with: node shared/test/movewin.js

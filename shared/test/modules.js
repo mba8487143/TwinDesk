@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // General › Modules (shared/modules.js): settings, pages, scripts, the tray, restart and restore.
 // Run with: node shared/test/modules.js
 'use strict';
@@ -61,8 +61,8 @@ const sw = () => ({ checked: false, set() {} });
 const model = (off) => ({ off, connected: true, status: 'x', shared: sw(), keyboard: sw(), drive: { label: 'd', ...sw() }, popup: sw(), screen: [{ label: 's', ...sw() }],
   clipboard: sw(), sound: sw(), drag: sw(), shortcuts: { label: 'k', ...sw() }, found: [], byAddress() {}, lookAgain() {}, open() {}, quit() {} });
 const labels = (tpl) => tpl.map((i) => i.label).filter(Boolean);
-assert.deepStrictEqual(labels(tray.template(model([]))), ['x', 'Cursor Sharing', 'Mouse and Keyboard', 'Screen', 'Clipboard and Sound', 'Files', 'Connection', 'Open TwinDesk…', 'Quit TwinDesk']);
-assert.deepStrictEqual(labels(tray.template(model(['cursor', 'keyboard', 'share', 'receive', 'files', 'clipboard', 'audio']))), ['x', 'Connection', 'Open TwinDesk…', 'Quit TwinDesk']);
+assert.deepStrictEqual(labels(tray.template(model([]))), ['x', 'Cursor Sharing', 'Mouse and Keyboard', 'Screen', 'Clipboard and Sound', 'Files', 'Connection', 'Open BeckScreen…', 'Quit BeckScreen']);
+assert.deepStrictEqual(labels(tray.template(model(['cursor', 'keyboard', 'share', 'receive', 'files', 'clipboard', 'audio']))), ['x', 'Connection', 'Open BeckScreen…', 'Quit BeckScreen']);
 const mk = tray.template(model(['cursor'])).find((i) => i.label === 'Mouse and Keyboard');
 assert.deepStrictEqual(mk.submenu.map((i) => i.label), ['Share Keyboard']);
 const cs = tray.template(model(['audio'])).find((i) => i.label === 'Clipboard and Sound');

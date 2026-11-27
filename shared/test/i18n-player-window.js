@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Actual sandboxed standalone players with fake media events; no devices or native helpers.
 'use strict';
 if (!process.versions.electron) {
@@ -12,7 +12,7 @@ const os = require('os');
 const path = require('path');
 const I18n = require('../i18n');
 const ROOT = path.resolve(__dirname, '../..');
-app.setPath('userData', fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-player-i18n-')));
+app.setPath('userData', fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-player-i18n-')));
 app.commandLine.appendSwitch('disable-gpu');
 app.on('window-all-closed', () => {});
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -166,10 +166,10 @@ async function run(c, locale) {
       await read('document.querySelector("#again").click()'); await delay(20);
       assert.deepEqual(controls.at(-1), { t: 'again' }, 'translated retry retains command');
     }
-    if (process.env.TWINDESK_I18N_SCREENSHOTS) {
-      fs.mkdirSync(process.env.TWINDESK_I18N_SCREENSHOTS, { recursive: true });
+    if (process.env.BECKSCREEN_I18N_SCREENSHOTS) {
+      fs.mkdirSync(process.env.BECKSCREEN_I18N_SCREENSHOTS, { recursive: true });
       await delay(100);
-      fs.writeFileSync(path.join(process.env.TWINDESK_I18N_SCREENSHOTS, c.file.replace(/[\\/]/g, '-') + '-' + other + '.png'), (await win.webContents.capturePage()).toPNG());
+      fs.writeFileSync(path.join(process.env.BECKSCREEN_I18N_SCREENSHOTS, c.file.replace(/[\\/]/g, '-') + '-' + other + '.png'), (await win.webContents.capturePage()).toPNG());
     }
     assert.deepEqual(errors.filter((message) => !/offer failed/.test(message)), [], 'no player JavaScript errors');
   } catch (error) {

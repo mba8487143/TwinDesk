@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Boots the control window: sidebar + one page per registered tab, pairing banner, rendering.
 'use strict';
 
@@ -105,7 +105,7 @@
     id = UI.pick(ALIAS[id] || id); // the version for the device in session (shared/ui-kinds.js)
     const want = views.get(id);
     if (want && want.def.web && !UI.webDev) id = 'web';
-    else if (want && !want.def.web && !UI.WEB_KEEP.includes(want.def.id)) UI.webDev = null; // TwinDesk Web, AirPlay, General, About: both
+    else if (want && !want.def.web && !UI.WEB_KEEP.includes(want.def.id)) UI.webDev = null; // BeckScreen Web, AirPlay, General, About: both
     let v = views.get(id) || views.get(home(UI.state));
     if (UI.state && v.def.hidden && v.def.hidden(UI.state) && UI.tourPeek !== v.def.id) v = views.get(home(UI.state)) || v; // tourPeek: the tour shows it for now (shared/ui-tour.js)
     if (current === v) {
@@ -164,7 +164,7 @@
     $('peer-text').textContent = c ? `${c.name}${UI.via(s) !== 'Wi-Fi' ? ` · ${UI.via(s)}` : ''}${c.rttMs != null ? ` · ${c.rttMs} ms` : ''}`
       : s.pairing || (s.guest && s.guest.pairing) ? tr('Pairing…') : gs === 'connecting' || gs === 'reconnecting' ? tr('Connecting…') : tr('Not connected');
     if (UI.webDev && !UI.webDevOf(s)) UI.webDev = null; // forgotten meanwhile
-    // A web device's pages: the line under TwinDesk is that device (shared/ui-web.js).
+    // A web device's pages: the line under BeckScreen is that device (shared/ui-web.js).
     const wl = UI.webPeerLine && UI.webPeerLine(s);
     if (wl) { $('peer-text').textContent = wl.text; $('peer-dot').className = `dot ${wl.dot}`; }
     renderPhones(s);
@@ -174,7 +174,7 @@
       show(devId ? (current && current.def.web ? current.def.id : 'wd-overview') : 'web', true);
     });
     // Tabs that don't apply to the peer (a phone has no terminal or screen to share to it…). A web
-    // device picked: its own pages, then TwinDesk Web, AirPlay & SMB, General and About.
+    // device picked: its own pages, then BeckScreen Web, AirPlay & SMB, General and About.
     for (const v of views.values()) {
       const hide = UI.webDev ? !v.def.web && !UI.WEB_KEEP.includes(v.def.id)
         : !!v.def.web || (!!(v.def.hidden && v.def.hidden(s)) && UI.tourPeek !== v.def.id);
@@ -271,7 +271,7 @@
       $('pair-code').hidden = $('pair-code-label').hidden = true;
       $('pair-allow').hidden = true;
       $('pair-deny').textContent = tr('Cancel');
-      $('pair-hint').textContent = tr('TwinDesk on {name} asks to pair with this Mac. Press Pair there, then compare the codes.', { name: inv.name });
+      $('pair-hint').textContent = tr('BeckScreen on {name} asks to pair with this Mac. Press Pair there, then compare the codes.', { name: inv.name });
       return;
     }
     const code = (p || g).code;

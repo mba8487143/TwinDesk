@@ -1,4 +1,4 @@
-// TwinDesk Drive over a session (shared/drive-link.js): two engines, a real HTTPS server on
+// BeckScreen Drive over a session (shared/drive-link.js): two engines, a real HTTPS server on
 // 127.0.0.1 with a throwaway certificate, the session's messages handed across by hand.
 'use strict';
 
@@ -78,13 +78,13 @@ const wait = async (fn, ms = 8000) => {
 
   // Not the session's token, or no token: refused.
   const status = (headers) => new Promise((resolve) => {
-    const req = https.request({ host: '127.0.0.1', port, path: '/twindesk/drive/f?p=from-host.txt&h=' + 'a'.repeat(64), rejectUnauthorized: false, headers }, (res) => { res.resume(); resolve(res.statusCode); });
+    const req = https.request({ host: '127.0.0.1', port, path: '/beckscreen/drive/f?p=from-host.txt&h=' + 'a'.repeat(64), rejectUnauthorized: false, headers }, (res) => { res.resume(); resolve(res.statusCode); });
     req.on('error', () => resolve(0));
     req.end();
   });
   assert.strictEqual(await status({}), 403);
-  assert.strictEqual(await status({ 'x-twindesk-drive': 'f'.repeat(32) }), 403);
-  assert.strictEqual(await status({ 'x-twindesk-drive': token }), 404); // the right token, not a version it has
+  assert.strictEqual(await status({ 'x-beckscreen-drive': 'f'.repeat(32) }), 403);
+  assert.strictEqual(await status({ 'x-beckscreen-drive': token }), 404); // the right token, not a version it has
 
   // A host whose certificate isn't the paired one gets nothing (the guest never sends its token).
   guestFp = 'ab'.repeat(32);

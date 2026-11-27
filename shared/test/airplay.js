@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/airplay: a sender's side against the receiver on loopback — /info, pair-setup and
 // pair-verify (both signatures checked), fp-setup, both SETUPs, then an encrypted mirror stream
 // whose codec record and frames come out decrypted. And the mDNS answers for _airplay._tcp.
@@ -188,7 +188,7 @@ function client(port) {
 
   // mDNS: a PTR question for _airplay._tcp gets PTR + SRV + TXT + A
   const { Advertiser } = require('../airplay/advertise.js');
-  const adv = new Advertiser({ name: 'Test PC', host: 'twindesk-ap-test', port: 7000, airplayTxt: { model: 'AppleTV3,2' }, raopTxt: { am: 'AppleTV3,2' }, raopName: 'AABBCCDDEEFF@Test PC' });
+  const adv = new Advertiser({ name: 'Test PC', host: 'beckscreen-ap-test', port: 7000, airplayTxt: { model: 'AppleTV3,2' }, raopTxt: { am: 'AppleTV3,2' }, raopName: 'AABBCCDDEEFF@Test PC' });
   const sent = [];
   adv.sock = { send: (b) => sent.push(b), setMulticastInterface() {} };
   const q = Buffer.concat([Buffer.from([0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]), Buffer.from('\x08_airplay\x04_tcp\x05local\x00', 'latin1'), Buffer.from([0, 12, 0, 1])]);

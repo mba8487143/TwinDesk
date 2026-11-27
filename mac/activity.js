@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume here (shared/rezume.js): what is in use in the app in front. One JavaScript for
 // Automation run (osascript) a look: the front app from NSWorkspace (nothing to allow); a browser's
 // tab from the browser itself (Safari, Chrome, Edge, Brave, Vivaldi, Opera, Arc: macOS asks once per
-// browser, "TwinDesk wants to control …"); any other app's document from its window's AXDocument
-// through System Events (Accessibility, which TwinDesk has for the mouse and keyboard, and System
+// browser, "BeckScreen wants to control …"); any other app's document from its window's AXDocument
+// through System Events (Accessibility, which BeckScreen has for the mouse and keyboard, and System
 // Events' Automation, asked once). Firefox has no scripting: its window's title, then its own
 // session file (shared/browsertabs.js). Anything else is at least the app itself (kind 'app'), whose
 // window ReZume may send to another computer. Nothing runs before ReZume is on. A browser tab
@@ -18,7 +18,7 @@ const tabs = require('../shared/browsertabs.js');
 const docfind = require('../shared/docfind.js');
 
 const CHROMIUMS = ['com.google.Chrome', 'com.google.Chrome.beta', 'com.microsoft.edgemac', 'com.brave.Browser', 'com.vivaldi.Vivaldi', 'com.operasoftware.Opera', 'company.thebrowser.Browser', 'org.chromium.Chromium'];
-const SKIP = /^(com\.apple\.(finder|dock|loginwindow|systemuiserver|controlcenter|notificationcenterui|Spotlight|systempreferences)|org\.macshare\.|com\.twindesk\.|com\.github\.Electron)/;
+const SKIP = /^(com\.apple\.(finder|dock|loginwindow|systemuiserver|controlcenter|notificationcenterui|Spotlight|systempreferences)|org\.macshare\.|com\.beckscreen\.|com\.github\.Electron)/;
 
 const SCRIPT = `
 ObjC.import('AppKit');
@@ -122,13 +122,13 @@ function create({ cfg }) {
       const app = r.id;
       const appName = r.name;
       if (r.browser || /firefox|librewolf|zen/i.test(app)) {
-        if (refused(r.err)) return { why: 'Let TwinDesk control ' + appName + ' to offer its tabs: System Settings › Privacy & Security › Automation › TwinDesk' };
+        if (refused(r.err)) return { why: 'Let BeckScreen control ' + appName + ' to offer its tabs: System Settings › Privacy & Security › Automation › BeckScreen' };
         const url = r.url || (tabs.tabOf(app, r.title || '') || {}).url;
         const local = docfind.fileUrlPath(url, 'darwin');
         if (local) return require('fs').existsSync(local) ? { kind: 'doc', path: local, title: path.basename(local), app, appName } : null; // a PDF in the browser
         return url ? { kind: 'web', url, title: tabs.splitTitle(r.title || '').page || r.title || url, app, appName } : null; // a browser: its link only
       }
-      if (refused(r.serr)) return { why: 'Let TwinDesk control System Events to offer documents: System Settings › Privacy & Security › Automation › TwinDesk' };
+      if (refused(r.serr)) return { why: 'Let BeckScreen control System Events to offer documents: System Settings › Privacy & Security › Automation › BeckScreen' };
       if (typeof r.doc === 'string' && r.doc.startsWith('file://')) {
         let p = '';
         try { p = decodeURIComponent(new URL(r.doc).pathname); } catch (_) { p = ''; }

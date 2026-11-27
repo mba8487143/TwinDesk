@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Multi-device (Mesh mode) in the one-to-one app: the picture of a mesh on its tab, and the popup
 // before it's turned on, which says to keep it off with only two devices (docs/multi-device.md).
 //   MeshIntro.art()                 -> an element: devices, each one linked to every other
@@ -53,7 +53,7 @@
     body.append(
       title,
       el('p', '', t("If you connect only two devices, keep it off.")),
-      el('div', 'hint', t("TwinDesk restarts when you turn it on or off.")),
+      el('div', 'hint', t("BeckScreen restarts when you turn it on or off.")),
     );
     const cancel = el('button', 'btn', t("Cancel"));
     const ok = el('button', 'btn primary', t("Turn on"));

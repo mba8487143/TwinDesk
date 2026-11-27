@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Settings › General › Advanced › Engines in use, while connected: which of the fast paths and their
 // fallbacks this session uses right now, and why a fallback (state.engines, shared/ui-engines.js).
 //   link:   'ip' (Wi-Fi or Ethernet: lan) | 'direct' (a Wi-Fi Direct group or an access point made

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // The phone's end of the session, shaped as the Mac's phone code (mac/phone.js, phone-bridge.js,
 // phoneview.js) uses it: 'client' / 'closed' (ctx) for Android clients, 't:<type>' (msg, ctx) for
 // what a phone sends, sendToClient(), inject(), keySwap() and `current` (the phone's server ctx).

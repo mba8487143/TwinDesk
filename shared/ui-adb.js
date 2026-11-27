@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The connected phone's wireless debugging (Mac, PC and Linux), on the Connection page: its state,
-// the steps to turn it on, pairing with the phone's code (typed here or in TwinDesk's notification
+// the steps to turn it on, pairing with the phone's code (typed here or in BeckScreen's notification
 // there) or its QR code, and the full app over the standard one. Was on the Phone page.
 // UI.adbCard() → {el, update(state)}; the card hides itself without a connected phone.
 'use strict';
@@ -38,14 +38,14 @@ UI.adbCard = () => {
     t('Open Settings › Developer options and turn on USB debugging.'),
     t('Turn on Wireless debugging on the same page. The phone needs a Wi-Fi network.'),
     t('Tap Pair device with pairing code and enter the code below, or tap Pair device with QR code and scan the QR code here.'),
-    t('After the first pairing, TwinDesk turns wireless debugging on by itself.'),
+    t('After the first pairing, BeckScreen turns wireless debugging on by itself.'),
   ].map((t) => el('li', { text: t })));
 
   const code = el('input', { type: 'text', placeholder: '123456', maxLength: 7, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': t('Pairing code') } });
   const where = el('input', { type: 'text', placeholder: t('Address:port (optional)'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': t('Pairing address') } });
   const pairBtn = UI.button(t('Pair'), () => api.phonePair({ code: code.value.replace(/\D/g, ''), where: where.value }), 'small primary'); // "123 456", "123-456" too
   code.onkeydown = where.onkeydown = (e) => { if (e.key === 'Enter') pairBtn.click(); };
-  const pairRow = UI.row(t('Pairing code'), t('From the phone’s Pair device with pairing code, or type it in TwinDesk’s notification there'), [code, where, pairBtn]);
+  const pairRow = UI.row(t('Pairing code'), t('From the phone’s Pair device with pairing code, or type it in BeckScreen’s notification there'), [code, where, pairBtn]);
 
   // Android's own Pair device with QR code (shared/adbqr.js): only where this computer can do it.
   const qr = UI.adbQr ? UI.adbQr() : null;
@@ -78,7 +78,7 @@ UI.adbCard = () => {
     howBtn.textContent = howOpen ? t('Hide steps') : t('Show steps');
     how.hidden = ready || !howOpen;
     pairRow.hidden = !pairable;
-    steps.set(br.state === 'needsPair' ? t('TwinDesk pairs with the phone’s wireless debugging once. After that, mirroring, phone apps and ADB control work without this step.') : '');
+    steps.set(br.state === 'needsPair' ? t('BeckScreen pairs with the phone’s wireless debugging once. After that, mirroring, phone apps and ADB control work without this step.') : '');
     if (qr) qr.update(s, pairable);
     if (UI.adbBle && UI.adbBle(s, card, row, pill)) {
       steps.set('');
@@ -93,7 +93,7 @@ UI.adbCard = () => {
     fullBtn.hidden = full;
     fullBtn.disabled = !ready || !br.fullApk || (inst && inst.state === 'installing');
     fullRow.setHint(inst && inst.state !== 'failed' && inst.message ? UI.adbMessage(inst.message, c.name)
-      : !br.fullApk ? t('This build of TwinDesk doesn’t include the Android app.')
+      : !br.fullApk ? t('This build of BeckScreen doesn’t include the Android app.')
         : (() => {
           let message = t('The downloaded app can’t read notifications. Install the full app over it; settings and pairing stay.');
           if (!ready) message = t('{message} Needs wireless debugging.', { message });
@@ -104,7 +104,7 @@ UI.adbCard = () => {
 };
 
 // Internet over USB (#277, shared/tether.js): the phone on the cable uses this computer's internet.
-// Shown only for a phone that can (an older TwinDesk there never says so). On the Connection page.
+// Shown only for a phone that can (an older BeckScreen there never says so). On the Connection page.
 // UI.tetherCard() → {el, update(state)}.
 UI.tetherCard = () => {
   const { api } = UI;
@@ -132,7 +132,7 @@ UI.tetherCard = () => {
     row.setHint(!v.on ? t('The phone uses this computer’s internet through the USB cable, as a VPN there. Needs USB debugging. It comes back by itself when the phone is plugged in again.')
       : v.state === 'on' ? t('{down} down, {up} up through this computer', { down: mb(v.down), up: mb(v.up) })
         : v.state === 'cable' ? t('Plug the phone into this computer with USB debugging on.')
-          : v.state === 'ask' ? t('Tap Allow in TwinDesk’s notification on the phone, then confirm Android’s VPN request.')
+          : v.state === 'ask' ? t('Tap Allow in BeckScreen’s notification on the phone, then confirm Android’s VPN request.')
             : v.state === 'error' ? t(v.why || 'It stopped.')
               : t('Starting on the phone…'));
   }

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // #123: the HID keyboard's reports, and scrcpy's UHID messages byte for byte.
 'use strict';
 const assert = require('assert');
@@ -7,7 +7,7 @@ const { UhidKeyboard, uhidKey, USAGE, DESCRIPTOR } = require('../uhidkbd.js');
 const sent = [];
 const ctl = { uhidCreate: (...a) => sent.push(['create', ...a]), uhidInput: (id, r) => sent.push(['input', id, r.toString('hex')]) };
 assert.strictEqual(uhidKey(ctl, true, 'ShiftLeft', true), true);
-assert.deepStrictEqual(sent[0].slice(0, 5), ['create', 1, 0, 0, 'TwinDesk keyboard']);
+assert.deepStrictEqual(sent[0].slice(0, 5), ['create', 1, 0, 0, 'BeckScreen keyboard']);
 assert.strictEqual(sent[0][5], DESCRIPTOR);
 assert.deepStrictEqual(sent[1], ['input', 1, '0200000000000000']);
 uhidKey(ctl, true, 'KeyA', true);

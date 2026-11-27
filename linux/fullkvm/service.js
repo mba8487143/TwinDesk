@@ -1,12 +1,12 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Full KVM on Linux (docs/full-kvm.md): the system service, as root, from systemd
-// (twindesk-fullkvm.service, written by install.sh). It runs the helper's uinput backend
+// (beckscreen-fullkvm.service, written by install.sh). It runs the helper's uinput backend
 // (linux-helper, MACSHARE_HELPER_BACKEND=uinput: evdev capture and uinput injection, below every
 // display server), so the mesh's mouse and keyboard work on the lock screen, in polkit dialogs and,
-// System-wide, at the login screen, and hands it to one client over /run/twindesk/kvm.sock:
-//   - someone signed in on seat0: their TwinDesk (the socket is theirs, mode 0600);
+// System-wide, at the login screen, and hands it to one client over /run/beckscreen/kvm.sock:
+//   - someone signed in on seat0: their BeckScreen (the socket is theirs, mode 0600);
 //   - the login screen, System-wide: the machine node (headless.js), started here as the unprivileged
-//     `twindesk` account, stopped when someone signs in (their app takes over).
+//     `beckscreen` account, stopped when someone signs in (their app takes over).
 // The socket carries the helper's own JSON lines, for the mouse-and-keyboard commands only: anything
 // else is refused, so this root process never reads a file or runs anything for its client, and it
 // has no network of its own (the native input lane stays off: the client's Node lane injects here).
@@ -19,11 +19,11 @@ const net = require('net');
 const path = require('path');
 const { spawn, execFile } = require('child_process');
 
-const CONF = process.env.TWINDESK_FULLKVM_CONF || '/etc/twindesk/fullkvm.json';
-const RUN = process.env.TWINDESK_FULLKVM_RUN || '/run/twindesk';
+const CONF = process.env.BECKSCREEN_FULLKVM_CONF || '/etc/beckscreen/fullkvm.json';
+const RUN = process.env.BECKSCREEN_FULLKVM_RUN || '/run/beckscreen';
 const SOCK = path.join(RUN, 'kvm.sock');
-const MACHINE = '/var/lib/twindesk'; // the machine node's folder (System-wide)
-const ACCOUNT = 'twindesk';
+const MACHINE = '/var/lib/beckscreen'; // the machine node's folder (System-wide)
+const ACCOUNT = 'beckscreen';
 const ROOT = path.join(__dirname, '..', '..'); // the app: linux/, shared/, linux-helper/
 const BIN = path.join(ROOT, 'linux-helper', 'bin', 'macshare-linuxhelper-multi');
 const BIN_ONE = path.join(ROOT, 'linux-helper', 'bin', 'macshare-linuxhelper');
@@ -184,7 +184,7 @@ class Service {
     log('client dropped');
   }
 
-  // The machine node (System-wide, the login screen): the mesh without anyone's app, as `twindesk`.
+  // The machine node (System-wide, the login screen): the mesh without anyone's app, as `beckscreen`.
   _startNode() {
     if (this.node) return;
     const a = accountIds();
@@ -193,7 +193,7 @@ class Service {
       log('System-wide: no machine node (', !a ? 'no account' : !fs.existsSync(script) ? 'no headless.js' : 'nothing copied to ' + MACHINE, ')');
       return;
     }
-    const env = { PATH: '/usr/sbin:/usr/bin:/sbin:/bin', LANG: 'C.UTF-8', HOME: MACHINE, ELECTRON_RUN_AS_NODE: '1', TWINDESK_MACHINE_DIR: MACHINE, TWINDESK_KVM_SOCK: SOCK };
+    const env = { PATH: '/usr/sbin:/usr/bin:/sbin:/bin', LANG: 'C.UTF-8', HOME: MACHINE, ELECTRON_RUN_AS_NODE: '1', BECKSCREEN_MACHINE_DIR: MACHINE, BECKSCREEN_KVM_SOCK: SOCK };
     const node = spawn(process.execPath, [script], { uid: a.uid, gid: a.gid, cwd: MACHINE, env, stdio: ['ignore', 'pipe', 'pipe'] });
     this.node = node;
     log('machine node started', node.pid);

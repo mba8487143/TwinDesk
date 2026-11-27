@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The virtual camera on Windows 11 (shared/vcam.js's driver): "TwinDesk Camera", a camera every
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The virtual camera on Windows 11 (shared/vcam.js's driver): "BeckScreen Camera", a camera every
 // app can pick (Windows' MFCreateVirtualCamera). Its media source, windows-helper/bin/
-// twindesk-vcam-<arch>.dll, is registered once for the whole PC (one UAC prompt,
-// scripts/vcam-install.ps1); twindesk-vcam.exe then adds the camera for this user, and feeds it the
-// frames TwinDesk sends (NV12, 1280×720) through shared memory. Windows 10 has no virtual cameras.
+// beckscreen-vcam-<arch>.dll, is registered once for the whole PC (one UAC prompt,
+// scripts/vcam-install.ps1); beckscreen-vcam.exe then adds the camera for this user, and feeds it the
+// frames BeckScreen sends (NV12, 1280×720) through shared memory. Windows 10 has no virtual cameras.
 const { app } = require('electron');
 const { execFile, spawn } = require('child_process');
 const crypto = require('crypto');
@@ -13,13 +13,13 @@ const path = require('path');
 const { scriptElevated } = require('./ps');
 
 const BIN = path.join(__dirname, '..', 'windows-helper', 'bin');
-const EXE = path.join(BIN, 'twindesk-vcam.exe');
+const EXE = path.join(BIN, 'beckscreen-vcam.exe');
 // Frame Server runs Windows' own architecture, whichever this app is.
 const ARCH = /arm64/i.test(process.env.PROCESSOR_ARCHITEW6432 || process.env.PROCESSOR_ARCHITECTURE || '') ? 'arm64' : 'x64';
-const DLL = path.join(BIN, `twindesk-vcam-${ARCH}.dll`);
+const DLL = path.join(BIN, `beckscreen-vcam-${ARCH}.dll`);
 const CLSID = '{36D4122A-6D38-4C6A-B622-E9DD756F6C5D}';
 const REG = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'reg.exe');
-const DIR = path.join(process.env.ProgramData || 'C:\\ProgramData', 'TwinDesk', 'vcam');
+const DIR = path.join(process.env.ProgramData || 'C:\\ProgramData', 'BeckScreen', 'vcam');
 
 function run(file, args, timeout = 20000) {
   return new Promise((resolve) => {
@@ -38,7 +38,7 @@ async function exe(cmd) {
 // The name this build's DLL is registered under (its own hash: an older copy may still be loaded).
 function dllName() {
   const hash = crypto.createHash('sha256').update(fs.readFileSync(DLL)).digest('hex').slice(0, 12);
-  return `twindesk-vcam-${ARCH}-${hash}.dll`;
+  return `beckscreen-vcam-${ARCH}-${hash}.dll`;
 }
 
 // Is this build's DLL the registered one?
@@ -50,11 +50,11 @@ async function registered() {
 }
 
 const driver = {
-  name: 'TwinDesk Camera',
+  name: 'BeckScreen Camera',
 
   async check() {
     if (Number((os.release().split('.')[2]) || 0) < 22000) return { supported: false, message: 'Needs Windows 11: Windows 10 has no virtual cameras' };
-    if (!fs.existsSync(EXE) || !fs.existsSync(DLL)) return { supported: false, message: 'Not in this build of TwinDesk' };
+    if (!fs.existsSync(EXE) || !fs.existsSync(DLL)) return { supported: false, message: 'Not in this build of BeckScreen' };
     const [reg, st] = await Promise.all([registered(), exe('status')]);
     return { supported: true, installed: reg && st.camera === true };
   },
@@ -85,7 +85,7 @@ const driver = {
     if (!r.ok) throw new Error(r.error || 'unknown');
   },
 
-  // The frames' way in: twindesk-vcam.exe feed, each frame on its stdin.
+  // The frames' way in: beckscreen-vcam.exe feed, each frame on its stdin.
   feed(onExit) {
     const p = spawn(EXE, ['feed'], { windowsHide: true, stdio: ['pipe', 'ignore', 'ignore'] });
     p.on('exit', onExit);

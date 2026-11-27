@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // After UxPlay (https://github.com/FDH2/UxPlay, GPL-3.0; its DACP remote, uxplay.cpp and
 // lib/raop_rtp.c remote_control_id) and shairport-sync: all credit for the protocol is theirs.
 // Play/Pause, Next and Previous for music an app plays here: the sender names its remote control in

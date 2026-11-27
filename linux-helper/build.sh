@@ -1,5 +1,5 @@
 #!/bin/sh
-# TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+# BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 # Builds bin/macshare-linuxhelper. Needs gcc and the X11 dev packages, and GLib for Bluetooth:
 #   sudo apt install build-essential libx11-dev libxi-dev libxtst-dev libxrandr-dev libxfixes-dev libglib2.0-dev
 # Without GLib it builds anyway, without Bluetooth (ble.c says so to every ble* command).
@@ -15,7 +15,7 @@ fi
 # The input lane (native/tdfast, docs/protocol.md), when cargo is there: libtdfast.a, and the helpers
 # built with -DTDFAST. Without cargo they build as before and Node keeps its own lane.
 TDFAST=""
-if [ -z "$TWINDESK_NO_TDFAST" ] && command -v cargo >/dev/null 2>&1; then
+if [ -z "$BECKSCREEN_NO_TDFAST" ] && command -v cargo >/dev/null 2>&1; then
   if cargo build --release --manifest-path ../native/tdfast/Cargo.toml --lib; then
     mkdir -p lib
     cp ../native/tdfast/target/release/libtdfast.a lib/libtdfast.a
@@ -33,9 +33,9 @@ ${CC:-gcc} -O2 -Wall -Wextra -std=gnu11 src/*.c -o bin/macshare-linuxhelper -lX1
 # shellcheck disable=SC2086
 ${CC:-gcc} -O2 -Wall -Wextra -std=gnu11 -DMULTI src/*.c -o bin/macshare-linuxhelper-multi -lX11 -lXi -lXtst -lXext -lXrandr -lXfixes -lm -pthread $BLE $TDFAST
 # Hosting Wi-Fi Direct beside the adapter's own network (linux/wifi.js; installed as root when it's first needed).
-${CC:-gcc} -O2 -Wall -Wextra -std=gnu11 wifiap/wifiap.c -o bin/twindesk-wifiap
+${CC:-gcc} -O2 -Wall -Wextra -std=gnu11 wifiap/wifiap.c -o bin/beckscreen-wifiap
 # Camera › Virtual camera's writer (linux/vcam.js): frames to the v4l2loopback device.
-${CC:-gcc} -O2 -Wall -Wextra -std=gnu11 vcam/vcam.c -o bin/twindesk-vcam
+${CC:-gcc} -O2 -Wall -Wextra -std=gnu11 vcam/vcam.c -o bin/beckscreen-vcam
 # Remote › Real gamepad's writer (linux/gamepad.js): a uinput gamepad.
-${CC:-gcc} -O2 -Wall -Wextra -std=gnu11 pad/pad.c -o bin/twindesk-pad
-echo "built bin/macshare-linuxhelper bin/macshare-linuxhelper-multi bin/twindesk-wifiap bin/twindesk-vcam bin/twindesk-pad"
+${CC:-gcc} -O2 -Wall -Wextra -std=gnu11 pad/pad.c -o bin/beckscreen-pad
+echo "built bin/macshare-linuxhelper bin/macshare-linuxhelper-multi bin/beckscreen-wifiap bin/beckscreen-vcam bin/beckscreen-pad"

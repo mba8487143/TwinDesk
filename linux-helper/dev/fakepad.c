@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Dev only (pad-test.js): a fake multi-touch touchpad through /dev/uinput, for the helper's touchpad
 // gestures (wl.c pad_frame, #222). Reads frames on stdin, one per line:
 //   f <fingers> <x0> <y0> <x1> <y1>    fingers 0 = all lifted; pad units, 40 per mm (100 × 62 mm)

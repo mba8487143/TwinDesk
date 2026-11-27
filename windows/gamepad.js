@@ -1,8 +1,8 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Remote › Real gamepad on Windows (shared/phone-remote.js's pad driver): the phone's gamepad as an
 // Xbox 360 controller every game sees, through the ViGEmBus driver. ViGEmBus is installed the first
 // time it's turned on (one UAC prompt, scripts/vigem-install.ps1: its signed installer, checked by
-// sha256); windows-helper/bin/twindesk-pad.exe plugs the controller in and feeds it the pad states
+// sha256); windows-helper/bin/beckscreen-pad.exe plugs the controller in and feeds it the pad states
 // on its stdin. Loaded only when Real gamepad is turned on.
 const { app } = require('electron');
 const { execFile, spawn } = require('child_process');
@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const { scriptElevated } = require('./ps');
 
-const EXE = path.join(__dirname, '..', 'windows-helper', 'bin', 'twindesk-pad.exe');
+const EXE = path.join(__dirname, '..', 'windows-helper', 'bin', 'beckscreen-pad.exe');
 // ViGEmBus 1.22.0 (https://github.com/nefarius/ViGEmBus, BSD-3-Clause), signed by Nefarius Software Solutions e.U.
 const BUS = {
   url: 'https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe',
@@ -30,7 +30,7 @@ const driver = {
   kinds: ['xbox', 'ds4'], // or a PlayStation DualShock 4 (#266)
 
   async check() {
-    if (!fs.existsSync(EXE)) return { supported: false, message: 'Not in this build of TwinDesk' };
+    if (!fs.existsSync(EXE)) return { supported: false, message: 'Not in this build of BeckScreen' };
     return { supported: true, installed: (await status()).bus === true };
   },
 

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Caps Lock follows the pointer (#131): the computer handing its input over (taking the other one, or
 // sending it home) says whether its Caps Lock is on (`kvm.caps`), and the one getting it turns its own
 // that way, so the light and the letters match on both.

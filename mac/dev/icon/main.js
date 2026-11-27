@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Renders icon.html (the sidebar's app mark) to a 1024 px PNG: electron dev/icon/main.js <out.png>
 const { app, BrowserWindow } = require('electron');
 const fs = require('fs');

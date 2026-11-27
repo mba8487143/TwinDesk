@@ -1,4 +1,4 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
  * tdfast: the input lane in the helpers (docs/protocol.md), the wire of shared/inputlane.js.
  * Lane 0 (the calls without an id) is the one-to-one app's; the multi-device apps make one per device
  * with td_lane_* (id > 0). td_move / td_fence use the lane that drives. The callback runs on the

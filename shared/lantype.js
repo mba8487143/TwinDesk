@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Whether a session on the local network goes through this computer's Wi-Fi or a cable (#140):
 // the interface on the other device's subnet, and what kind it is. Overview and the sidebar say
 // "Ethernet" for a cable (UI.via, state.net.lan), "Wi-Fi" otherwise, as before.
@@ -86,7 +86,7 @@ function lanType(address) {
   return kind;
 }
 
-// Whether an interface is a USB-C link straight to the other device (TwinDesk Web, #web): a phone or
+// Whether an interface is a USB-C link straight to the other device (BeckScreen Web, #web): a phone or
 // tablet sharing its connection through the cable (iPhone USB, Android USB tethering over RNDIS/NCM)
 // or a Thunderbolt/USB4 bridge. A USB Ethernet adapter is not one: that's a cable to a network.
 //   Mac:     the hardware port (iPhone USB, iPad USB, the phone's own name for Android, Thunderbolt Bridge).

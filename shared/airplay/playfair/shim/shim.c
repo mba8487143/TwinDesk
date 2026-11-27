@@ -1,4 +1,4 @@
-/* TwinDesk — GPL-3.0. The few C library pieces playfair needs, and its door for JavaScript (fairplay.js). */
+/* BeckScreen — GPL-3.0. The few C library pieces playfair needs, and its door for JavaScript (fairplay.js). */
 #include <stdint.h>
 #include "playfair.h"
 typedef __SIZE_TYPE__ size_t;

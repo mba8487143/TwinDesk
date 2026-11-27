@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The sealed conversation, end to end, with the iPhone's own code (ios/TwinDesk/Core/Signer.swift)
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The sealed conversation, end to end, with the iPhone's own code (ios/BeckScreen/Core/Signer.swift)
 // against the helper: test/seal.sh builds and runs this. No Apple ID and no network: the device
 // asked for doesn't exist, so the helper opens the request, hands the state back sealed and stops.
 import Foundation

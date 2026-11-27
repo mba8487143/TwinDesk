@@ -1,5 +1,5 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
-/* TwinDesk Web, drawn like the TwinDesk phone app (android/…/Ui.kt, "Modern"): the branding on a faintly
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
+/* BeckScreen Web, drawn like the BeckScreen phone app (android/…/Ui.kt, "Modern"): the branding on a faintly
    tinted background, the page in a big rounded sheet, soft cards, pill buttons. Two layouts by width: a
    floating tab bar (narrow) or a sidebar with the page centred beside it (html.wide). Dark: html.dark
    (General › Theme; System follows the device), in neutral greys. */
@@ -43,8 +43,8 @@ body {
 [hidden] { display: none !important; }
 /* The language picker's flags where the system has none (Windows, Linux): only the regional-indicator
    letters use this font. Twemoji art, CC-BY 4.0. */
-@font-face { font-family: "TwinDesk Flags"; src: url("/lang/flags.woff2") format("woff2"); unicode-range: U+1F1E6-1F1FF; }
-html.flagfont body { font-family: "TwinDesk Flags", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif; }
+@font-face { font-family: "BeckScreen Flags"; src: url("/lang/flags.woff2") format("woff2"); unicode-range: U+1F1E6-1F1FF; }
+html.flagfont body { font-family: "BeckScreen Flags", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif; }
 button, input, textarea, select { font: inherit; color: inherit; }
 a { color: var(--accent); text-decoration: none; }
 b { font-weight: 600; }
@@ -206,7 +206,7 @@ html.dark .hero { background: color-mix(in srgb, var(--card) 96%, var(--accent))
 .qtile { appearance: none; border: var(--border); background: var(--card); border-radius: 20px; padding: 14px 4px 10px; display: grid; justify-items: center; gap: 8px; font-size: 11.5px; font-weight: 500; color: var(--text); box-shadow: var(--shadow); cursor: pointer; position: relative; }
 .qtile .dot { position: absolute; top: 10px; right: 10px; background: var(--good); }
 
-/* ---- not paired: what TwinDesk is ---- */
+/* ---- not paired: what BeckScreen is ---- */
 .promo { text-align: center; padding: 26px 20px 22px; }
 .promo img { width: 88px; height: 88px; filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--accent) 35%, transparent)); }
 .promo h1 { font-size: 30px; margin: 14px 0 6px; letter-spacing: -0.02em; }
@@ -225,7 +225,7 @@ html.dark .hero { background: color-mix(in srgb, var(--card) 96%, var(--accent))
 .code-boxes span.cur { box-shadow: 0 0 0 2px var(--accent); }
 .code-boxes input { position: absolute; inset: 0; opacity: 0; font-size: 16px; width: 100%; caret-color: transparent; }
 .pair-box { padding: 18px 16px 16px; display: grid; gap: 14px; }
-/* the same on a wide screen: what TwinDesk is beside connecting */
+/* the same on a wide screen: what BeckScreen is beside connecting */
 html.solo #root { overflow-y: auto; }
 html.solo .sheet { border-radius: 0; margin: 0; background: transparent; overflow: visible; flex: none; }
 html.solo .identity { max-width: 1120px; width: 100%; margin: 0 auto; padding-top: calc(var(--top) + 22px); }
@@ -346,7 +346,7 @@ html.wide .toast { bottom: 28px; }
 @media (min-width: 560px) { .tiles { grid-template-columns: repeat(6, 1fr); } }
 
 
-/* ---- Overview: the computer, as TwinDesk's own Overview draws a device ---- */
+/* ---- Overview: the computer, as BeckScreen's own Overview draws a device ---- */
 .dv-hero { display: flex; align-items: center; gap: 24px; padding: 22px 24px; border-radius: 28px; background: color-mix(in srgb, var(--card) 95%, var(--accent)); box-shadow: var(--shadow); margin-bottom: 18px; }
 html.dark .dv-hero { background: color-mix(in srgb, var(--card) 96%, var(--accent)); }
 .dv-pic { flex: none; display: grid; justify-items: center; gap: 0; }
@@ -448,7 +448,7 @@ html.presenting .page { padding-bottom: 90px; }
 .install-card .ic-btns { display: flex; align-items: center; gap: 12px; flex: none; }
 @media (max-width: 560px) { .install-card { flex-wrap: wrap; } .install-card .ic-btns { width: 100%; justify-content: flex-end; } }
 
-/* The TwinDesk Web computers on this network: which one this page is. */
+/* The BeckScreen Web computers on this network: which one this page is. */
 .peers { padding: 12px calc(16px + var(--right)) 4px calc(16px + var(--left)); }
 .peers[hidden] { display: none; }
 .peers-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 4px 8px; }

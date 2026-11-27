@@ -1,4 +1,4 @@
-// TwinDesk Drive's engine (shared/drive.js): devices in temp folders, synced by hand.
+// BeckScreen Drive's engine (shared/drive.js): devices in temp folders, synced by hand.
 'use strict';
 
 const assert = require('assert');
@@ -39,7 +39,7 @@ const list = (d) => {
   const out = [];
   const walk = (dir, rel) => {
     for (const n of fs.readdirSync(dir).sort()) {
-      if (n === '.twindesk') continue;
+      if (n === '.beckscreen') continue;
       const a = path.join(dir, n), r = rel ? `${rel}/${n}` : n;
       if (fs.statSync(a).isDirectory()) walk(a, r);
       else out.push(r);
@@ -80,7 +80,7 @@ async function sync(...ds) {
   assert.strictEqual(cmp({ a: 1 }, { a: 1, b: 1 }), 'lt');
   assert.strictEqual(cmp({ a: 2 }, { a: 1, b: 1 }), 'cc');
   assert.strictEqual(cmp({}, {}), 'eq');
-  for (const bad of ['../x', '/etc/passwd', 'a/../../b', 'a\\b', '', 'a//b', '.twindesk/x', 'x/./y']) assert.strictEqual(cleanRel(bad), null, bad);
+  for (const bad of ['../x', '/etc/passwd', 'a/../../b', 'a\\b', '', 'a//b', '.beckscreen/x', 'x/./y']) assert.strictEqual(cleanRel(bad), null, bad);
   assert.strictEqual(cleanRel('docs/Résumé.txt'.normalize('NFD')), 'docs/Résumé.txt'.normalize('NFC'));
   assert.ok(!holdable('a:b.txt', 'win32') && !holdable('con.txt', 'win32') && !holdable('x.', 'win32') && holdable('a:b.txt', 'darwin'));
   assert.ok(/^r \(conflict from Mac \d{4}-\d\d-\d\d \d{4}\)\.txt$/.test(conflictName('r.txt', 'Mac', Date.now())));

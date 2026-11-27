@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Connection page (was Overview): this PC's address and Connect by address, pairing a phone with a
 // QR code, the computers and phones found nearby, the link itself (connect, take over, Wi-Fi
 // Direct, a phone's hotspot), the phone's wireless debugging and what is paired. The start page
@@ -100,7 +100,7 @@ UI.tab({
     const qrPair = UI.qrPairCard ? UI.qrPairCard() : null;
 
     const pairedList = el('div');
-    const webCard = UI.webConnCard ? UI.webConnCard() : null; // TwinDesk Web's paired devices (shared/ui-web.js)
+    const webCard = UI.webConnCard ? UI.webConnCard() : null; // BeckScreen Web's paired devices (shared/ui-web.js)
     const airplay = UI.airplayPlaying ? UI.airplayPlaying() : null; // music an iPhone plays here (AirPlay)
     // A paired phone that dropped and may come back by itself (shared/reclaim.js): Disconnect stops it.
     const returnRow = UI.row('', t('Reconnecting…'), [UI.button(t('Disconnect'), () => api.disconnectPhone(), 'small')], { literal: true });
@@ -170,7 +170,7 @@ UI.tab({
         if (mine) mine.seen = true;
         if (p.phase === 'failed') {
           const error = named(t(p.error || ''), dev);
-          return { fail: true, text: s.firewall && s.firewall.ok === false ? t('{error} {hint}', { error, hint: t('The firewall blocks TwinDesk here: Fix firewall above.') }) : error };
+          return { fail: true, text: s.firewall && s.firewall.ok === false ? t('{error} {hint}', { error, hint: t('The firewall blocks BeckScreen here: Fix firewall above.') }) : error };
         }
         if (p.phase === 'code') return { code: p.code };
         if (p.phase === 'waiting') return { wait: true, text: t('Waiting for {name} to allow…', { name: dev.name }) };
@@ -182,7 +182,7 @@ UI.tab({
         return null;
       }
       if (Date.now() - mine.since > LIMIT_MS) {
-        return { fail: true, text: t('Can’t reach {name} at {address}. Is TwinDesk open there, on the same Wi-Fi?', { name: dev.name, address: dev.address }) };
+        return { fail: true, text: t('Can’t reach {name} at {address}. Is BeckScreen open there, on the same Wi-Fi?', { name: dev.name, address: dev.address }) };
       }
       return { busy: true, text: mine.kind === 'take' ? t('Taking over…') : t('Connecting…') };
     }
@@ -210,7 +210,7 @@ UI.tab({
       const bad = l.state === 'identity_changed';
       status.textContent = bad ? t('This {kind} looks different now. Forget it and pair again.', { kind: t(p.kind) })
         : connected ? UI.fill(t(s.kvmState.message || '') || WHERE[s.input] || t('Connected'))
-          : s.peer ? t('Open TwinDesk on {name}.', { name: s.peer.name })
+          : s.peer ? t('Open BeckScreen on {name}.', { name: s.peer.name })
             : t('Pick a computer below, or connect by address.');
       status.classList.toggle('bad', bad);
       // Disconnected here or by the other side, taken over, or in use by another device.
@@ -259,7 +259,7 @@ UI.tab({
       const busy = !!s.pairing && s.pairing.phase !== 'failed';
       ipBtn.disabled = busy || !!asking;
       const failed = s.pairing && s.pairing.phase === 'failed';
-      ipRow.setHint(asking ? t('Looking for TwinDesk at {address}…', { address: asking }) : failed ? UI.fill(t(s.pairing.error || '')) : '');
+      ipRow.setHint(asking ? t('Looking for BeckScreen at {address}…', { address: asking }) : failed ? UI.fill(t(s.pairing.error || '')) : '');
       ipRow.hint.classList.toggle('bad', !asking && !!failed);
 
       // found nearby
@@ -318,7 +318,7 @@ UI.tab({
             return sub;
           })];
         });
-        if (!rows.length && !blocked) rows.push(UI.row(t('Looking for computers…'), t('Open TwinDesk on the other computer.')));
+        if (!rows.length && !blocked) rows.push(UI.row(t('Looking for computers…'), t('Open BeckScreen on the other computer.')));
         foundList.replaceChildren(...rows);
         if (focus) focus.focus();
       }

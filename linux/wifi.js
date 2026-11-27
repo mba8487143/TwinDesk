@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // This computer's Wi-Fi for a session through Bluetooth (shared/netlink.js), through NetworkManager
 // (nmcli; the Linux side of windows/wifi.js): hosting a network the other side joins (an access
 // point with NetworkManager's shared IPv4, as Windows' Wi-Fi Direct access point), or joining the
@@ -11,7 +11,7 @@
 // through Android's Wi-Fi Direct API, which only reaches a Wi-Fi Direct group, never an access point
 // like ours; it hosts its group (keeping its own Wi-Fi) and we join that: canHost(peerOs).
 // An adapter that can be a station and an access point at once keeps its network: we host on a
-// second interface beside it (on the same channel; made as twdap0, udev may rename it), made by twindesk-wifiap
+// second interface beside it (on the same channel; made as twdap0, udev may rename it), made by beckscreen-wifiap
 // (linux-helper/wifiap), which needs CAP_NET_ADMIN: installed once as root through pkexec (the
 // password prompt) the first time it's needed, or from General (setup). General's "Keep Wi-Fi
 // while hosting" off (settings.net.keepWifi) leaves it alone. The same tool gives Bluetooth LE links
@@ -27,13 +27,13 @@ const path = require('path');
 
 const P = require('../shared/protocol.js');
 
-const HOST = 'TwinDesk host';
-const JOIN = 'TwinDesk link';
+const HOST = 'BeckScreen host';
+const JOIN = 'BeckScreen link';
 const JOIN_MS = 45000;
-const TOOL = process.env.TWINDESK_WIFIAP
-  || (fs.existsSync('/run/wrappers/bin/twindesk-wifiap') ? '/run/wrappers/bin/twindesk-wifiap' : '/usr/local/libexec/twindesk-wifiap');
+const TOOL = process.env.BECKSCREEN_WIFIAP
+  || (fs.existsSync('/run/wrappers/bin/beckscreen-wifiap') ? '/run/wrappers/bin/beckscreen-wifiap' : '/usr/local/libexec/beckscreen-wifiap');
 const TOOL_VERSION = '3'; // linux-helper/wifiap/wifiap.c WIFIAP_VERSION: an older one installed is replaced
-const TOOL_SRC = process.env.TWINDESK_WIFIAP_SRC || path.join(__dirname, '..', 'linux-helper', 'bin', 'twindesk-wifiap');
+const TOOL_SRC = process.env.BECKSCREEN_WIFIAP_SRC || path.join(__dirname, '..', 'linux-helper', 'bin', 'beckscreen-wifiap');
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -60,7 +60,7 @@ const fields = (line) => line.split(/(?<!\\):/).map((f) => f.replace(/\\:/g, ':'
 
 // `nmcli connection up` with the network's password from a file only we can read.
 async function up(name, pass, ifname, wait) {
-  const file = path.join(os.tmpdir(), `twindesk-wifi-${process.pid}-${Date.now()}`);
+  const file = path.join(os.tmpdir(), `beckscreen-wifi-${process.pid}-${Date.now()}`);
   fs.writeFileSync(file, `802-11-wireless-security.psk:${pass}\n`, { mode: 0o600 });
   try {
     await nmcli(['--wait', String(wait), 'connection', 'up', 'id', name, ...(ifname ? ['ifname', ifname] : []), 'passwd-file', file], (wait + 5) * 1000);
@@ -119,7 +119,7 @@ class Wifi {
   }
 
   // Bluetooth LE links we open: 5 s of silence before they drop, not the kernel's 420 ms (a phone or
-  // a Mac busy with Wi-Fi for half a second lost TwinDesk's link). Again after an adapter reset puts
+  // a Mac busy with Wi-Fi for half a second lost BeckScreen's link). Again after an adapter reset puts
   // the default back: main.js calls this now and then. Only with the tool already set up: no prompt.
   async bleTimeout() {
     if (!this.current) return;
@@ -140,14 +140,14 @@ class Wifi {
     return this.toolVersion;
   }
 
-  // twindesk-wifiap installed as root with CAP_NET_ADMIN (pkexec asks for the password). True when it is.
+  // beckscreen-wifiap installed as root with CAP_NET_ADMIN (pkexec asks for the password). True when it is.
   async setup() {
     if (this.setupState === 'asking') return false;
     this.setupState = 'asking';
     this.onChange();
     // Copied out first: root can't read an AppImage's mount.
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-'));
-    const src = path.join(dir, 'twindesk-wifiap');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-'));
+    const src = path.join(dir, 'beckscreen-wifiap');
     try {
       fs.copyFileSync(TOOL_SRC, src);
       fs.chmodSync(src, 0o755);

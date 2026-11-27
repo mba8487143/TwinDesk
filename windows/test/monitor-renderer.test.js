@@ -73,7 +73,7 @@ test('screen encoder scales the whole native frame once; app-window capture reta
       return { getVideoTracks: () => [track], getAudioTracks: () => [], getTracks: () => [track] };
     };
     f.context.RTCRtpSender = { getCapabilities: () => ({ codecs: [] }) };
-    f.context.window.TwinDeskScreenCodec = { order: c => c, RTPMAP: /H264/ };
+    f.context.window.BeckScreenScreenCodec = { order: c => c, RTPMAP: /H264/ };
     f.context.RTCPeerConnection.prototype.createOffer = async () => ({ sdp: '' });
     f.context.RTCPeerConnection.prototype.addTransceiver = () => ({ setCodecPreferences() {}, sender: {
       getParameters: () => ({ encodings: [{}] }), setParameters: async p => parameters.push(p),
@@ -110,7 +110,7 @@ test('native cursor frames reach the same encoder without recapturing or changin
     return { getVideoTracks: () => [video], getAudioTracks: () => [sound], getTracks: () => [video, sound] };
   };
   f.context.RTCRtpSender = { getCapabilities: () => ({ codecs: [] }) };
-  f.context.window.TwinDeskScreenCodec = { order: c => c, RTPMAP: /H264/ };
+  f.context.window.BeckScreenScreenCodec = { order: c => c, RTPMAP: /H264/ };
   f.context.RTCPeerConnection.prototype.createOffer = async () => ({ sdp: '' });
   f.context.RTCPeerConnection.prototype.addTransceiver = () => ({ setCodecPreferences() {}, sender: {
     getParameters: () => ({ encodings: [{}] }), setParameters: async p => parameters.push(p),

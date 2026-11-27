@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The records as UxPlay (https://github.com/FDH2/UxPlay, GPL-3.0) publishes them, lib/dnssd.c.
 // The AirPlay receiver on the local network: _airplay._tcp and _raop._tcp over multicast DNS
 // (RFC 6762/6763), so an iPhone or iPad lists this computer under Screen Mirroring. A plain responder

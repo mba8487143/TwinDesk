@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Regression (#143, "the 323rd second"): Node's http/https servers end any request that takes longer
 // than server.requestTimeout (300 s by default, checked every 30 s) to arrive, body included, even
 // while its bytes still flow. A big file PUT to us (a phone's, a guest's fx2 ranges) died 300–330 s

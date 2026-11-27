@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // ReZume's live documents (shared/rezume.js, setting `live`): the file itself, opened on the other
 // computer and saved back here, instead of a copy. Between two computers only.
 //   Sharing (here): share(path) serves that one file over WebDAV with TLS, the session's own
@@ -291,7 +291,7 @@ class LiveShare {
     const local = await this._proxy(m, { host, port: info.port, cert });
     const url = `http://127.0.0.1:${local}/${encodeURIComponent(info.token)}/${encodeURIComponent(info.volume)}`;
     try {
-      m.at = await this.mounter.mount(url, { user: 'twindesk', password: crypto.randomBytes(12).toString('hex'), port: local, volume: info.volume, host: '127.0.0.1' });
+      m.at = await this.mounter.mount(url, { user: 'beckscreen', password: crypto.randomBytes(12).toString('hex'), port: local, volume: info.volume, host: '127.0.0.1' });
     } catch (e) {
       this._closeProxy(m);
       throw e;

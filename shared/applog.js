@@ -1,12 +1,12 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Log files, for all three apps (one-to-one and Multi-device): what's printed with console.* (the
-// helpers' stderr too: helper.js prints it) also goes to TwinDesk.log in the system's log folder
-// (app.getPath('logs'): ~/Library/Logs/TwinDesk on the Mac; on Windows and Linux logs in the settings
-// folder, %APPDATA%\MacShare\logs, ~/.config/MacShare/logs), kept to 5 MB × 3 (TwinDesk.log, .1.log,
+// helpers' stderr too: helper.js prints it) also goes to BeckScreen.log in the system's log folder
+// (app.getPath('logs'): ~/Library/Logs/BeckScreen on the Mac; on Windows and Linux logs in the settings
+// folder, %APPDATA%\MacShare\logs, ~/.config/MacShare/logs), kept to 5 MB × 3 (BeckScreen.log, .1.log,
 // .2.log). Crashes
 // (an uncaught exception or rejection here, a window's renderer or another Electron process gone)
 // go to crash.log as well (1 MB × 2: crash.log, crash.1.log; the same crash again is a count), and
-// the app goes on as before. With TWINDESK_LINK_STATS=1, while connected (to link-stats.log, not TwinDesk.log),
+// the app goes on as before. With BECKSCREEN_LINK_STATS=1, while connected (to link-stats.log, not BeckScreen.log),
 // once every 30 s, one line on the link: round trip p50/p95/p99/max, the input lane's (shared/inputlane.js) when it's
 // up, pointer moves a second, bytes queued on the socket, and how long the main thread's event loop
 // was held up (p99 and max: garbage collection, sync writes, IPC).
@@ -21,13 +21,13 @@ const path = require('path');
 const util = require('util');
 
 let maxBytes = 5 * 1024 * 1024;
-const KEEP = 3; // TwinDesk.log and two older ones
+const KEEP = 3; // BeckScreen.log and two older ones
 const LEVELS = ['log', 'info', 'warn', 'error', 'debug'];
 const STATS_MS = 30000;
 let crashMax = 1024 * 1024; // crash.log, then crash.1.log: two files at most, whatever loops
 
 let folder = '';
-let fd = null; // TwinDesk.log, written in order with crash()'s lines (a stream's end() is too late to rename on Windows)
+let fd = null; // BeckScreen.log, written in order with crash()'s lines (a stream's end() is too late to rename on Windows)
 let size = 0;
 let started = false;
 let terminal = console.error.bind(console); // the console before start(): the terminal only
@@ -38,7 +38,7 @@ function dir() {
   return folder;
 }
 
-const file = (i) => path.join(folder, i ? `TwinDesk.${i}.log` : 'TwinDesk.log');
+const file = (i) => path.join(folder, i ? `BeckScreen.${i}.log` : 'BeckScreen.log');
 const stamp = () => new Date().toISOString();
 
 function openStream() {
@@ -56,7 +56,7 @@ function closeFd() {
   fd = null;
 }
 
-// TwinDesk.log -> .1.log -> .2.log; the oldest goes.
+// BeckScreen.log -> .1.log -> .2.log; the oldest goes.
 function rotate() {
   closeFd(); // closed before the rename: Windows doesn't rename an open file
   for (let i = KEEP - 1; i > 0; i--) {
@@ -103,7 +103,7 @@ function watchPipe(stream) {
 }
 
 // crash.log (what people send with a bug report) is kept to crashMax × 2 (crash.log, crash.1.log),
-// TwinDesk.log keeps the same line under its own cap.
+// BeckScreen.log keeps the same line under its own cap.
 function crashLine(line) {
   const f = path.join(folder, 'crash.log');
   try {
@@ -113,7 +113,7 @@ function crashLine(line) {
   write(line);
 }
 
-// What went wrong, at once and whatever happens next (crash.log and TwinDesk.log). The same crash,
+// What went wrong, at once and whatever happens next (crash.log and BeckScreen.log). The same crash,
 // over and over, is one line and then a count: a loop must not fill the disk by itself.
 function crash(kind, detail) {
   const text = detail instanceof Error ? detail.stack || String(detail) : typeof detail === 'string' ? detail : util.inspect(detail);
@@ -155,8 +155,8 @@ function start(app, opts = {}) {
   watchPipe(process.stdout);
   watchPipe(process.stderr);
   // Packaged and started without a terminal (the menu, autostart): the console went to the desktop's
-  // own log (the journal, ~/.xsession-errors, which nothing caps), a second copy of TwinDesk.log.
-  // #239: 52 GB of it during a reconnect loop. Only TwinDesk.log then.
+  // own log (the journal, ~/.xsession-errors, which nothing caps), a second copy of BeckScreen.log.
+  // #239: 52 GB of it during a reconnect loop. Only BeckScreen.log then.
   if (opts.quietConsole !== undefined ? opts.quietConsole : (app.isPackaged && process.platform === 'linux' && !(process.stdout && process.stdout.isTTY))) consoleDead = true;
   let last = '';
   let repeats = 0; // the same line again since it was written
@@ -189,7 +189,7 @@ function start(app, opts = {}) {
       try { write(`${stamp()} ${text}\n`); } catch (_) { /* best effort */ }
     };
   }
-  write(`${stamp()} ---- TwinDesk ${app.getVersion()} started (${process.platform} ${process.arch}, Electron ${process.versions.electron || ''}) ----\n`);
+  write(`${stamp()} ---- BeckScreen ${app.getVersion()} started (${process.platform} ${process.arch}, Electron ${process.versions.electron || ''}) ----\n`);
   // Handled here, the app goes on (as Electron's own dialog let it), and it's in the log.
   process.on('uncaughtException', (e) => crash('uncaughtException', e));
   process.on('unhandledRejection', (e) => crash('unhandledRejection', e));
@@ -215,7 +215,7 @@ function pct(sorted, p) {
   return sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p + 0.5))];
 }
 
-// The link line goes to its own file (link-stats.log, 1 MB × 2), apart from TwinDesk.log's events (#143:
+// The link line goes to its own file (link-stats.log, 1 MB × 2), apart from BeckScreen.log's events (#143:
 // a log full of measurements hid what happened). Before start() (no folder): the console.
 function statsLine(line) {
   if (!folder) return void console.log(line);
@@ -229,10 +229,10 @@ function statsLine(line) {
 }
 
 // The link line every 30 s while connected (sample: see above). Moves: shared/kvm-moves.js counts them.
-// Off unless TWINDESK_LINK_STATS=1 (a developer's measurement): its sampling (a 10 ms event-loop
+// Off unless BECKSCREEN_LINK_STATS=1 (a developer's measurement): its sampling (a 10 ms event-loop
 // monitor and a 1 s timer) would wake the app all day, and its line would go to disk every 30 s.
 function linkStats(sample, everyMs = STATS_MS, sampleMs = 1000) {
-  if (process.env.TWINDESK_LINK_STATS !== '1') return () => {};
+  if (process.env.BECKSCREEN_LINK_STATS !== '1') return () => {};
   const { KvmMoves } = require('./kvm-moves.js');
   let loop = null; // the event loop's delay, reset after each line
   try {

@@ -8,7 +8,7 @@ Please report security problems privately, not in a public issue:
 
 Include what you can of:
 
-- the TwinDesk version and platforms (Mac, Windows, Linux, Android, iPhone or iPad);
+- the BeckScreen version and platforms (Mac, Windows, Linux, Android, iPhone or iPad);
 - what an attacker needs (the same network, Bluetooth range, a paired device, a local account);
 - steps to reproduce, or a proof of concept;
 - what it gives them (reading the screen or files, injecting input, running code, a crash).
@@ -26,7 +26,7 @@ unless you'd rather not be named.
 
 Each app checks for updates itself. The Homebrew cask and the Android app follow the releases.
 
-## How TwinDesk protects a session
+## How BeckScreen protects a session
 
 - **Pairing.** Two devices pair once, and the person at each one confirms it. Both show a 6-digit
   code derived from the host's certificate fingerprint and a nonce from each side. The guest commits
@@ -41,7 +41,7 @@ Each app checks for updates itself. The Homebrew cask and the Android app follow
 - **Files.** File transfers are encrypted by default (Files › Encrypt file transfers). Turned off,
   file bytes travel unencrypted on the local network for speed, still with a per-session token.
 - **Nothing in the cloud.** Devices talk to each other directly (the local network, Wi-Fi Direct,
-  Bluetooth, a USB cable, or Tailscale if you use it). There are no TwinDesk accounts or servers.
+  Bluetooth, a USB cable, or Tailscale if you use it). There are no BeckScreen accounts or servers.
 - **Exposure before pairing.** An unpaired device can only start a pairing, which the person at the
   other device has to allow. Sockets that haven't authenticated close after 70 seconds, at most 16
   per address are kept.
@@ -52,12 +52,12 @@ Each app checks for updates itself. The Homebrew cask and the Android app follow
   system's file permissions, not by its keychain. Anyone who can read your user account's files can
   copy them.
 - **Windows firewall rules cover every network profile.** Windows marks most new Wi-Fi networks as
-  Public, and TwinDesk has to work there. Pairing still requires the person at the computer to
+  Public, and BeckScreen has to work there. Pairing still requires the person at the computer to
   allow it.
 - **Discovery** broadcasts each device's name, ID, kind, port and certificate fingerprint on the
-  local network (UDP 47801), and Bluetooth LE advertising shows its name while TwinDesk is looking
+  local network (UDP 47801), and Bluetooth LE advertising shows its name while BeckScreen is looking
   for devices. None of these lets a device in without pairing.
-- **Tailscale.** TwinDesk follows your tailnet's access rules. Anyone your tailnet lets reach the
+- **Tailscale.** BeckScreen follows your tailnet's access rules. Anyone your tailnet lets reach the
   computer can try to pair with it, as on a local network.
 - **Remote control is the point of the app.** A paired device can see the screen and send input
   wherever you have turned those features on. Forget a device you no longer trust (Connection ›
@@ -68,4 +68,4 @@ Each app checks for updates itself. The Homebrew cask and the Android app follow
 - Attacks that need the device unlocked and in hand, or administrator or root access.
 - A paired device using the features you turned on for it.
 - Antivirus false positives on the installers (see #12).
-- Bugs in the operating system, Electron, scrcpy or adb, unless TwinDesk uses them unsafely.
+- Bugs in the operating system, Electron, scrcpy or adb, unless BeckScreen uses them unsafely.

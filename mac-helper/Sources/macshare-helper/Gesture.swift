@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Trackpad gestures from the other computer as real macOS gesture events, so macOS
 // itself does them (smooth pinch zoom in any app; Mission Control, App Exposé and Spaces following
 // the fingers with the system's own animation). macOS has no public API for this: the events carry

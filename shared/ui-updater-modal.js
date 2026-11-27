@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Quotio/Sparkle-style in-app updater notification:
 // Presents a rich update modal with release notes, version comparison, asset details,
 // "Skip this version", "Remind me later", and "Download & Install" actions.
@@ -124,14 +124,14 @@
     const icon = document.createElement('div');
     icon.className = 'updater-icon';
     icon.setAttribute('role', 'img');
-    icon.setAttribute('aria-label', t('TwinDesk icon'));
+    icon.setAttribute('aria-label', t('BeckScreen icon'));
 
     const titleBox = document.createElement('div');
     titleBox.className = 'updater-title-box';
 
     const title = document.createElement('h2');
     title.className = 'updater-title';
-    title.textContent = t('A new version of TwinDesk is available!');
+    title.textContent = t('A new version of BeckScreen is available!');
 
     const subtitle = document.createElement('p');
     subtitle.className = 'updater-subtitle';
@@ -341,9 +341,9 @@
     const latest = u.latest ? `v${u.latest}` : t('New Version');
     const current = u.current ? `v${u.current}` : '';
 
-    title.textContent = t('TwinDesk {version} is available', { version: u.latest || '' });
-    subtitle.textContent = current ? t('A new version of TwinDesk is ready to download and install (you have {version}).', { version: current })
-      : t('A new version of TwinDesk is ready to download and install.');
+    title.textContent = t('BeckScreen {version} is available', { version: u.latest || '' });
+    subtitle.textContent = current ? t('A new version of BeckScreen is ready to download and install (you have {version}).', { version: current })
+      : t('A new version of BeckScreen is ready to download and install.');
 
     pillNew.textContent = latest;
     pillCur.textContent = current ? t('Current: {version}', { version: current }) : '';
@@ -390,7 +390,7 @@
       const showBanner = u.available && !u.skipped && bannerDismissedFor !== u.latest;
       banner.hidden = !showBanner;
       if (showBanner) {
-        banner._refs.lead.textContent = t('TwinDesk {version} is available.', { version: u.latest });
+        banner._refs.lead.textContent = t('BeckScreen {version} is available.', { version: u.latest });
         banner._refs.sub.textContent = u.current ? t('(current: v{version})', { version: u.current }) : '';
         banner._refs.getBtn.textContent = u.canInstall ? t('Install now') : u.download ? t('Download') : t('Update');
         banner._refs.getBtn.disabled = u.stage === 'downloading' || u.stage === 'installing';

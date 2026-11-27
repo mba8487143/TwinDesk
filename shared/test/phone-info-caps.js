@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // phone.info keeps the app's version and caps (Mac, PC, Linux phone.js): without them every phone
 // looked too old for Limited mirroring.
 'use strict';

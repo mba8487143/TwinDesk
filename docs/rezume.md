@@ -27,7 +27,7 @@ side, the other follows while they're connected (`pair.sync`, key `rezume`).
 | Mac | Document | The front window's `AXDocument` (System Events: asked once); an app without one (VLC, IINA) that names a picture, video or PDF in its title: Spotlight's most lately used file of that name | As above |
 | Linux | Browser tab | The address bar through AT-SPI (X11 and Wayland); otherwise Firefox's session or Chromium's history | As above |
 | Linux | Document | `recently-used.xbel` and KDE's `RecentDocuments` matched to the window title; else VLC's list, or a file of that name next to the recent ones | As above |
-| Phone | Browser tab | The address bar by its view id (TwinDesk's Accessibility, full app) | Default browser |
+| Phone | Browser tab | The address bar by its view id (BeckScreen's Accessibility, full app) | Default browser |
 | Phone | App | The app in front (Accessibility), or through wireless debugging when Accessibility is off | A phone window (Mirror apps; needs wireless debugging) |
 | Computer | App window | The app in front when it shows no web page or document (off by default: ReZume › App windows, on both computers) | Its windows, streamed one by one as the Apps tab's are |
 
@@ -39,15 +39,15 @@ goes only to a side that asked for it.
 
 ## Documents: Preview, Edit or Window
 
-- **Preview** (the default): a copy, kept in the cache folder (`TwinDesk ReZume` in the system's
-  temporary folder) and removed when TwinDesk quits.
+- **Preview** (the default): a copy, kept in the cache folder (`BeckScreen ReZume` in the system's
+  temporary folder) and removed when BeckScreen quits.
 - **Edit** (ReZume › Edit documents in place, on both computers): the file itself is shared for
   the session (`shared/rzlive.js`): WebDAV over TLS with the session's certificate, which the other
   computer pins from the session, and a secret token in the path. Only that file and the files the
   app makes next to it while it saves (Word's lock file and temporary copy) can be listed, read or
   written. The other computer mounts it as it mounts the phone drive (Finder, a drive letter
   through WebClient, GVFS) and opens it there; saving saves the original. Unmounted when the
-  session ends or TwinDesk quits.
+  session ends or BeckScreen quits.
 - **Window**: the app's own window, when App windows is on and the app is allowed.
 
 When more than one way is possible and the window is one of them, a chooser asks in the middle of
@@ -67,7 +67,7 @@ allowed; off, it's listed but blocked until it's switched on. Kept in the settin
 The windows of the app are streamed the way the Apps tab streams them (`papp.*` and `rtc2` kind
 `window`: `windows/pcapps.js`, `linux/pcapps.js` (X11 only), `mac/appsend.js`), independent of the
 Apps tab's own switch. Closing the copy on the other computer only stops that copy. On a Mac, the
-streamed windows wait on TwinDesk's virtual display (created for them while screen sharing is off),
+streamed windows wait on BeckScreen's virtual display (created for them while screen sharing is off),
 where the other computer's clicks still reach them; with the virtual display turned off they go
 past the right edge of the screens, where only the keyboard reaches them. They come back to the
 main display when streaming stops. Mac apps opened from a PC's or Linux computer's Apps tab go the
@@ -85,7 +85,7 @@ On a computer, each one can be switched on or off (ReZume › Where it shows):
 
 On the phone: a quiet notification (replaced by the next), the ReZume page, and **Open on computer**
 in the share sheet (there only while ReZume is on). Something sent with Send to opens at once when
-TwinDesk may show over other apps; otherwise its notification rings once.
+BeckScreen may show over other apps; otherwise its notification rings once.
 
 ## Protocol
 

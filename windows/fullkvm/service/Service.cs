@@ -1,17 +1,17 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// Full KVM on Windows (docs/full-kvm.md), the Full KVM build only: twindesk-fullkvm.exe.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// Full KVM on Windows (docs/full-kvm.md), the Full KVM build only: beckscreen-fullkvm.exe.
 //
-//   (no arguments)   the TwinDeskFullKvm service, LocalSystem: the kvm pipe and the agent
-//   --node           the TwinDeskFullKvmNode service, LOCAL SERVICE: the machine node (System-wide)
+//   (no arguments)   the BeckScreenFullKvm service, LocalSystem: the kvm pipe and the agent
+//   --node           the BeckScreenFullKvmNode service, LOCAL SERVICE: the machine node (System-wide)
 //   --setup <off|simple|system> <client exe> <settings dir> [<runtime>]
 //                    from the app: asks for an administrator (UAC) and runs --apply as one
 //   --apply …        as an administrator: installs, changes or removes the services
 //   --state          one line of JSON: { mode, active, node }
 //   --stop, --start  as an administrator: the installer around an update (our files are in use)
 //
-// The service hands the mesh's mouse and keyboard to one client over \\.\pipe\TwinDesk.kvm: the
-// console session's signed-in person (their TwinDesk), or, System-wide with nobody signed in, the
-// machine node. The pipe's ACL names that one account, and the client must be the TwinDesk the
+// The service hands the mesh's mouse and keyboard to one client over \\.\pipe\BeckScreen.kvm: the
+// console session's signed-in person (their BeckScreen), or, System-wide with nobody signed in, the
+// machine node. The pipe's ACL names that one account, and the client must be the BeckScreen the
 // administrator installed this for (its image path, in the config only administrators may write).
 // For each client it starts the agent (macshare-winhelper-agent.exe --agent, Agent.cs) as SYSTEM in
 // the console session, on the input desktop, and passes the helper's own JSON lines both ways, for
@@ -34,21 +34,21 @@ using System.Threading;
 using System.Web.Script.Serialization;
 using Microsoft.Win32;
 
-[assembly: System.Reflection.AssemblyTitle("TwinDesk Full KVM")]
-[assembly: System.Reflection.AssemblyProduct("TwinDesk")]
+[assembly: System.Reflection.AssemblyTitle("BeckScreen Full KVM")]
+[assembly: System.Reflection.AssemblyProduct("BeckScreen")]
 
-namespace TwinDesk.FullKvm
+namespace BeckScreen.FullKvm
 {
     static class Paths
     {
-        public const string Service = "TwinDeskFullKvm";
-        public const string NodeService = "TwinDeskFullKvmNode";
-        public const string Pipe = "TwinDesk.kvm";
-        public static string Data { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "TwinDesk"); } }
+        public const string Service = "BeckScreenFullKvm";
+        public const string NodeService = "BeckScreenFullKvmNode";
+        public const string Pipe = "BeckScreen.kvm";
+        public static string Data { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "BeckScreen"); } }
         public static string Config { get { return Path.Combine(Data, "fullkvm.json"); } }
         public static string Machine { get { return Path.Combine(Data, "machine"); } }
         public static string Exe { get { return Process.GetCurrentProcess().MainModule.FileName; } }
-        // <app>\windows\fullkvm\bin\twindesk-fullkvm.exe -> <app>
+        // <app>\windows\fullkvm\bin\beckscreen-fullkvm.exe -> <app>
         public static string AppRoot { get { return Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Exe), "..", "..", "..")); } }
         public static string Agent { get { return Path.Combine(AppRoot, "windows-helper", "bin", "macshare-winhelper-agent.exe"); } }
         public static string Headless { get { return Path.Combine(AppRoot, "shared", "fullkvm", "headless.js"); } }
@@ -57,7 +57,7 @@ namespace TwinDesk.FullKvm
     class Config
     {
         public string mode = "off";   // simple | system
-        public string client = "";    // the TwinDesk exe that may connect (TwinDesk.exe, or electron.exe in a checkout)
+        public string client = "";    // the BeckScreen exe that may connect (BeckScreen.exe, or electron.exe in a checkout)
         public string runtime = "";   // what runs headless.js (the same exe, as Node)
         public object sasBefore = null; // SoftwareSASGeneration before we set it (restored on removal)
 
@@ -106,7 +106,7 @@ namespace TwinDesk.FullKvm
                 case "--apply": return Setup.Apply(args);
                 case "--stop": return Setup.Control(false);  // the installer, before it replaces our files
                 case "--start": return Setup.Control(true);  // and after
-                default: Console.Error.WriteLine("twindesk-fullkvm: --setup | --apply | --state | --node"); return 2;
+                default: Console.Error.WriteLine("beckscreen-fullkvm: --setup | --apply | --state | --node"); return 2;
             }
         }
     }
@@ -125,7 +125,7 @@ namespace TwinDesk.FullKvm
         Thread loop;
         volatile bool stopping;
         string ownerSid = null; // who the pipe is for now
-        string lastUser = null; // the last person signed in at the console: the machine node's pairings come from their TwinDesk
+        string lastUser = null; // the last person signed in at the console: the machine node's pairings come from their BeckScreen
         NamedPipeServerStream pipe;
         Client client;
 
@@ -429,7 +429,7 @@ namespace TwinDesk.FullKvm
 
     // System-wide copied the person's pairings once; they pair again, forget a device or move it on the
     // map later, while signed in. Before the node starts at the login screen, the service (SYSTEM) copies
-    // those files again from the TwinDesk of whoever was just signed in, when it is the same computer to
+    // those files again from the BeckScreen of whoever was just signed in, when it is the same computer to
     // the others (its device.json has the machine copy's id). The certificate isn't copied again (its
     // passphrase is sealed to the person; it doesn't change). The person's folder is theirs to write, so
     // only plain files they (or administrators) own, of a sane size, are taken: no links, no junctions.
@@ -449,7 +449,7 @@ namespace TwinDesk.FullKvm
                 if (!Directory.Exists(from) || Linked(from) || Linked(Path.GetDirectoryName(from))) return;
                 string mine = DeviceId(Path.Combine(Paths.Machine, "device.json"));
                 string theirs = Trusted(Path.Combine(from, "device.json"), sid) ? DeviceId(Path.Combine(from, "device.json")) : null;
-                if (mine == null || mine != theirs) { Log.Line("pairings: the signed-in TwinDesk isn't this machine node's, kept as they were"); return; }
+                if (mine == null || mine != theirs) { Log.Line("pairings: the signed-in BeckScreen isn't this machine node's, kept as they were"); return; }
                 int n = 0;
                 foreach (string f in Files)
                 {
@@ -461,7 +461,7 @@ namespace TwinDesk.FullKvm
                     File.WriteAllBytes(dst, b); // an existing file keeps its ACL, a new one the folder's
                     n++;
                 }
-                if (n > 0) Log.Line("pairings: " + n + " file(s) again from the signed-in TwinDesk");
+                if (n > 0) Log.Line("pairings: " + n + " file(s) again from the signed-in BeckScreen");
             }
             catch (Exception e) { Log.Line("pairings: " + e.Message); }
         }
@@ -471,7 +471,7 @@ namespace TwinDesk.FullKvm
             return (File.GetAttributes(p) & FileAttributes.ReparsePoint) != 0;
         }
 
-        // A plain file, not too big, owned by the person (or administrators, or SYSTEM: an elevated TwinDesk's).
+        // A plain file, not too big, owned by the person (or administrators, or SYSTEM: an elevated BeckScreen's).
         static bool Trusted(string f, string sid)
         {
             if (!File.Exists(f) || Linked(f) || new FileInfo(f).Length > MaxBytes) return false;
@@ -517,8 +517,8 @@ namespace TwinDesk.FullKvm
             si.CreateNoWindow = true;
             si.WorkingDirectory = Paths.Machine;
             si.EnvironmentVariables["ELECTRON_RUN_AS_NODE"] = "1";
-            si.EnvironmentVariables["TWINDESK_MACHINE_DIR"] = Paths.Machine;
-            si.EnvironmentVariables["TWINDESK_KVM_SOCK"] = @"\\.\pipe\" + Paths.Pipe;
+            si.EnvironmentVariables["BECKSCREEN_MACHINE_DIR"] = Paths.Machine;
+            si.EnvironmentVariables["BECKSCREEN_KVM_SOCK"] = @"\\.\pipe\" + Paths.Pipe;
             si.RedirectStandardOutput = true;
             si.RedirectStandardError = true;
             child = Process.Start(si);
@@ -608,7 +608,7 @@ namespace TwinDesk.FullKvm
                 string client = args.Length > 2 ? Path.GetFullPath(args[2]) : "";
                 string settings = args.Length > 3 ? args[3] : "";
                 string runtime = args.Length > 4 ? Path.GetFullPath(args[4]) : client;
-                if (!File.Exists(client) || !File.Exists(Paths.Agent)) { Console.Error.WriteLine("TwinDesk's files aren't all there"); return 3; }
+                if (!File.Exists(client) || !File.Exists(Paths.Agent)) { Console.Error.WriteLine("BeckScreen's files aren't all there"); return 3; }
                 LockDown();
                 cfg.mode = mode;
                 cfg.client = client;
@@ -617,8 +617,8 @@ namespace TwinDesk.FullKvm
                 Registry.SetValue(SasKey, "SoftwareSASGeneration", 1, RegistryValueKind.DWord); // services may raise Ctrl+Alt+Del
                 cfg.Write();
                 if (mode == "system") CopyState(settings); else WipeState();
-                Win.InstallService(Paths.Service, "TwinDesk Full KVM", "\"" + Paths.Exe + "\"", null);
-                if (mode == "system") Win.InstallService(Paths.NodeService, "TwinDesk Full KVM (login screen)", "\"" + Paths.Exe + "\" --node \"" + runtime + "\"", @"NT AUTHORITY\LocalService");
+                Win.InstallService(Paths.Service, "BeckScreen Full KVM", "\"" + Paths.Exe + "\"", null);
+                if (mode == "system") Win.InstallService(Paths.NodeService, "BeckScreen Full KVM (login screen)", "\"" + Paths.Exe + "\" --node \"" + runtime + "\"", @"NT AUTHORITY\LocalService");
                 else Win.DeleteService(Paths.NodeService);
                 using (ServiceController sc = new ServiceController(Paths.Service))
                 {
@@ -645,7 +645,7 @@ namespace TwinDesk.FullKvm
             try { File.Delete(Paths.Config); } catch (Exception) { }
         }
 
-        // %ProgramData%\TwinDesk: administrators and SYSTEM only (a folder a user made before us is
+        // %ProgramData%\BeckScreen: administrators and SYSTEM only (a folder a user made before us is
         // taken back), LOCAL SERVICE may read and write the machine node's folder.
         static void LockDown()
         {
@@ -661,7 +661,7 @@ namespace TwinDesk.FullKvm
 
         static void CopyState(string from)
         {
-            if (string.IsNullOrEmpty(from) || !Directory.Exists(from)) throw new Exception("System-wide needs TwinDesk's settings folder");
+            if (string.IsNullOrEmpty(from) || !Directory.Exists(from)) throw new Exception("System-wide needs BeckScreen's settings folder");
             WipeState();
             Directory.CreateDirectory(Paths.Machine);
             foreach (string f in new string[] { "device.json", "paired.json", "paired-mesh.json", "pairing.json", "pairings.json", "multi.json", "settings.json", "fullkvm-displays.json" })
@@ -873,7 +873,7 @@ namespace TwinDesk.FullKvm
             try
             {
                 IntPtr s = OpenService(scm, name, 0xF01FF);
-                if (s != IntPtr.Zero) // there: its command line again (another TwinDesk.exe, a new runtime)
+                if (s != IntPtr.Zero) // there: its command line again (another BeckScreen.exe, a new runtime)
                 {
                     bool ok = ChangeServiceConfig(s, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, path, null, IntPtr.Zero, null, null, null, null);
                     CloseServiceHandle(s);

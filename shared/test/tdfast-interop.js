@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The native lane (native/tdfast, docs/protocol.md) and the JS lane (shared/inputlane.js) on real UDP:
 // a P2 peer and a P3 peer interoperate. Moves both ways come out exact under 30% loss; events carry
 // their es and a move waits for the event before it. Needs the example peer built:
@@ -29,7 +29,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // The Rust peer: commands in, callbacks out ({ev, …}).
 function rustPeer(loss) {
-  const p = spawn(BIN, [], { env: { ...process.env, TWINDESK_LANE_LOSS: String(loss) }, stdio: ['pipe', 'pipe', 'inherit'] });
+  const p = spawn(BIN, [], { env: { ...process.env, BECKSCREEN_LANE_LOSS: String(loss) }, stdio: ['pipe', 'pipe', 'inherit'] });
   const peer = { p, got: [], cmd: (o) => p.stdin.write(`${JSON.stringify(o)}\n`) };
   readline.createInterface({ input: p.stdout }).on('line', (l) => peer.got.push(JSON.parse(l)));
   peer.last = (ev) => peer.got.filter((x) => x.ev === ev).slice(-1)[0];
@@ -37,7 +37,7 @@ function rustPeer(loss) {
 }
 
 async function pairUp(loss) {
-  process.env.TWINDESK_LANE_LOSS = String(loss);
+  process.env.BECKSCREEN_LANE_LOSS = String(loss);
   delete require.cache[require.resolve('../inputlane.js')];
   const L = require('../inputlane.js');
   const js = new L.InputLane();
@@ -134,7 +134,7 @@ async function pairUp(loss) {
   // 3. Multi-device (#273): one native process, a lane per device (td_lane_*), each with its own
   // socket, key and JS peer. The pointer drives one at a time; a lane closed goes alone.
   {
-    process.env.TWINDESK_LANE_LOSS = '0';
+    process.env.BECKSCREEN_LANE_LOSS = '0';
     delete require.cache[require.resolve('../inputlane.js')];
     const L = require('../inputlane.js');
     const rust = rustPeer(0);

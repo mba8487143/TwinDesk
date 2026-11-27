@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Cursor tab: where the other computer is (the crossing map, shared/kvm-map-ui.js), directions,
 // edge resistance, speed, scrolling.
 'use strict';
@@ -146,7 +146,7 @@ UI.tab({
       via.set(br.inputMode || (((s.phone || {}).settings || {}).input === 'phone' ? 'phone' : 'adb'));
       adbBtn.hidden = br.state === 'ready';
       viaRow.setHint(br.inputMode === 'auto' ? (br.state === 'ready' ? I18n.t('Auto: Full (ADB), wireless debugging is ready') : I18n.t('Auto: Limited until wireless debugging is set up'))
-        : br.input === 'phone' ? I18n.t('Limited: TwinDesk on the phone taps and types (its Accessibility service). Works over Wi-Fi, Wi-Fi Direct and Bluetooth, no developer options')
+        : br.input === 'phone' ? I18n.t('Limited: BeckScreen on the phone taps and types (its Accessibility service). Works over Wi-Fi, Wi-Fi Direct and Bluetooth, no developer options')
           : I18n.t('Full (ADB): full control through wireless debugging') + (br.state === 'ready' ? '' : I18n.t(' (not set up yet)')));
     };
   },

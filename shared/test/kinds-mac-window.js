@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Each kind of device gets its own pages (shared/ui-kinds.js): the real Windows (or Linux) window,
 // both modes, with another computer, an Android phone, an iPhone and an iPad in session. Checks the
 // sidebar's pages for each, that Overview and Mirroring open the kind's own version (also when the
@@ -18,7 +18,7 @@ const os = require('os');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 process.on('uncaughtException', (e) => { console.error(e); app.exit(1); });
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-kinds-mac-window-'));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-kinds-mac-window-'));
 app.setPath('userData', temp);
 app.commandLine.appendSwitch('disable-gpu');
 app.on('window-all-closed', () => {});
@@ -63,7 +63,7 @@ async function testMode(mode) {
     papps: { ...settings.papps, apps: [], windows: [], launch: {} }, apps: { ...settings.apps, list: [], launched: [] },
     terminal: { ...settings.terminal, toPc: {} }, files: { ...settings.files, clip: {}, incoming: [], sending: [], receiving: [], recent: [], sent: [], defaultFolder: '/Users/test/Downloads' },
     notifs: { ...settings.notifs, receive: true, history: [{ id: 'n', at: 1, appName: 'App', title: 'Hello', body: 'code 123456' }], apps: [] }, smb: { ...settings.smb },
-    about: { app: { name: 'TwinDesk', version: '2.5.0' }, pc: {} }, web: { cfg: { ...(settings.web || {}) }, devices: [] },
+    about: { app: { name: 'BeckScreen', version: '2.5.0' }, pc: {} }, web: { cfg: { ...(settings.web || {}) }, devices: [] },
     hub: { ...settings.hub, connected: false }, updates: {}, net: { ...settings.net, radio: 'on' },
     mount: { ...settings.mount, state: 'idle' }, wake: { peers: {} }, mesh: {}, peers: [],
   };

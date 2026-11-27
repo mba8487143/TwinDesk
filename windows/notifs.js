@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Notifications both ways: this PC's notifications
 // go to the other computer while it accepts them (`notif.policy`); the helper reads them from the
-// Windows notification database. The other computer's show here as Windows toasts from TwinDesk
+// Windows notification database. The other computer's show here as Windows toasts from BeckScreen
 // (main.js sets the AppUserModelID, or Windows shows none). Port of mac/notifs.js.
 const { Notification, nativeImage } = require('electron');
 const { EventEmitter } = require('events');
@@ -21,7 +21,7 @@ class Notifs extends EventEmitter {
   // opts: link, helper, settings (shared), save(), selfIds: [AUMID], peerName(), onChange(), onClick({app, appName})? (main.js: a phone's notification clicked)
   constructor(opts) {
     super();
-    this.iconsIn = new IconsIn(nativeImage, path.join(__dirname, 'assets', 'sidebar-icon@2x.png')); // TwinDesk's for apps without one
+    this.iconsIn = new IconsIn(nativeImage, path.join(__dirname, 'assets', 'sidebar-icon@2x.png')); // BeckScreen's for apps without one
     Object.assign(this, opts);
     this.peerAccepts = false; // the other side's notif.policy (assume no until told)
     this.readable = null; // the helper can read the database
@@ -65,7 +65,7 @@ class Notifs extends EventEmitter {
   }
 
   sendPolicy() {
-    if (this.connected) this.link.send({ t: T.NOTIF_POLICY, accept: !!this.cfg.receive, rich: popupOn(this.cfg) }); // rich: pictures and live progress, only for TwinDesk's pop-ups (notifpop.js)
+    if (this.connected) this.link.send({ t: T.NOTIF_POLICY, accept: !!this.cfg.receive, rich: popupOn(this.cfg) }); // rich: pictures and live progress, only for BeckScreen's pop-ups (notifpop.js)
   }
 
   applySettings() {
@@ -95,7 +95,7 @@ class Notifs extends EventEmitter {
     }, () => {});
   }
 
-  // TwinDesk Web's devices that show this PC's notifications (shared/web/webhub.js notifSource).
+  // BeckScreen Web's devices that show this PC's notifications (shared/web/webhub.js notifSource).
   want(on) {
     if (!!on === !!this.webWant) return;
     this.webWant = !!on;
@@ -141,7 +141,7 @@ class Notifs extends EventEmitter {
       at: Math.round(Number(m.at)) || Date.now(),
       reply: m.reply === true, // a phone chat's: answered with reply() (notif.reply)
       actions: actionsOf(m), // its buttons, clicked from Overview (act())
-      ...richOf(m), // a picture, the sender's picture, a progress bar (TwinDesk's window shows them)
+      ...richOf(m), // a picture, the sender's picture, a progress bar (BeckScreen's window shows them)
     };
     if (item.app && typeof m.icon === 'string' && m.icon.startsWith('data:image/') && m.icon.length < 200000) {
       this.historyIcons.delete(item.app);
@@ -150,22 +150,22 @@ class Notifs extends EventEmitter {
     }
     this.history = [item, ...(this.history || []).filter((x) => x.id !== item.id)].slice(0, 50);
 
-    // TwinDesk's window (Reply, buttons, picture, progress), the system's toast, or none (quiet).
+    // BeckScreen's window (Reply, buttons, picture, progress), the system's toast, or none (quiet).
     const how = present(this, item, m, { from: peer, code: otpOf([title, str(m.body)].join(' ')), icon: m.icon || this.historyIcons.get(item.app) });
     if (how === 'popup') this.shown++;
     if (how === 'native' && Notification.isSupported()) {
       this.echoes.push({ title, body: str(m.body).slice(0, 80), until: Date.now() + 30000 });
       const icon = this.iconsIn.for(m);
       const body = [[appName, peer].filter(Boolean).join(' · '), str(m.subtitle, 200), str(m.body)].filter(Boolean).join('\n');
-      // A one-time code: a Copy button on the toast (twindesk:copy, main.js openLink); the toast
-      // itself opens the app as before (twindesk:open).
+      // A one-time code: a Copy button on the toast (beckscreen:copy, main.js openLink); the toast
+      // itself opens the app as before (beckscreen:open).
       const code = otpOf([title, str(m.body)].join(' '));
       const n = code ? new Notification({
         title,
         icon,
-        toastXml: '<toast launch="' + xmlEsc('twindesk:open?app=' + encodeURIComponent(item.app) + '&name=' + encodeURIComponent(appName)) + '" activationType="protocol">'
+        toastXml: '<toast launch="' + xmlEsc('beckscreen:open?app=' + encodeURIComponent(item.app) + '&name=' + encodeURIComponent(appName)) + '" activationType="protocol">'
           + '<visual><binding template="ToastGeneric"><text>' + xmlEsc(title) + '</text><text>' + xmlEsc(body) + '</text></binding></visual>'
-          + '<actions><action content="' + xmlEsc('Copy ' + code) + '" activationType="protocol" arguments="twindesk:copy?code=' + code + '"/></actions></toast>',
+          + '<actions><action content="' + xmlEsc('Copy ' + code) + '" activationType="protocol" arguments="beckscreen:copy?code=' + code + '"/></actions></toast>',
       }) : new Notification({ title, icon, body });
       n.tdId = item.id;
       this.live.add(n);

@@ -1,8 +1,8 @@
 @echo off
-rem TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+rem BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 rem Builds bin\macshare-winhelper.exe with the .NET Framework C# compiler (C# 5 only).
 rem AnyCPU: 64-bit on x64 PCs, native on Windows 11 on ARM (it has .NET Framework 4.8.1).
-rem Works while TwinDesk is running: a running .exe can be renamed, so the new build is swapped
+rem Works while BeckScreen is running: a running .exe can be renamed, so the new build is swapped
 rem in and the app picks it up the next time it starts the helper.
 setlocal
 set CSC=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe
@@ -60,9 +60,9 @@ rem Real gamepad (windows/gamepad.js: Remote), C++ likewise.
 call "%~dp0pad\build.cmd" || exit /b 1
 rem The shared screen with Windows' own pointer (windows/native-screen.js): C++ likewise.
 call "%~dp0capture\build.cmd" || exit /b 1
-rem The Full KVM build only (docs/full-kvm.md, TWINDESK_EDITION=full-kvm): the agent the service runs
+rem The Full KVM build only (docs/full-kvm.md, BECKSCREEN_EDITION=full-kvm): the agent the service runs
 rem on every desktop (Agent.cs, FULLKVM) and the service itself (windows\fullkvm\build.cmd).
-if /i not "%TWINDESK_EDITION%"=="full-kvm" exit /b 0
+if /i not "%BECKSCREEN_EDITION%"=="full-kvm" exit /b 0
 "%CSC%" /nologo /optimize+ /platform:anycpu /target:exe /define:MULTI;FULLKVM /out:"%BIN%\macshare-winhelper-agent.exe" ^
   /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll %UIA% %WINRT% "%~dp0src\*.cs" || exit /b 1
 call "%~dp0..\windows\fullkvm\build.cmd" || exit /b 1

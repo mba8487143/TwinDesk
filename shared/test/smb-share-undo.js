@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // mac/scripts/smb-share.sh with every macOS command stubbed (no root, any OS with sh): a step that
 // fails undoes what this run added and only that (#34, #56); a second share adds no second ACL entry.
 // Run with: node shared/test/smb-share-undo.js

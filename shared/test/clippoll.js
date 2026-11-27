@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // clipWatch (#257): polls the phone's clipboard only once scrcpy missed a copy the app sent.
 'use strict';
 const assert = require('assert');

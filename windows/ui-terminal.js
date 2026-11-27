@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Terminal tab: shells both ways as two direction cards, with any computer. The other computer →
 // here: it opens a shell here (Windows' OpenSSH Server, sshd.js). Here → the other computer: a
-// shell there (terminal.js), also as `ssh twindesk` in any terminal.
+// shell there (terminal.js), also as `ssh beckscreen` in any terminal.
 'use strict';
 
 UI.tab({
@@ -26,7 +26,7 @@ UI.tab({
     const pill = el('span', { class: 'pill' });
     const openBtn = UI.button(I18n.t('Open Terminal'), () => api.openTerminal(), 'small primary');
     const status = UI.row(I18n.t('Shell on {name}'), '', [pill, openBtn]);
-    const cmdRow = UI.row(I18n.t('In any terminal'), '', [el('code', { class: 'mono', text: 'ssh twindesk' })]);
+    const cmdRow = UI.row(I18n.t('In any terminal'), '', [el('code', { class: 'mono', text: 'ssh beckscreen' })]);
     const pair = UI.dirCards(
       { on: { get: (s) => s.terminal.allowMac, set: (v) => api.setTerminal({ allowMac: v }) }, label: I18n.t('Let {name} open a terminal on {me}'), rows: [
         srvRow,

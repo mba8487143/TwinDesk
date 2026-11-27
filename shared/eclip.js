@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Electron's clipboard, before and after 44. Electron 44 took out availableFormats, readBuffer,
 // writeBuffer, readImage and writeImage: what's on the clipboard is read() (ClipboardItems, each
 // with its types), and an OS format without a MIME type is `electron application/osclipboard;format="X"`.

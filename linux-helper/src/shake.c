@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Shake to bring the pointer home: while capturing, a quick left-right shake of this computer's
 // mouse or touchpad emits {"event":"shake"} and Node takes the input back here (kvm.js,
 // kvm.shakeHome). Fed after the move has gone (lane or stdout), so it adds nothing in front of it:

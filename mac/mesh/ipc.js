@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // Actions from the control window (and the menu bar): validate, save settings, apply.
 'use strict';
 
@@ -260,7 +260,7 @@ function setupIpc(ctx) {
     copyText(text) {
       if (typeof text === 'string' && text.length < 200) clipboard.writeText(text);
     },
-    // Ask first (that puts TwinDesk in the System Settings list), then open the pane.
+    // Ask first (that puts BeckScreen in the System Settings list), then open the pane.
     async allowPermission(kind) {
       if (!SETTINGS_URLS[kind]) return;
       let granted = false;
@@ -321,13 +321,13 @@ function setupIpc(ctx) {
       if (typeof id !== 'string' || !choice || typeof choice !== 'object') return undefined;
       return ctx.stream.setTarget(id, { mode: String(choice.mode), displayId: choice.displayId });
     },
-    // null = the TwinDesk virtual display
+    // null = the BeckScreen virtual display
     selectDisplay(displayId) {
       settings.sharing.displayId = displayId == null ? null : Number(displayId);
       save();
       ctx.stream.restart('display selected');
     },
-    // Extend: Monitor 2 is the TwinDesk virtual display. Mirror: it shows this Mac's main screen.
+    // Extend: Monitor 2 is the BeckScreen virtual display. Mirror: it shows this Mac's main screen.
     setDisplayMode(mode) {
       if (mode === 'mirror') {
         const primary = ctx.displays.list().find((d) => d.primary && !d.virtual);
@@ -397,7 +397,7 @@ function setupIpc(ctx) {
     openSharingSettings() {
       shell.openExternal('x-apple.systempreferences:com.apple.Sharing-Settings.extension');
     },
-    // File Sharing › TwinDesk Drive (shared/drive-host.js createMesh): loaded when turned on, and only then.
+    // File Sharing › BeckScreen Drive (shared/drive-host.js createMesh): loaded when turned on, and only then.
     setDrive(on) {
       const d = on ? ctx.loadDrive() : ctx.getDrive();
       if (d) d.setOn(!!on).then(pushState, pushState);
@@ -447,7 +447,7 @@ function setupIpc(ctx) {
     muteNotifApp(arg) {
       if (arg && typeof arg.app === 'string') ctx.notifs.setMuted(arg.app.slice(0, 200), !!arg.muted);
     },
-    // Full Disk Access has no request API: open the pane and show TwinDesk in Finder to drag in.
+    // Full Disk Access has no request API: open the pane and show BeckScreen in Finder to drag in.
     allowFullDisk() {
       shell.openExternal(SETTINGS_URLS.fullDisk);
       const bundle = process.execPath.replace(/\/Contents\/MacOS\/[^/]+$/, '');
@@ -475,7 +475,7 @@ function setupIpc(ctx) {
       if (settings.smb.connectPc) ctx.smb.mountPc();
       else ctx.smb.unmountPc();
     },
-    // One switch: on = share the chosen folder (default ~/TwinDesk); off = stop sharing.
+    // One switch: on = share the chosen folder (default ~/BeckScreen); off = stop sharing.
     setShareMac(on) {
       if (on) ctx.smb.startSharing();
       else ctx.smb.stopSharing();
@@ -583,7 +583,7 @@ function setupIpc(ctx) {
       save();
       ctx.pushState();
     },
-    // TwinDesk iPhone (shared/iossign.js): one action, and Choose an IPA….
+    // BeckScreen iPhone (shared/iossign.js): one action, and Choose an IPA….
     iosSign(o) {
       require('../../shared/iossign-host.js').act(ctx.iosSign, dialog, o);
     },
@@ -784,7 +784,7 @@ function setupIpc(ctx) {
       app.quit(); // not exit: before-quit sends the cursor home and lets the helper release input
     },
     setMulti(on) {
-      require('../multi').set(on === true); // Multi-device off: TwinDesk restarts one to one
+      require('../multi').set(on === true); // Multi-device off: BeckScreen restarts one to one
     },
   };
 

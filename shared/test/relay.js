@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// Your own relay: relay/twindesk-relay.js with shared/relay.js's RelayHost, end to end on this
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// Your own relay: relay/beckscreen-relay.js with shared/relay.js's RelayHost, end to end on this
 // machine. A phone-like client joins, its bytes reach the "session server" and the answer comes
 // back; a wrong key and an absent computer are refused. Run with: node shared/test/relay.js
 'use strict';
@@ -29,7 +29,7 @@ function client(id, key, send) {
 }
 
 (async () => {
-  const relay = spawn(process.execPath, [path.join(__dirname, '../../relay/twindesk-relay.js'), '--port', String(PORT), '--host', '127.0.0.1', '--key', KEY], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const relay = spawn(process.execPath, [path.join(__dirname, '../../relay/beckscreen-relay.js'), '--port', String(PORT), '--host', '127.0.0.1', '--key', KEY], { stdio: ['ignore', 'pipe', 'inherit'] });
   await new Promise((r) => relay.stdout.once('data', r));
   try {
     assert.deepStrictEqual(R.parseAddr('relay.example.com'), { host: 'relay.example.com', port: 47100 });

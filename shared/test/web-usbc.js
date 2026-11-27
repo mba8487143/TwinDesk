@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk Web over USB-C: which links count as a cable, and that the screen's WebRTC stays on it.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen Web over USB-C: which links count as a cable, and that the screen's WebRTC stays on it.
 // Run with: node shared/test/web-usbc.js
 'use strict';
 

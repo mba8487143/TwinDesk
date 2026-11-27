@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The Deck on this computer (Mac, Windows, Linux): a phone or a TwinDesk Web device shows the tiles,
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The Deck on this computer (Mac, Windows, Linux): a phone or a BeckScreen Web device shows the tiles,
 // this computer keeps the layout (settings.deck, shared/deck-model.js) and runs them through
 // shared/deck-sys.js (no command lines, nothing an antivirus could take for malware). Loaded only
 // while the Deck module is on (shared/modules.js); nothing else of it runs.
@@ -19,7 +19,7 @@
 //                      deck.arrange {display, items: [{key, wid?, zone}]}: apps side by side, each into
 //                      its zone; one not running is opened first (a saved set from the shelf)
 //   computer → device  deck.clip {text}: Clipboard › Send to the device
-// One Deck per session kind (the phones', TwinDesk Web's): a layout saved through one goes to the
+// One Deck per session kind (the phones', BeckScreen Web's): a layout saved through one goes to the
 // others' devices too. Deck.view() → {surface: names of the devices with a Deck, layout, can, caps}
 'use strict';
 
@@ -516,15 +516,15 @@ function displayOf(ds, w) {
 }
 
 // The three apps' one call, only while the Deck module is on (main.js): the phones' Deck now, and
-// web(bus) for TwinDesk Web's (webwire o.deck). settings.deck holds the layout.
+// web(bus) for BeckScreen Web's (webwire o.deck). settings.deck holds the layout.
 //   o: {platform, helper (or () → helper), server (the phones' session; null in Multi-device, where
 //       add(link) makes one per phone), settings() → settings,
 //       saveSettings(), readClipboard() → text, onChange(), sys (tests: a stand-in for deck-sys)}
 function startDeck(o) {
   const h = typeof o.helper === 'function' ? o.helper : () => o.helper; // Windows and Linux start theirs later
   const helper = {
-    send: (...a) => { if (!h()) throw new Error('TwinDesk’s helper isn’t running'); return h().send(...a); },
-    request: (...a) => (h() ? h().request(...a) : Promise.reject(new Error('TwinDesk’s helper isn’t running'))),
+    send: (...a) => { if (!h()) throw new Error('BeckScreen’s helper isn’t running'); return h().send(...a); },
+    request: (...a) => (h() ? h().request(...a) : Promise.reject(new Error('BeckScreen’s helper isn’t running'))),
   };
   let deckOne = null;
   const press = (codes) => (deckOne || [...Deck.all][0])._press(codes);
@@ -540,7 +540,7 @@ function startDeck(o) {
   const any = () => deckOne || [...Deck.all][0] || (deckOne = new Deck({ ...base, server: new (require('events').EventEmitter)() }));
   let phone = null;
   const api = {
-    // The phones' session: now or once it's there (Windows and Linux make it after TwinDesk Web).
+    // The phones' session: now or once it's there (Windows and Linux make it after BeckScreen Web).
     attach(server) { if (!phone && server) { phone = new Deck({ ...base, server }); deckOne = deckOne || phone; } return api; },
     // Multi-device (mac|windows|linux/mesh): one more phone's session, a Deck of its own (each phone's buttons run here).
     add(server) { const d = new Deck({ ...base, server }); deckOne = deckOne || d; return d; },

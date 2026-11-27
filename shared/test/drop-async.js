@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // mac/drop.js receives files without blocking the main thread: writes go in order on a chain,
 // file.end waits for them, fast files get backpressure past 8 MB, and an abort closes the file only
 // after its writes (its fd number can't go to another file under them).

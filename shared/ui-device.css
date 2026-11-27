@@ -1,4 +1,4 @@
-/* TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
+/* BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE. */
 /* Overview (shared/ui-device.js), Mirroring and Apps (shared/ui-mirror.js), Mac, PC and Linux.
    Built on each app's own variables (--card, --text, --muted, --accent, --line…). */
 
@@ -22,7 +22,7 @@
   padding-left: 22px; border-left: 1px solid var(--row-line); font-size: 12px; min-width: 200px; }
 .dv-facts dt { color: var(--muted); }
 .dv-facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-.dv-facts dd.dv-old { color: var(--bad); font-weight: 600; } /* the other side's TwinDesk is older */
+.dv-facts dd.dv-old { color: var(--bad); font-weight: 600; } /* the other side's BeckScreen is older */
 
 .dv-media { padding: 4px 14px; }
 .dv-media .np { width: 100%; max-width: none; }

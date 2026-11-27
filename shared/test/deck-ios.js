@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The iPhone's Deck catalog (ios/TwinDesk/Core/DeckCatalog.swift) is generated from the computer's
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The iPhone's Deck catalog (ios/BeckScreen/Core/DeckCatalog.swift) is generated from the computer's
 // (shared/deck-catalog.js, shared/deck-model.js): this checks it was regenerated after a change.
 // Run with: node shared/test/deck-ios.js   (to fix: node ios/tools/gen-deck.js)
 'use strict';

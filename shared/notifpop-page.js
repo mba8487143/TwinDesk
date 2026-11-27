@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A notification window (notifpop.js): the phone's notification with its picture, progress, Copy
 // for a one-time code, its own buttons and Reply. Clicking the text opens it (as clicking a system
 // notification does); × only closes this window, "Clear" also clears it on the phone.

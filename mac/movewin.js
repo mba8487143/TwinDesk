@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Apps › Move windows on the Mac (#18), appsend.js's side of shared/movewin.js: a window
 // grabbed with the move key (the helper's Grab.swift) crossed to the other computer with the pointer.
 // It is streamed there as one of this Mac's app windows (papp.windows, `moved: true`) and kept out of

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // This Mac's apps on another Mac, way (port of windows/pcapps.js +
 // sender.js). The other Mac's viewer (its pcapps.js) asks for the list (`papps.list`), opens an app
 // (`papp.launch` → `open -b` through the helper), and gets `papp.windows` for the apps it opened:
@@ -8,7 +8,7 @@
 // window. Nothing is captured before the viewer opened an app, or ReZume sent one that is open here
 // (adopt): independent of "apps.offer", and closing its copy there stops only that copy.
 // Opened or adopted apps' windows are never moved here. Only a window moved over (Move windows,
-// movewin.js) is kept out of the way: on TwinDesk's virtual display (held for it, displays.hold('apps')),
+// movewin.js) is kept out of the way: on BeckScreen's virtual display (held for it, displays.hold('apps')),
 // else past the right edge of the screens.
 //
 // Events: 'change'.

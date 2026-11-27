@@ -1,11 +1,11 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Fast files v2 (docs/protocol.md, capability `fx2`): the engine. It moves file bytes, TLS and
 // hashing off the app's main thread: it runs in an Electron utility process (shared/fx2.js starts it),
 // or in the same process where there is none (plain node, the tests).
 //
 // It has its own HTTPS server on an ephemeral port with the session's identity; the guest pins it as
-// it pins the session. Requests: PUT|GET /twindesk/fx2/<id>?i=&off=&len=&total=, the fx token in
-// x-twindesk-fx. A file up to 8 MB goes as one range, a bigger one as 4 parallel ranges; the receiver
+// it pins the session. Requests: PUT|GET /beckscreen/fx2/<id>?i=&off=&len=&total=, the fx token in
+// x-beckscreen-fx. A file up to 8 MB goes as one range, a bigger one as 4 parallel ranges; the receiver
 // truncates the file to its size up front and writes each range at its offset. Each side hashes each
 // range (SHA-256) while it streams; file.end carries the sender's, so nothing is read twice.
 //
@@ -30,8 +30,8 @@ const https = require('https');
 const fs = require('fs');
 const crypto = require('crypto');
 
-const PATH = '/twindesk/fx2/';
-const HEADER = 'x-twindesk-fx';
+const PATH = '/beckscreen/fx2/';
+const HEADER = 'x-beckscreen-fx';
 const ONE_RANGE_MAX = 8 * 1024 * 1024;
 const RANGES = 4;
 const ALIGN = 1024 * 1024;

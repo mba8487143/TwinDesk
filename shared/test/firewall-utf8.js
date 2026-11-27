@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Read-only script with mocked network data.
 'use strict';
 const assert = require('assert');
@@ -9,7 +9,7 @@ const { execFileSync } = require('child_process');
 if (process.platform !== 'win32') {
   console.log('firewall-utf8: Windows PowerShell check requires Windows');
 } else {
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-firewall-utf8-'));
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-firewall-utf8-'));
   const alias = '以太网 中文 $& {name} <tag>';
   try {
     const harness = path.join(temp, 'status.ps1');

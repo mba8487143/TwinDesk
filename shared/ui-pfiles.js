@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// Phone Files page (Mac, PC and Linux): the phone's storage, folder by folder, through TwinDesk on
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// Phone Files page (Mac, PC and Linux): the phone's storage, folder by folder, through BeckScreen on
 // the phone with All files access (Hub.kt, FsBrowse.kt there), so no ADB: Mount is the drive in the
 // file manager, through ADB. Open a folder, Save files and folders here (into Downloads, as Send
 // does), Upload into the folder that's open (or drop files on it), New folder, Rename, Delete.
@@ -83,7 +83,7 @@ UI.tab({
     const serveSw = UI.switch((v) => api.hub({ do: 'share', a: 'serve', on: v }), { label: tr('Share a folder with the phone') });
     const mineRow = UI.row(tr('Share a folder with the phone'), '', [chooseBtn, defaultBtn, serveSw], { literal: true });
     const shareCard = UI.card(tr('Shared folders'), [phoneRow, mineRow]);
-    // Explorer's Import from phone (Windows: right-click a folder › TwinDesk): Save goes there.
+    // Explorer's Import from phone (Windows: right-click a folder › BeckScreen): Save goes there.
     const importRow = UI.row('', tr('Choose files on the phone, then Import. They go into this folder.'), [UI.button(tr('Cancel'), () => api.importCancel && api.importCancel(), 'small')]);
     importRow.label.setAttribute('data-literal', '');
     const importCard = UI.card('', [importRow], { cls: 'import-card' });
@@ -105,7 +105,7 @@ UI.tab({
       ejectBtn.hidden = !p.mounted;
       phoneRow.setHint(tr(p.message || '') || (p.busy === 'mounting' ? tr('Opening…') : p.busy === 'wifi' ? tr('Connecting with Wi-Fi Direct…')
         : p.wifi ? tr('“{folder}”: Open connects with Wi-Fi Direct and shows it in {manager}', { folder: p.name, manager: tr(fm) })
-        : !p.offered ? tr('None shared: on {phone}, TwinDesk › File access › Share a folder', { phone: ph })
+        : !p.offered ? tr('None shared: on {phone}, BeckScreen › File access › Share a folder', { phone: ph })
           : p.mounted ? tr(fm === 'Finder' ? '“{folder}”, in {manager} under Locations' : '“{folder}”, in {manager}', { folder: p.name, manager: tr(fm) }) : tr('“{folder}”: Open shows it in {manager}', { folder: p.name, manager: tr(fm) })));
       phoneRow.hint.classList.toggle('bad', !!p.message);
       const m = sh.mine;

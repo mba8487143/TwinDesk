@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Binary property lists (bplist00), the body of most AirPlay requests and answers.
 //
 // parse(buf) → value: dicts as plain objects, arrays, strings, numbers (integers past 2^53 as BigInt),

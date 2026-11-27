@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Which pages belong to which kind of device (Mac, PC and Linux windows, both modes). Loaded right
 // after the UI kit (ui-kit.js / control.js) and before the pages.
 //   UI.deviceKind(s): the device in session: 'android', 'ios' (an iPhone or iPad) or 'computer'
@@ -10,7 +10,7 @@
 //     (shared/feature-art.js). Asking for any page of a family (UI.pick) gives the one for the
 //     device in session, so 'overview' from the tray, a popup, a saved tab or another page opens
 //     an iPhone's own Overview while an iPhone is connected.
-// TwinDesk Web devices have their own pages the same way (shared/ui-web.js, def.web).
+// BeckScreen Web devices have their own pages the same way (shared/ui-web.js, def.web).
 'use strict';
 
 (function () {

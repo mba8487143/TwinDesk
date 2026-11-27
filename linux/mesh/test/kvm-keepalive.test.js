@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith, Erdoğan Yeşil. GPL-3.0, see LICENSE.
 // The keep-alive wiring that a bug report caught: with three devices linked, the link that is
 // driving or being driven must stay busy so it pings every PING_MS. Otherwise it falls back to the
 // idle cadence (IDLE_PING_MS) and the other end's 2 s silence watch (KVM_SILENCE_MS) sends the input

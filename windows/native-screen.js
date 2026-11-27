@@ -1,12 +1,12 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The monitor with Windows' own pointer (twindesk-capture: Desktop Duplication on Windows 10, whose WGC
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The monitor with Windows' own pointer (beckscreen-capture: Desktop Duplication on Windows 10, whose WGC
 // draws a yellow border; WGC on Windows 11) -> shared GPU textures -> the existing WebRTC encoder.
 'use strict';
 const { sharedTexture } = require('electron');
 const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const EXE = path.join(__dirname, '..', 'windows-helper', 'bin', `twindesk-capture-${process.arch}.exe`);
+const EXE = path.join(__dirname, '..', 'windows-helper', 'bin', `beckscreen-capture-${process.arch}.exe`);
 const LATE_RELEASE_MS = 1500; // a frame not handed over: its slot back to the exe after this at the latest
 
 class NativeScreen {
@@ -19,9 +19,9 @@ class NativeScreen {
   }
 
   // Share screen › Capture (settings.pcScreen.capture, set by main.js): 'chromium' (the original capture,
-  // the default), 'auto', 'dda' or 'wgc'. TWINDESK_CAPTURE overrides it, for comparing them on one computer.
+  // the default), 'auto', 'dda' or 'wgc'. BECKSCREEN_CAPTURE overrides it, for comparing them on one computer.
   static mode() {
-    const m = String(process.env.TWINDESK_CAPTURE || NativeScreen.setting() || '').toLowerCase();
+    const m = String(process.env.BECKSCREEN_CAPTURE || NativeScreen.setting() || '').toLowerCase();
     return ['auto', 'dda', 'wgc'].includes(m) ? m : 'chromium';
   }
   static setting() { return 'chromium'; }

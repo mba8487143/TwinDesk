@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Connect by address: a paired computer is not asked to confirm again, a host this Mac
 // dials is dialled even when it is not a Mac, and the pending hint ends when that
 // session is up. Run with: node mac/mesh/test/connect-plan.test.js

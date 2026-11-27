@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/perphone.js: one Now Playing per phone, made only while Media controls is on; the
 // Overview's controls and view are the active phone's; turning it on reaches every phone.
 'use strict';

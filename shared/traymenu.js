@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The menu bar / tray menu, laid out the same on every platform (each main.js gives the model).
 // Connected: the status, the way home, Cursor Sharing, then the switches by kind (Mouse and
 // Keyboard, Screen, Clipboard and Sound, Files, Connection) and the app. Not connected: only
@@ -62,7 +62,7 @@ function template(m) {
   const t = m.t || ((text) => text); // platforms opt in without changing their existing menus
   const status = { label: m.status, enabled: false };
   if (!m.connected) {
-    return [status, ...(m.again ? [m.again] : []), connectTo(m, t), sep, { label: t('Open TwinDesk…'), click: m.open }, { label: t('Quit TwinDesk'), click: m.quit }];
+    return [status, ...(m.again ? [m.again] : []), connectTo(m, t), sep, { label: t('Open BeckScreen…'), click: m.open }, { label: t('Quit BeckScreen'), click: m.quit }];
   }
   return [
     status,
@@ -74,18 +74,18 @@ function template(m) {
     ...kinds(m, t),
     sep,
     ...(m.update ? [m.update] : []),
-    { label: t('Open TwinDesk…'), click: m.open },
-    { label: t('Quit TwinDesk'), click: m.quit },
+    { label: t('Open BeckScreen…'), click: m.open },
+    { label: t('Quit BeckScreen'), click: m.quit },
   ];
 }
 
-// The Mac's menu bar while TwinDesk's window is in front: the app menu, the tray's menus by kind
+// The Mac's menu bar while BeckScreen's window is in front: the app menu, the tray's menus by kind
 // with short names (only Connection while nothing is connected) and Window. No Edit menu: its
 // shortcuts (copy, paste, undo, select all…) are hidden items of the app menu, which still work.
 function appMenu(m) {
   const t = m.t || ((text) => text);
   const app = {
-    label: 'TwinDesk',
+    label: 'BeckScreen',
     submenu: [
       { label: m.status, enabled: false },
       ...(m.again ? [m.again] : []),
@@ -97,7 +97,7 @@ function appMenu(m) {
       sep,
       { role: 'hide' }, { role: 'hideOthers' }, { role: 'unhide' },
       sep,
-      { label: t('Quit TwinDesk'), accelerator: 'CmdOrCtrl+Q', click: m.quit },
+      { label: t('Quit BeckScreen'), accelerator: 'CmdOrCtrl+Q', click: m.quit },
       ...['undo', 'redo', 'cut', 'copy', 'paste', 'pasteAndMatchStyle', 'delete', 'selectAll'].map((role) => ({ role, visible: false, acceleratorWorksWhenHidden: true })),
     ],
   };

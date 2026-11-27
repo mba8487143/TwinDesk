@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The hidden sender window's API: commands and rtc2.* in, rtc2.*, state and stats out.
 const { contextBridge, ipcRenderer, sharedTexture } = require('electron');
 
@@ -15,7 +15,7 @@ contextBridge.exposeInMainWorld('sender', {
   state: (s) => ipcRenderer.send('sender-state', s),
   stats: (s) => ipcRenderer.send('sender-stats', s),
   ready: () => ipcRenderer.send('sender-ready'),
-  log: (text) => ipcRenderer.send('sender-log', String(text).slice(0, 300)), // into TwinDesk.log (main)
+  log: (text) => ipcRenderer.send('sender-log', String(text).slice(0, 300)), // into BeckScreen.log (main)
   nativeStart: (session) => new Promise((resolve) => {
     const ready = (_e, m) => {
       if (m.session !== session) return;

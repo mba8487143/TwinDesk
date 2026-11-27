@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Hidden capture window: one WebRTC session at a time (we are the offerer; video, and sound if asked).
 'use strict';
 
@@ -28,7 +28,7 @@ function withBitrate(sdp, mbps) {
   let inVideo = false;
   for (const l of lines) {
     if (l.startsWith('m=')) inVideo = l.startsWith('m=video');
-    const m = inVideo && window.TwinDeskScreenCodec.RTPMAP.exec(l);
+    const m = inVideo && window.BeckScreenScreenCodec.RTPMAP.exec(l);
     if (m) videoPts.add(m[1]);
   }
   return lines.map((l) => {
@@ -64,7 +64,7 @@ async function audioTrack(me) {
 }
 
 // Chromium's loopback (audio 'loopback', stream.js): stereo as it is, no voice processing, and
-// TwinDesk's own playback left out (restrictOwnAudio), so the other computer's sound doesn't echo back.
+// BeckScreen's own playback left out (restrictOwnAudio), so the other computer's sound doesn't echo back.
 const LOOPBACK = { channelCount: 2, sampleRate: 48000, echoCancellation: false, noiseSuppression: false, autoGainControl: false, restrictOwnAudio: true, suppressLocalAudioPlayback: false };
 
 async function getStream(sourceId, width, height, fps, audio) {
@@ -110,7 +110,7 @@ async function start({ session, bitrateMbps, sourceId, width, height, audio, fps
     if (sound) pc.addTransceiver(sound, { direction: 'sendonly', streams: [me.stream] });
     // H.265 when both have it (shared/screencodec.js), then H.264 High, Main, Baseline: better quality per
     // bit, in hardware. Everything else stays as a fallback.
-    tr.setCodecPreferences(window.TwinDeskScreenCodec.order(RTCRtpSender.getCapabilities('video').codecs, codec)); // the Encoder setting
+    tr.setCodecPreferences(window.BeckScreenScreenCodec.order(RTCRtpSender.getCapabilities('video').codecs, codec)); // the Encoder setting
 
     pc.onicecandidate = (e) => {
       if (e.candidate && cur === me) api.send({ t: P.T.RTC_ICE, session, candidate: e.candidate.toJSON() });
@@ -135,7 +135,7 @@ async function start({ session, bitrateMbps, sourceId, width, height, audio, fps
     await tr.sender.setParameters(p);
     if (cur !== me) return;
     // Playback › Steady: no "show it now" on the frames (shared/screencodec.js steady()).
-    const sdp = steady ? window.TwinDeskScreenCodec.steady(pc.localDescription.sdp) : pc.localDescription.sdp;
+    const sdp = steady ? window.BeckScreenScreenCodec.steady(pc.localDescription.sdp) : pc.localDescription.sdp;
     api.send({ t: P.T.RTC_OFFER, session, sdp });
     const pl = /a=fmtp:\d+ .*profile-level-id=([0-9a-f]{6})/i.exec(pc.localDescription.sdp);
     console.log(`offer: first H.264 profile-level-id ${pl ? pl[1] : 'none'}`);
@@ -153,7 +153,7 @@ async function onRemote(msg) {
   try {
     if (msg.t === P.T.RTC_ANSWER) {
       await me.pc.setRemoteDescription({ type: 'answer', sdp: withOpus(withBitrate(msg.sdp, me.bitrateMbps)) });
-      if (window.TwinDeskScreenCodec) console.log(`sending ${window.TwinDeskScreenCodec.negotiated(msg.sdp) || 'no video'} (Encoder: ${me.codec || 'h264'})`);
+      if (window.BeckScreenScreenCodec) console.log(`sending ${window.BeckScreenScreenCodec.negotiated(msg.sdp) || 'no video'} (Encoder: ${me.codec || 'h264'})`);
       me.remoteSet = true;
       for (const c of me.pendingIce.splice(0)) await me.pc.addIceCandidate(c);
     } else if (msg.t === P.T.RTC_ICE && msg.candidate) {

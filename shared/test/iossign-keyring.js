@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// TwinDesk iPhone on Linux (shared/iossign-host.js): asking safeStorage anything opens the login
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen iPhone on Linux (shared/iossign-host.js): asking safeStorage anything opens the login
 // keyring, an unlock prompt when it's locked. Nothing may ask it at start or while the feature is
 // off; only once it's on (and Keep a copy wants the vault).
 'use strict';

@@ -1,9 +1,9 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // The Deck's way into this computer (shared/deck.js), per platform, loaded with the Deck only.
 //
 // One rule above all: nothing here looks like malware to an antivirus. So no command lines are
 // ever built or run, and on Windows no other program is started at all:
-//   Windows: every system step is TwinDesk's own signed helper (windows-helper/src/DeckSys.cs:
+//   Windows: every system step is BeckScreen's own signed helper (windows-helper/src/DeckSys.cs:
 //     Core Audio, Bluetooth, the display driver and DDC/CI, the window manager); websites, files
 //     and scripts open through Electron's shell (Windows' ShellExecute, as a double-click does).
 //   Mac: the Swift helper (mac-helper/Sources/macshare-helper/Deck.swift); files and scripts through
@@ -321,7 +321,7 @@ function sys(platform, { helper, press }) {
     },
     // A script file the person saved: run by the system's own handler for it (Windows: .bat, .cmd,
     // .exe, .lnk as Explorer runs them; Mac: .command, .app, .workflow, .shortcut in Terminal or
-    // their app; Linux: a .desktop file or an executable as the file manager runs it). TwinDesk
+    // their app; Linux: a .desktop file or an executable as the file manager runs it). BeckScreen
     // never passes it to a shell or an interpreter itself.
     async script(p) {
       if (!p || !path.isAbsolute(p) || !fs.existsSync(p) || !fs.statSync(p).isFile()) throw new Error('That script isn’t on this computer any more');

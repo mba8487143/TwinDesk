@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Tests for shared/applog.js: console into the log file, kept to three files, crashes, the link line.
 // Run with: node shared/test/applog.js
 'use strict';
@@ -9,7 +9,7 @@ const os = require('os');
 const path = require('path');
 const { EventEmitter } = require('events');
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twindesk-log-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beckscreen-log-'));
 const app = Object.assign(new EventEmitter(), { getPath: () => dir, getVersion: () => '9.9.9' });
 const applog = require('../applog.js');
 const { KvmMoves } = require('../kvm-moves.js');
@@ -27,8 +27,8 @@ const read = (f) => { try { return fs.readFileSync(path.join(dir, f), 'utf8'); }
     console.log('hello %s', 'world');
     console.warn('[helper] something');
     await wait(50);
-    let log = read('TwinDesk.log');
-    assert.ok(/TwinDesk 9\.9\.9 started/.test(log), 'the start line');
+    let log = read('BeckScreen.log');
+    assert.ok(/BeckScreen 9\.9\.9 started/.test(log), 'the start line');
     assert.ok(/Z hello world\n/.test(log), 'console.log, formatted');
     assert.ok(/WARN \[helper\] something/.test(log), 'warn says so');
 
@@ -36,19 +36,19 @@ const read = (f) => { try { return fs.readFileSync(path.join(dir, f), 'utf8'); }
     for (let i = 0; i < 150; i++) console.log('[phone] connecting: again');
     console.log('[phone] ready');
     await wait(50);
-    log = read('TwinDesk.log');
+    log = read('BeckScreen.log');
     assert.strictEqual((log.match(/\[phone\] connecting: again/g) || []).length, 1, 'written once');
     assert.ok(/the line above 10 more times so far/.test(log) && /the line above 100 more times so far/.test(log), 'counted');
     assert.ok(/the line above 149 more times since/.test(log), 'the total when another line comes');
     assert.ok(/\[phone\] ready/.test(log));
 
-    // Past the size: TwinDesk.log -> .1 -> .2, never a fourth.
+    // Past the size: BeckScreen.log -> .1 -> .2, never a fourth.
     for (let i = 0; i < 400; i++) console.log('line %d %s', i, 'x'.repeat(40));
     await wait(100);
-    const files = fs.readdirSync(dir).filter((f) => /^TwinDesk/.test(f)).sort();
-    assert.deepStrictEqual(files, ['TwinDesk.1.log', 'TwinDesk.2.log', 'TwinDesk.log'], files.join());
+    const files = fs.readdirSync(dir).filter((f) => /^BeckScreen/.test(f)).sort();
+    assert.deepStrictEqual(files, ['BeckScreen.1.log', 'BeckScreen.2.log', 'BeckScreen.log'], files.join());
     for (const f of files) assert.ok(fs.statSync(path.join(dir, f)).size <= 4200, `${f} kept small`);
-    assert.ok(/line 399 /.test(read('TwinDesk.log')), 'the newest in TwinDesk.log');
+    assert.ok(/line 399 /.test(read('BeckScreen.log')), 'the newest in BeckScreen.log');
 
     // Crashes: in crash.log at once, and the process goes on.
     process.emit('uncaughtException', new Error('boom'));
@@ -64,7 +64,7 @@ const read = (f) => { try { return fs.readFileSync(path.join(dir, f), 'utf8'); }
     // The link line: only while connected, rtt p50/p95, moves a second, the most queued.
     let connected = true;
     let rtt = 0;
-    process.env.TWINDESK_LINK_STATS = '1'; // off by default (no wakeups, no disk)
+    process.env.BECKSCREEN_LINK_STATS = '1'; // off by default (no wakeups, no disk)
     const stop = applog.linkStats(() => (connected ? { rtt: (rtt = (rtt % 10) + 1), lane: 1.5, queued: rtt * 100 } : null), 200, 10);
     const moves = new KvmMoves({ send: () => {} });
     for (let i = 0; i < 100; i++) moves.add(1, 0);
@@ -79,7 +79,7 @@ const read = (f) => { try { return fs.readFileSync(path.join(dir, f), 'utf8'); }
     const lines = linkLines();
     assert.ok(lines.length >= 1, 'a line while connected');
     assert.strictEqual(lines.length, after, 'none once not connected');
-    assert.ok(!read('TwinDesk.log').includes('[link] rtt'), 'TwinDesk.log keeps to events');
+    assert.ok(!read('BeckScreen.log').includes('[link] rtt'), 'BeckScreen.log keeps to events');
     assert.ok(/\[link\] rtt p50 \d+ ms \/ p95 (9|10) ms \/ p99 (9|10) ms \/ max 10 ms, lane p50 1\.5 ms \/ max 1\.5 ms, kvm moves (4\d\d|5\d\d)\/s, queued max (900|1000) bytes, loop p99 [\d.]+ ms \/ max [\d.]+ ms/.test(lines[0]), lines[0]);
 
     // Launched from the desktop menu on Linux there is no terminal: the pipe behind stdout is gone.
@@ -94,7 +94,7 @@ const read = (f) => { try { return fs.readFileSync(path.join(dir, f), 'utf8'); }
     const crashBefore = read('crash.log');
     console.log('the pipe is dead');
     await wait(40); // the EPIPE lands here, after the write returned
-    assert.ok(/the pipe is dead/.test(read('TwinDesk.log')), 'the line still reaches the file');
+    assert.ok(/the pipe is dead/.test(read('BeckScreen.log')), 'the line still reaches the file');
     const pipedOnce = piped;
     for (let i = 0; i < 200; i++) console.log('and %d more', i);
     await wait(60);
@@ -119,7 +119,7 @@ const read = (f) => { try { return fs.readFileSync(path.join(dir, f), 'utf8'); }
     process.stdout.write = realOut;
     process.stderr.write = realErr;
   }
-  try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_) { /* Windows: TwinDesk.log is still open */ }
+  try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_) { /* Windows: BeckScreen.log is still open */ }
   realOut('applog: ok\n'); // not console.log: its terminal was killed above, on purpose
   process.exit(0);
 })().catch((e) => {

@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// The Deck's symbols (shared/deck-model.js SYMBOLS) on the computer's Deck page: TwinDesk's own
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// The Deck's symbols (shared/deck-model.js SYMBOLS) on the computer's Deck page: BeckScreen's own
 // line drawings on a 24 × 24 grid, stroked in the tile's text colour. The phone draws the same
 // names with its own icons. DeckIcons.svg(name) → an <svg> element; an unknown name is null.
 'use strict';

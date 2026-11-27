@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Open at login. A packaged app uses the system login item; a dev checkout gets a
 // LaunchAgent that starts this Electron with this folder and --hidden (no window, menu bar only).
 'use strict';
@@ -8,7 +8,7 @@ const os = require('os');
 const path = require('path');
 const { app } = require('electron');
 
-const LABEL = 'org.macshare.mac';
+const LABEL = 'com.beckscreen.mac';
 const PLIST = path.join(os.homedir(), 'Library', 'LaunchAgents', `${LABEL}.plist`);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 

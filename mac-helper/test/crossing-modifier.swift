@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
 import CoreGraphics
 
 @main
@@ -19,7 +19,7 @@ struct CrossingModifierTest {
     precondition(allowsCrossing(required: "Command", flags: heldAtCrossing),
                  "a key held before the handover remains available at the return edge")
     precondition(allowsCrossing(required: "Alt", flags: heldAtCrossing),
-                 "the normal TwinDesk hotkey can also be a held crossing modifier")
+                 "the normal BeckScreen hotkey can also be a held crossing modifier")
     precondition(!allowsCrossing(required: "Command", flags: crossingFlags(crossingBits([]))),
                  "releasing the key closes the return edge again")
     var pressure = 75.0

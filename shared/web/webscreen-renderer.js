@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A web device's own screen on this computer (shared/web/webrecv.js, kind 'scr'): the page offers
 // its shared screen (and the sound with it, when the browser gives it), we answer and show it.
 'use strict';

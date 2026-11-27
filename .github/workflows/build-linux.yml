@@ -12,7 +12,7 @@ on:
         required: false
         default: main
       edition:
-        description: "normal, or full-kvm: the Full KVM packages (docs/full-kvm.md, TwinDesk-FullKVM-*), for their own release (e.g. v3.2.0-fullkvm), never the normal one: APT and the updater would take them"
+        description: "normal, or full-kvm: the Full KVM packages (docs/full-kvm.md, BeckScreen-FullKVM-*), for their own release (e.g. v3.2.0-fullkvm), never the normal one: APT and the updater would take them"
         type: choice
         options: [normal, full-kvm]
         default: normal
@@ -61,7 +61,7 @@ jobs:
             curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
             . "$HOME/.cargo/env"
             sh linux-helper/build.sh
-            TWINDESK_SIGNER_ANY_IPA=1 sh ios-signer/build.sh || echo "note: no iOS signing helper"
+            BECKSCREEN_SIGNER_ANY_IPA=1 sh ios-signer/build.sh || echo "note: no iOS signing helper"
             chown -R '"$(id -u):$(id -g)"' linux-helper native/tdfast/target ios-signer
           '
 
@@ -88,15 +88,15 @@ jobs:
       - name: Build Linux packages
         working-directory: linux
         env:
-          TWINDESK_HELPERS_PREBUILT: '1'
-          TWINDESK_EDITION: ${{ inputs.edition == 'full-kvm' && 'full-kvm' || '' }}
+          BECKSCREEN_HELPERS_PREBUILT: '1'
+          BECKSCREEN_EDITION: ${{ inputs.edition == 'full-kvm' && 'full-kvm' || '' }}
         run: npm run dist
 
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: twindesk-linux-x64
-          path: linux/dist/TwinDesk-*
+          name: beckscreen-linux-x64
+          path: linux/dist/BeckScreen-*
 
       # Straight onto the release, no download and re-upload.
       - name: Upload to the release
@@ -106,4 +106,4 @@ jobs:
         run: |
           pre=""; [ "${{ inputs.edition }}" = full-kvm ] && pre="--prerelease"
           gh release view "${{ inputs.tag }}" >/dev/null 2>&1 || gh release create "${{ inputs.tag }}" --draft $pre --target main --title "${{ inputs.tag }}" --notes "" || true
-          gh release upload "${{ inputs.tag }}" linux/dist/TwinDesk-*.AppImage linux/dist/TwinDesk-*.deb --clobber
+          gh release upload "${{ inputs.tag }}" linux/dist/BeckScreen-*.AppImage linux/dist/BeckScreen-*.deb --clobber

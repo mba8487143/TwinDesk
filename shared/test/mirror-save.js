@@ -1,6 +1,6 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// shared/mirror-save.js: a screenshot is copied and saved in Pictures › TwinDesk (a non-PNG is
-// ignored); a recording's parts go into Movies › TwinDesk in order, the file is shown when it ends,
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// shared/mirror-save.js: a screenshot is copied and saved in Pictures › BeckScreen (a non-PNG is
+// ignored); a recording's parts go into Movies › BeckScreen in order, the file is shown when it ends,
 // a second one never overwrites the first, a window closing keeps what it recorded, and a recording
 // with nothing in it leaves no file.
 // Run with: node shared/test/mirror-save.js
@@ -22,7 +22,7 @@ const electron = {
   nativeImage: { createFromBuffer: (b) => ({ isEmpty: () => b.length < 64, b }) },
 };
 const s = new MirrorSave({ electron, popup: (k) => notes.push(k), name: () => 'Pixel' });
-const ls = (k) => { try { return fs.readdirSync(path.join(dir, k, 'TwinDesk')); } catch (_) { return []; } };
+const ls = (k) => { try { return fs.readdirSync(path.join(dir, k, 'BeckScreen')); } catch (_) { return []; } };
 
 // Screenshot
 const png = Buffer.alloc(100); png.writeUInt32BE(0x89504e47, 0);
@@ -45,7 +45,7 @@ s.handle('w', { t: 'rec', id: '1', end: true });
 const movies = ls('videos');
 assert.strictEqual(movies.length, 1);
 assert.ok(movies[0].endsWith('.mp4'));
-assert.deepStrictEqual([...fs.readFileSync(path.join(dir, 'videos', 'TwinDesk', movies[0]))], [1, 2, 3, 4]);
+assert.deepStrictEqual([...fs.readFileSync(path.join(dir, 'videos', 'BeckScreen', movies[0]))], [1, 2, 3, 4]);
 assert.strictEqual(shown.length, 1);
 // The same second again: a new name. Then the window closes mid-recording: kept.
 s.handle('w2', { t: 'rec', id: '2', begin: true, ext: 'webm' });

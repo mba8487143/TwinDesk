@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// An iPhone's or iPad's session through its USB cable (ios/TwinDesk/Core/Usb.swift there). usbmuxd
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// An iPhone's or iPad's session through its USB cable (ios/BeckScreen/Core/Usb.swift there). usbmuxd
 // (the way Finder, Xcode and QuickTime reach a cabled, trusted device: macOS's own, Apple Mobile
 // Device Service on Windows on TCP 127.0.0.1:27015, the usbmuxd package on Linux) connects to a
 // TCP port on the device; nothing like `adb reverse` goes the other way. So this keeps a few
@@ -8,7 +8,7 @@
 // and this joins it to 127.0.0.1:<port> here (the session's server, the relay for WebRTC, the
 // files engine: allowed() says which), and opens another to wait. To the server the session comes
 // from 127.0.0.1, as an Android phone's through adb does: wired, its WebRTC through the relay.
-// Without TwinDesk running on the device the connections are refused, and are tried again now and then.
+// Without BeckScreen running on the device the connections are refused, and are tried again now and then.
 //
 // usbmuxd's protocol: a 16-byte little-endian header (length, version 1, type 8 = plist, tag) and
 // an XML property list: Listen (Attached / Detached events), Connect {DeviceID, PortNumber in
@@ -95,7 +95,7 @@ class Mux extends EventEmitter {
   }
 
   send(obj, tag = 1) {
-    const body = Buffer.from(plist({ ClientVersionString: 'TwinDesk', ProgName: 'TwinDesk', kLibUSBMuxVersion: 3, ...obj }), 'utf8');
+    const body = Buffer.from(plist({ ClientVersionString: 'BeckScreen', ProgName: 'BeckScreen', kLibUSBMuxVersion: 3, ...obj }), 'utf8');
     const h = Buffer.alloc(16);
     h.writeUInt32LE(16 + body.length, 0);
     h.writeUInt32LE(1, 4);
@@ -172,7 +172,7 @@ class IosNet extends EventEmitter {
       m.close();
       if (d.app) { d.app = false; this.emit('change'); }
       clearTimeout(d.retry);
-      if (this.devices.get(id) === d) d.retry = setTimeout(() => this._fill(id), RETRY_MS); // TwinDesk isn't running there
+      if (this.devices.get(id) === d) d.retry = setTimeout(() => this._fill(id), RETRY_MS); // BeckScreen isn't running there
     };
     m.on('open', () => m.send({ MessageType: 'Connect', DeviceID: id, PortNumber: ((APP_PORT & 0xff) << 8) | (APP_PORT >> 8) }));
     m.on('message', (msg, rest) => {

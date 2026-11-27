@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // What the Calls, Messages, Photos and Files pages share, on the Mac, PC and Linux alike (they use only
 // the UI kit's common API): the line at the top of each saying what's missing — the phone, its
-// permission (Allow asks on the phone, only now), the right TwinDesk on it — and the phone's
+// permission (Allow asks on the phone, only now), the right BeckScreen on it — and the phone's
 // answers (phonehub.js passes them on as 'hub' messages) by type.
 'use strict';
 
@@ -95,7 +95,7 @@
     const n = b.sound || {};
     if (n.on) return tr('Playing. {phone} captures it, so it plays there too (wireless debugging moves it off the phone)', { phone: ph });
     if (n.error) return n.error;
-    if (n.waiting) return tr('Tap Start on {phone} (its notification, or Sound in TwinDesk there)', { phone: ph });
+    if (n.waiting) return tr('Tap Start on {phone} (its notification, or Sound in BeckScreen there)', { phone: ph });
     if (n.net) return tr('Asking {phone}…', { phone: ph });
     if (b.state === 'ready') return tr('Through wireless debugging');
     return tr('Over Wi-Fi: through wireless debugging, or captured by {phone}', { phone: ph });
@@ -103,7 +103,7 @@
 
   // The selected device changed (the sidebar's device list): a page that loaded data of the previous
   // device drops it and loads the new one's (fn runs after UI.state is the new device's).
-  UI.onDeviceChange = (fn) => window.addEventListener('twindesk-device', fn);
+  UI.onDeviceChange = (fn) => window.addEventListener('beckscreen-device', fn);
 
   // page shown / hidden (the shells toggle `hidden`).
   UI.onShown = (page, fn) => {
@@ -135,16 +135,16 @@
       let msg = '', kind = 'info', canAllow = false, canInstall = false;
       if (!h[what]) msg = tr('Off. When you switch it on, {phone} asks for what it needs.', { phone });
       else if (!h.connected) msg = tr('Connect {phone} to use {feature}: click it at the top of the sidebar.', { phone, feature: tr(LABEL[what]) });
-      else if (!h.supported) msg = tr('Waiting for {phone}… TwinDesk on it needs to be up to date for {feature}.', { phone, feature: tr(LABEL[what]) });
+      else if (!h.supported) msg = tr('Waiting for {phone}… BeckScreen on it needs to be up to date for {feature}.', { phone, feature: tr(LABEL[what]) });
       else if (st.perm === 'none' && what === 'files') { msg = tr('Files needs Android 11 or later on {phone}. Mount works through ADB instead.', { phone }); kind = 'warn'; }
       else if (st.perm === 'none') {
-        msg = tr('{feature} need TwinDesk with notifications on {phone} (Android doesn’t let downloaded apps read texts). {install}', { feature: tr(LABEL[what]), phone, install: tr(s.phone && s.phone.adb && s.phone.adb.address ? 'Install puts it on the phone through wireless debugging; your settings stay.' : 'Set up wireless debugging on the Phone page, then Install.') });
+        msg = tr('{feature} need BeckScreen with notifications on {phone} (Android doesn’t let downloaded apps read texts). {install}', { feature: tr(LABEL[what]), phone, install: tr(s.phone && s.phone.adb && s.phone.adb.address ? 'Install puts it on the phone through wireless debugging; your settings stay.' : 'Set up wireless debugging on the Phone page, then Install.') });
         kind = 'warn';
         canInstall = !!UI.api.phoneInstallFull;
       } else if (st.perm === 'ask') {
-        msg = what === 'media' ? tr('Allow {phone} to share its photos and videos with TwinDesk.', { phone })
-          : what === 'files' ? tr('Allow All files access for TwinDesk on {phone}: it reads and writes the phone’s storage itself, no ADB. Android opens the setting there.', { phone })
-            : tr('Allow {feature} on {phone}: TwinDesk asks for {permissions}.', { feature: tr(LABEL[what]), phone, permissions: Object.values(NEEDS[what]).map(v => tr(v)).join(', ') });
+        msg = what === 'media' ? tr('Allow {phone} to share its photos and videos with BeckScreen.', { phone })
+          : what === 'files' ? tr('Allow All files access for BeckScreen on {phone}: it reads and writes the phone’s storage itself, no ADB. Android opens the setting there.', { phone })
+            : tr('Allow {feature} on {phone}: BeckScreen asks for {permissions}.', { feature: tr(LABEL[what]), phone, permissions: Object.values(NEEDS[what]).map(v => tr(v)).join(', ') });
         kind = 'warn';
         canAllow = true;
       } else if (st.perm === 'partial') {

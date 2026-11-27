@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // OBS Studio for the Deck's OBS tiles (shared/deck.js): obs-websocket 5, which OBS 28 and later has
 // built in (Tools › WebSocket Server Settings), on 127.0.0.1. Only a WebSocket to this computer: no
 // process is started and nothing is installed, so nothing here looks like anything to an antivirus.

@@ -1,5 +1,5 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
-// A phone's notification in TwinDesk's own small window (Notifications › Style: TwinDesk), instead
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// A phone's notification in BeckScreen's own small window (Notifications › Style: BeckScreen), instead
 // of the system's: its app, title and text, a picture when it has one, a progress bar that fills in
 // place (a download, a timer), a one-time code's Copy, the phone's own buttons (Mark as read…) and
 // Reply, typed right there. What the system's notifications can't do on Windows and Linux.
@@ -140,7 +140,7 @@ class NotifPop {
     const { BrowserWindow, nativeTheme } = require('electron');
     const win = new BrowserWindow({
       width: W, height: w.h, show: false, frame: false, resizable: false, minimizable: false, maximizable: false,
-      fullscreenable: false, skipTaskbar: true, alwaysOnTop: true, focusable: false, title: 'TwinDesk',
+      fullscreenable: false, skipTaskbar: true, alwaysOnTop: true, focusable: false, title: 'BeckScreen',
       backgroundColor: nativeTheme.shouldUseDarkColors ? '#2a2a2c' : '#ffffff',
       webPreferences: { preload: path.join(__dirname, 'preload-notifpop.js'), contextIsolation: true, nodeIntegration: false, sandbox: true },
     });
@@ -184,10 +184,10 @@ class NotifPop {
   }
 }
 
-// Notifications › Pop-ups: 'twindesk' (this window) or 'system'. Unset: the system's, the lightest
+// Notifications › Pop-ups: 'beckscreen' (this window) or 'system'. Unset: the system's, the lightest
 // (no window, and the phone sends no pictures or progress: notifs.js's policy, rich).
 function popupOn(cfg) {
-  return !!cfg && cfg.style === 'twindesk';
+  return !!cfg && cfg.style === 'beckscreen';
 }
 
 module.exports = { NotifPop, richOf, popupOn, str };

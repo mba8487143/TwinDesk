@@ -20,7 +20,7 @@ const FileDrop = require('../filedrop');
 Module._load=load;
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {promise,resolve};};
 function fixture(t) {
- root=fs.mkdtempSync(path.join(os.tmpdir(),'twindesk-perf-')); const dir=root,sent=[];
+ root=fs.mkdtempSync(path.join(os.tmpdir(),'beckscreen-perf-')); const dir=root,sent=[];
  const link=Object.assign(new EventEmitter(),{send:m=>sent.push(m)});
  const recv=new FileRecv({link,settings:{files:{acceptFromMac:true}},helper:{request:async()=>({})},onChange(){}});
  const f={id:'id',name:'file.txt',tmp:path.join(dir,'source.part')};fs.writeFileSync(f.tmp,'hello');

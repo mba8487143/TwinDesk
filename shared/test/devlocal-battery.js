@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // A laptop's battery in dev.state (shared/devlocal.js, shared/devctl.js): Linux's power_supply files
 // (a mouse's battery isn't the computer's), the range, and what dev.state keeps of it.
 // Run with: node shared/test/devlocal-battery.js

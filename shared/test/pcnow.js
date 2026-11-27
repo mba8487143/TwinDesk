@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // shared/pcnow.js: what plays on the computer, for the phone. Read only while the phone asks
 // (pc.media.want), sent on change (pc.media, or {none}), controls go to the player, nothing to a
 // computer peer, reading stops when the phone goes.

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Builds the Linux packages (`npm run dist`): the helper, a staging folder with the same
 // layout as the repo (linux/, shared/, linux-helper/bin/), then electron-builder → AppImage and
 // .deb (x64). Same approach as windows/installer/build.js: the layout is kept so
@@ -18,10 +18,10 @@ const STAGE = path.join(LIN, 'dist', 'stage');
 const pkg = require(path.join(LIN, 'package.json'));
 const electronVersion = require(path.join(LIN, 'node_modules', 'electron', 'package.json')).version;
 
-// The Full KVM build (docs/full-kvm.md): `TWINDESK_EDITION=full-kvm npm run dist`. Only it carries
+// The Full KVM build (docs/full-kvm.md): `BECKSCREEN_EDITION=full-kvm npm run dist`. Only it carries
 // linux/fullkvm and shared/fullkvm (the service); the normal packages have none of it, and the
 // hooks in the app (shared/edition.js) stay off without those folders.
-const FULL_KVM = process.env.TWINDESK_EDITION === 'full-kvm';
+const FULL_KVM = process.env.BECKSCREEN_EDITION === 'full-kvm';
 const SKIP = new Set(['node_modules', 'dist', 'installer', 'test', 'package-lock.json', ...(FULL_KVM ? [] : ['fullkvm'])]); // tests (mesh/test) stay out of the package
 
 function copy(from, to, filter = () => true) {
@@ -48,13 +48,13 @@ function copyDeps(names, seen = new Set()) {
 
 async function main() {
   // CI builds the helpers on an old glibc first (build-linux.yml, issue #149) and sets this: keep those.
-  if (process.env.TWINDESK_HELPERS_PREBUILT) {
+  if (process.env.BECKSCREEN_HELPERS_PREBUILT) {
     console.log('Using the helpers already in linux-helper/bin');
   } else {
     console.log('Building the helper…');
     execFileSync('sh', [path.join(ROOT, 'linux-helper', 'build.sh')], { stdio: 'inherit' });
     // iPhone app signing's helper (ios-signer/): optional, the app leaves the page's work out without it.
-    try { execFileSync('sh', [path.join(ROOT, 'ios-signer', 'build.sh')], { stdio: 'inherit', env: { ...process.env, TWINDESK_SIGNER_ANY_IPA: '1' } }); } catch { console.log('note: the iOS signing helper didn’t build'); }
+    try { execFileSync('sh', [path.join(ROOT, 'ios-signer', 'build.sh')], { stdio: 'inherit', env: { ...process.env, BECKSCREEN_SIGNER_ANY_IPA: '1' } }); } catch { console.log('note: the iOS signing helper didn’t build'); }
   }
 
   console.log('Staging…');
@@ -65,7 +65,7 @@ async function main() {
   for (const name of fs.readdirSync(path.join(ROOT, 'shared'))) {
     if (name === 'lang' || name === 'web' || name === 'airplay' || (FULL_KVM && name === 'fullkvm') || /\.(js|css|html)$/.test(name)) copy(path.join(ROOT, 'shared', name), path.join(STAGE, 'shared', name));
   }
-  // TwinDesk Web (shared/web/webwire.js): its server pieces, the page a browser loads (web/), and the
+  // BeckScreen Web (shared/web/webwire.js): its server pieces, the page a browser loads (web/), and the
   // phone app's viewer and remote it reuses (android-web/).
   copy(path.join(ROOT, 'web'), path.join(STAGE, 'web'), (name) => name !== 'shortcuts-src');
   copy(path.join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'web'), path.join(STAGE, 'android-web'));
@@ -74,25 +74,25 @@ async function main() {
   else console.log('note: no ios-signer/bin — iPhone app signing is left out (ios-signer/build.sh, with cargo)');
   // Multi-device's helper (several watched edges, docs/multi-device.md): the same sources built with -DMULTI.
   copy(path.join(ROOT, 'linux-helper', 'bin', 'macshare-linuxhelper-multi'), path.join(STAGE, 'linux-helper', 'bin', 'macshare-linuxhelper-multi'));
-  copy(path.join(ROOT, 'linux-helper', 'bin', 'twindesk-wifiap'), path.join(STAGE, 'linux-helper', 'bin', 'twindesk-wifiap'));
+  copy(path.join(ROOT, 'linux-helper', 'bin', 'beckscreen-wifiap'), path.join(STAGE, 'linux-helper', 'bin', 'beckscreen-wifiap'));
   // Camera › Virtual camera's writer (vcam.js).
-  copy(path.join(ROOT, 'linux-helper', 'bin', 'twindesk-vcam'), path.join(STAGE, 'linux-helper', 'bin', 'twindesk-vcam'));
+  copy(path.join(ROOT, 'linux-helper', 'bin', 'beckscreen-vcam'), path.join(STAGE, 'linux-helper', 'bin', 'beckscreen-vcam'));
   // Remote › Real gamepad's writer (gamepad.js).
-  copy(path.join(ROOT, 'linux-helper', 'bin', 'twindesk-pad'), path.join(STAGE, 'linux-helper', 'bin', 'twindesk-pad'));
+  copy(path.join(ROOT, 'linux-helper', 'bin', 'beckscreen-pad'), path.join(STAGE, 'linux-helper', 'bin', 'beckscreen-pad'));
   // A phone: its screen, apps and input go through adb and scrcpy-server (phone-bridge.js).
   if (!fs.existsSync(path.join(LIN, 'vendor', 'scrcpy-server'))) {
     copy(path.join(ROOT, 'mac', 'vendor', 'scrcpy-server'), path.join(STAGE, 'linux', 'vendor', 'scrcpy-server'));
   }
   // Mirroring › Skip adbd: the relay on the phone beside it (native/adb-relay).
-  if (!fs.existsSync(path.join(LIN, 'vendor', 'twindesk-relay.jar'))) {
-    copy(path.join(ROOT, 'mac', 'vendor', 'twindesk-relay.jar'), path.join(STAGE, 'linux', 'vendor', 'twindesk-relay.jar'));
+  if (!fs.existsSync(path.join(LIN, 'vendor', 'beckscreen-relay.jar'))) {
+    copy(path.join(ROOT, 'mac', 'vendor', 'beckscreen-relay.jar'), path.join(STAGE, 'linux', 'vendor', 'beckscreen-relay.jar'));
   }
   await fetchAdb(path.join(STAGE, 'linux', 'vendor', 'adb'));
   // The Android app with notification access, installed over the phone's through wireless debugging
   // (phone-bridge.js installFull).
   const dist = path.join(ROOT, 'android', 'dist');
   const full = fs.existsSync(dist) && fs.readdirSync(dist).filter((n) => /-full\.apk$/.test(n)).sort().pop();
-  if (full) copy(path.join(dist, full), path.join(STAGE, 'linux', 'vendor', 'twindesk-android-full.apk'));
+  if (full) copy(path.join(dist, full), path.join(STAGE, 'linux', 'vendor', 'beckscreen-android-full.apk'));
   else console.log('note: no android/dist/*-full.apk — the package won’t offer the full Android build');
   for (const f of ['LICENSE', 'THIRD_PARTY_NOTICES', 'README.md', 'licenses']) {
     if (fs.existsSync(path.join(ROOT, f))) copy(path.join(ROOT, f), path.join(STAGE, f));
@@ -110,7 +110,7 @@ async function main() {
     return file + '=' + f.path;
   });
   fs.writeFileSync(path.join(STAGE, 'package.json'), JSON.stringify({
-    name: 'twindesk', productName: pkg.productName, version: pkg.version, description: pkg.description,
+    name: 'beckscreen', productName: pkg.productName, version: pkg.version, description: pkg.description,
     license: pkg.license, author: { name: 'inukaasith', email: 'inukaasith@users.noreply.github.com' },
     homepage: 'https://github.com/InukaAsith/TwinDesk', main: 'linux/main.js', dependencies: pkg.dependencies,
   }, null, 2));
@@ -120,8 +120,8 @@ async function main() {
     targets: builder.Platform.LINUX.createTarget(['AppImage', 'deb'], builder.Arch.x64),
     projectDir: LIN,
     config: {
-      appId: 'org.macshare.linux',
-      productName: 'TwinDesk',
+      appId: 'com.beckscreen.linux',
+      productName: 'BeckScreen',
       copyright: 'Copyright (C) 2026 inukaasith',
       electronVersion,
       directories: { app: STAGE, output: path.join(LIN, 'dist') },
@@ -129,15 +129,15 @@ async function main() {
       npmRebuild: false,
       linux: {
         icon: path.join(LIN, 'assets', 'icon.png'),
-        executableName: 'twindesk',
+        executableName: 'beckscreen',
         category: 'Utility',
         synopsis: 'Share mouse, keyboard, clipboard, files and screens with your other computer',
         maintainer: 'inukaasith',
-        desktop: { entry: { Name: 'TwinDesk', StartupWMClass: 'TwinDesk', Keywords: 'KVM;mouse;keyboard;clipboard;screen;share;' } },
-        artifactName: (FULL_KVM ? 'TwinDesk-FullKVM-' : 'TwinDesk-') + '${version}-${arch}.${ext}',
+        desktop: { entry: { Name: 'BeckScreen', StartupWMClass: 'BeckScreen', Keywords: 'KVM;mouse;keyboard;clipboard;screen;share;' } },
+        artifactName: (FULL_KVM ? 'BeckScreen-FullKVM-' : 'BeckScreen-') + '${version}-${arch}.${ext}',
       },
       deb: {
-        // Electron's own needs plus what TwinDesk calls: openssl (host certificate), pactl (sound),
+        // Electron's own needs plus what BeckScreen calls: openssl (host certificate), pactl (sound),
         // dbus-monitor (notifications), pkexec (firewall / input access fixes), GIO (the helper's
         // Bluetooth through BlueZ). Bluetooth and the Wi-Fi it moves to (NetworkManager) are for
         // devices not on this network: recommended, not needed.

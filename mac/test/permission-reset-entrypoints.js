@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 pengusto. GPL-3.0, see LICENSE.
 // Exercise both real reset entry points with a fake process runner; never touch TCC.
 'use strict';
 const assert = require('node:assert/strict');
@@ -26,7 +26,7 @@ async function check(file, id, failReset = false) {
     throw new Error(`unexpected program ${name}`);
   };
   const context = {
-    app: { isPackaged: true }, path, process: { execPath: '/some/Test.app/Contents/MacOS/TwinDesk' },
+    app: { isPackaged: true }, path, process: { execPath: '/some/Test.app/Contents/MacOS/BeckScreen' },
     settings: { app: { signature: 'old' } },
     state: { permissions: { screen: 'denied', accessibility: false, inputMonitoring: false } },
     store: { saveSettings() { saves++; } }, refreshPermissions() { refreshes++; finished(); },
@@ -49,9 +49,9 @@ async function check(file, id, failReset = false) {
 
 (async () => {
   for (const file of ['main.js', 'mesh/main.js']) {
-    await check(file, 'org.macshare.portals.safe');
-    await check(file, 'org.macshare.mac');
-    await check(file, 'org.macshare.portals.safe', true);
+    await check(file, 'com.beckscreen.portals.safe');
+    await check(file, 'com.beckscreen.mac');
+    await check(file, 'com.beckscreen.portals.safe', true);
   }
   console.log('permission reset: both app modes use their own identity and fail closed');
 })().catch((err) => { console.error(err); process.exitCode = 1; });

@@ -1,4 +1,4 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Adapted from UxPlay (https://github.com/FDH2/UxPlay, GPL-3.0; lib/raop.c, raop_handlers.h,
 // raop_rtp_mirror.c, raop_rtp.c, raop_ntp.c, mirror_buffer.c) and RPiPlay before it: all credit for
 // the protocol is theirs. See README.md and THIRD_PARTY_NOTICES.
@@ -410,7 +410,7 @@ class Session extends EventEmitter {
 class AirPlayReceiver extends EventEmitter {
   constructor(o) {
     super();
-    this.name = String(o.name || os.hostname()).replace(/\.local$/i, '').slice(0, 60) || 'TwinDesk';
+    this.name = String(o.name || os.hostname()).replace(/\.local$/i, '').slice(0, 60) || 'BeckScreen';
     this.dir = o.dir;
     this.display = { width: 1920, height: 1080, fps: 60, ...(o.display || {}) };
     this.wantPort = o.port || 7000;
@@ -459,7 +459,7 @@ class AirPlayReceiver extends EventEmitter {
         server.listen(port, () => {
           this.port = server.address().port;
           this.error = '';
-          const host = `twindesk-ap-${this.identity.id.replace(/:/g, '').slice(-6).toLowerCase()}`;
+          const host = `beckscreen-ap-${this.identity.id.replace(/:/g, '').slice(-6).toLowerCase()}`;
           this.adv = new Advertiser({
             name: this.name, host, port: this.port,
             airplayTxt: this.airplayTxt(), raopTxt: this.raopTxt(),

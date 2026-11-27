@@ -1,22 +1,22 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // Fast files v2 (docs/protocol.md), the app's side: starts the engine (shared/fx2-engine.js) in
 // an Electron utility process, or in this process where there is none (plain node, the tests), and
-// gives shared/fastfile.js promises for it. Kill switch: env TWINDESK_NO_FX2=1.
+// gives shared/fastfile.js promises for it. Kill switch: env BECKSCREEN_NO_FX2=1.
 //
 // On demand: the engine starts when something may need it (need(key, true): a session, another
-// TwinDesk nearby; warm(): a socket coming in, a hello going out; any job) and stops IDLE_STOP_MS
+// BeckScreen nearby; warm(): a socket coming in, a hello going out; any job) and stops IDLE_STOP_MS
 // after nothing does, never during a session or a job (the welcome promised its port). A new start
-// gets what the last one had: listen(tls), setPlain, setTokens. TWINDESK_FX2_ALWAYS=1: never stops.
+// gets what the last one had: listen(tls), setPlain, setTokens. BECKSCREEN_FX2_ALWAYS=1: never stops.
 'use strict';
 
 const path = require('path');
 const { EventEmitter } = require('events');
 
-const fx2Off = () => !!process.env.TWINDESK_NO_FX2;
+const fx2Off = () => !!process.env.BECKSCREEN_NO_FX2;
 const IDLE_STOP_MS = 30000;
 
 function utility() {
-  if (!process.versions.electron || process.type !== 'browser' || process.env.TWINDESK_FX2_INPROC) return null;
+  if (!process.versions.electron || process.type !== 'browser' || process.env.BECKSCREEN_FX2_INPROC) return null;
   try {
     const { utilityProcess } = require('electron');
     return utilityProcess || null;
@@ -73,7 +73,7 @@ class Fx2 extends EventEmitter {
   _idle() {
     clearTimeout(this.stopTimer);
     this.stopTimer = null;
-    if (!this.running || this.needs.size || this.jobs.size || process.env.TWINDESK_FX2_ALWAYS) return;
+    if (!this.running || this.needs.size || this.jobs.size || process.env.BECKSCREEN_FX2_ALWAYS) return;
     this.stopTimer = setTimeout(() => this._stop(), this.idleMs);
     if (this.stopTimer.unref) this.stopTimer.unref();
   }
@@ -168,7 +168,7 @@ class Fx2 extends EventEmitter {
 
   _fork(up) {
     try {
-      const child = up.fork(path.join(__dirname, this.engineFile), [], { serviceName: 'TwinDesk Files', stdio: 'inherit' });
+      const child = up.fork(path.join(__dirname, this.engineFile), [], { serviceName: 'BeckScreen Files', stdio: 'inherit' });
       this.child = child;
       this.post = (m) => { try { child.postMessage(m); } catch (_) { /* gone */ } };
       child.on('message', (m) => this._on(m));

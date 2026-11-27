@@ -1,7 +1,7 @@
-// TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
+// BeckScreen, based on TwinDesk — Copyright (C) 2026 inukaasith. GPL-3.0, see LICENSE.
 // An introduction to a feature, on its page in place of the settings: a picture of its own, animated, in
 // the colours of its sidebar icon, its name, what it does, and Dismiss, which shows the settings. On a page
-// with a switch at the top it's there while that's off, and Dismiss holds until TwinDesk starts again; on
+// with a switch at the top it's there while that's off, and Dismiss holds until BeckScreen starts again; on
 // one without (Files, Terminal, Mount) it's there until dismissed, which is remembered. Every desktop app;
 // shared/mesh-intro.js draws devices with device().
 //   FeatureArt.FREE                -> tab ids that work without a connected device; on the others (and Overview's
@@ -14,7 +14,7 @@
 //   FeatureArt.picture(scene, { color }) -> a scene alone, part of a page (Full KVM's, shared/ui-fullkvm.js)
 (function () {
   const t = (text) => window.I18n ? window.I18n.t(text) : text;
-  const FREE = ['overview', 'android-overview', 'ios-overview', 'multi', 'general', 'about', 'phone', 'calls', 'messages', 'media', 'pfiles', 'web', 'airplay', 'iossign', 'wd-overview', 'wd-share', 'wd-receive', 'wd-remote', 'wd-clipboard', 'wd-notifications', 'wd-files', 'wd-drop', 'wd-audio', 'wd-camera']; // web, airplay, wd-*: TwinDesk Web (shared/ui-web.js), its own server; iossign: TwinDesk iPhone, on its own
+  const FREE = ['overview', 'android-overview', 'ios-overview', 'multi', 'general', 'about', 'phone', 'calls', 'messages', 'media', 'pfiles', 'web', 'airplay', 'iossign', 'wd-overview', 'wd-share', 'wd-receive', 'wd-remote', 'wd-clipboard', 'wd-notifications', 'wd-files', 'wd-drop', 'wd-audio', 'wd-camera']; // web, airplay, wd-*: BeckScreen Web (shared/ui-web.js), its own server; iossign: BeckScreen iPhone, on its own
 
   // Nothing connected: a switch of a feature can't be turned on or off (it shows dimmed, styled from
   // .no-peer). Held here, before the page's own handler, so each page keeps setting its switches as it does.
@@ -222,7 +222,7 @@
     },
     // A terminal: the command typed, the other computer answering.
     terminal: (id) => {
-      const cmd = 'ssh twindesk';
+      const cmd = 'ssh beckscreen';
       let out = '<circle class="fa-bg" cx="200" cy="120" r="108"/>'
         + `<rect fill="url(#fa-g-${id})" class="fa-termwin" x="54" y="32" width="292" height="176" rx="12"/>`
         + '<path class="fa-termbar" d="M54 44a12 12 0 0 1 12-12h268a12 12 0 0 1 12 12v12H54z"/>'
@@ -416,7 +416,7 @@
   };
   const has = (id) => base(id) in SCENE;
 
-  const KEY = 'twindesk.featureArt.dismissed';
+  const KEY = 'beckscreen.featureArt.dismissed';
   function dismissedList() {
     try {
       const l = JSON.parse(localStorage.getItem(KEY) || '[]');
