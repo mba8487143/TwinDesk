@@ -14,7 +14,7 @@ exit /b 0
 setlocal
 call "%VS%\VC\Auxiliary\Build\vcvarsall.bat" %1 >nul || exit /b 1
 if not exist "%BIN%\capture-obj\%2" mkdir "%BIN%\capture-obj\%2"
-cl /nologo /O2 /EHsc /MT /W3 /std:c++17 /DUNICODE /D_UNICODE /Fo"%BIN%\capture-obj\%2\\" "%SRC%screen.cpp" /link /OUT:"%BIN%\beckscreen-capture-%2.exe" d3d11.lib dxgi.lib windowsapp.lib user32.lib gdi32.lib || exit /b 1
+cl /nologo /O2 /EHsc /MT /W3 /std:c++17 /DUNICODE /D_UNICODE /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS /Fo"%BIN%\capture-obj\%2\\" "%SRC%screen.cpp" /link /OUT:"%BIN%\beckscreen-capture-%2.exe" d3d11.lib dxgi.lib windowsapp.lib user32.lib gdi32.lib || exit /b 1
 exit /b 0
 :none
 echo note: no C++ tools: native screen capture is unavailable
